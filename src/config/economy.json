@@ -1,0 +1,52 @@
+{
+  "currencyUnit": "万元",
+  "divisionBase": 100,
+  "ticket": {
+    "basePrice": 180,
+    "attendanceBaseline": 0.72,
+    "attendanceMin": 0.35,
+    "attendanceMax": 0.98,
+    "revenuePerSpectator": 120,
+    "priceCoeff": 2.2,
+    "fanMoodBaseline": 70,
+    "fanMoodWeight": 0.006,
+    "homeWinWeight": 0.06,
+    "bondAttendanceWeight": 0.08,
+    "passionAttendanceWeight": 0.05,
+    "devilRevenueWeight": 0.06,
+    "devilAttendanceWeight": 0.04,
+    "localBondRevenueWeight": 0.1,
+    "fanPassionRevenueWeight": 0.08
+  },
+  "sponsor": {
+    "baseIncomePerSeason": 800,
+    "bondWeight": 0.2,
+    "fanMoodWeight": 0.15,
+    "marketWeight": 1.6,
+    "winRateWeight": 0.5,
+    "winRateBaseline": 0.5,
+    "localShareBaseline": 0.5,
+    "localShareWeight": 0.6,
+    "fanMoodBaseline": 70,
+    "fanMoodSensitivity": 0.006
+  },
+  "cost": {
+    "staffBase": 600,
+    "travelCostWeight": 1,
+    "maintenancePerGame": 80,
+    "travelBase": 40,
+    "travelDistanceCost": 0.35,
+    "neutralClimateFactor": 1,
+    "climateEmergencyWeight": 1.2,
+    "injuryEmergencyPerPlayer": 25,
+    "taxRate": 0.6,
+    "cultureTagDiscount": 0.9
+  },
+  "transfer": {
+    "buyoutFeeWeight": 1
+  },
+  "playoffDividend": {
+    "byRound": [400, 700, 1200]
+  },
+  "notes": "第 3 阶段经济参数：季后赛按晋级轮次发放分红。"
+}

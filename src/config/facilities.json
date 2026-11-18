@@ -1,0 +1,35 @@
+{
+  "upgradeCooldownRounds": 5,
+  "types": {
+    "training": {
+      "label": "训练设施",
+      "description": "降低疲劳累积，提高年轻球员成长系数。",
+      "levels": [
+        { "level": 0, "cost": 0, "fatigueMultiplier": 1, "growthMultiplier": 1 },
+        { "level": 1, "cost": 280, "fatigueMultiplier": 0.96, "growthMultiplier": 1.06 },
+        { "level": 2, "cost": 520, "fatigueMultiplier": 0.92, "growthMultiplier": 1.12 },
+        { "level": 3, "cost": 860, "fatigueMultiplier": 0.88, "growthMultiplier": 1.2 }
+      ]
+    },
+    "medical": {
+      "label": "医疗设施",
+      "description": "加快伤病恢复，降低伤病概率。",
+      "levels": [
+        { "level": 0, "cost": 0, "injuryMultiplier": 1, "recoveryMultiplier": 1 },
+        { "level": 1, "cost": 300, "injuryMultiplier": 0.92, "recoveryMultiplier": 1.08 },
+        { "level": 2, "cost": 560, "injuryMultiplier": 0.84, "recoveryMultiplier": 1.16 },
+        { "level": 3, "cost": 900, "injuryMultiplier": 0.75, "recoveryMultiplier": 1.25 }
+      ]
+    },
+    "atmosphere": {
+      "label": "主场氛围设施",
+      "description": "提高基础上座率，降低魔鬼主场触发门槛。",
+      "levels": [
+        { "level": 0, "cost": 0, "attendanceBonus": 0, "devilThresholdReduction": 0 },
+        { "level": 1, "cost": 260, "attendanceBonus": 0.015, "devilThresholdReduction": 1 },
+        { "level": 2, "cost": 480, "attendanceBonus": 0.03, "devilThresholdReduction": 2 },
+        { "level": 3, "cost": 820, "attendanceBonus": 0.05, "devilThresholdReduction": 3 }
+      ]
+    }
+  }
+}

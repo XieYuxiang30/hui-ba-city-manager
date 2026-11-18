@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "seasons": 100,
+    "championForeignShare": {
+      "mean": 0.24311258491570872,
+      "p25": 0.1862956308569249,
+      "median": 0.22412176272325068,
+      "p75": 0.2646758845768277
+    },
+    "salaryOverRatio": 0,
+    "devilWinRate": 0.8671662125340599,
+    "devilGames": 1468,
+    "localToGradeCorrelation": -0.02681449068621369,
+    "gradeDistribution": {
+      "A": 224,
+      "B": 304,
+      "C": 246,
+      "D": 811,
+      "S": 15
+    },
+    "averageLuxuryTax": 0
+  },
+  "attributeReport": {
+    "roleAttributeAverages": {
+      "localCore": {
+        "off": 82.001875,
+        "def": 67.62625,
+        "reb": 62.990625,
+        "plm": 72.919375,
+        "sta": 72.928125,
+        "exp": 68.1325,
+        "pot": 52.791875
+      },
+      "localRotation": {
+        "off": 62.9814583333333,
+        "def": 62.95645833333332,
+        "reb": 57.95270833333331,
+        "plm": 58.009583333333325,
+        "sta": 67.96791666666668,
+        "exp": 52.98520833333333,
+        "pot": 50.43250000000001
+      },
+      "foreignBig": {
+        "off": 83.03875,
+        "def": 77.8725,
+        "reb": 86.495625,
+        "plm": 52.8275,
+        "sta": 67.825625,
+        "exp": 72.7375,
+        "pot": 40.335
+      },
+      "foreignGuard": {
+        "off": 86.45625,
+        "def": 67.59125,
+        "reb": 52.965625,
+        "plm": 77.933125,
+        "sta": 73.03625,
+        "exp": 72.620625,
+        "pot": 40.515625
+      },
+      "youngProspect": {
+        "off": 57.94645833333337,
+        "def": 53.00666666666667,
+        "reb": 52.95208333333335,
+        "plm": 57.95125,
+        "sta": 77.87104166666668,
+        "exp": 37.99125,
+        "pot": 85.39708333333334
+      },
+      "veteran": {
+        "off": 62.85333333333334,
+        "def": 67.86729166666665,
+        "reb": 63.01375,
+        "plm": 77.85875000000001,
+        "sta": 47.98499999999999,
+        "exp": 87.9835416666667,
+        "pot": 17.959999999999994
+      }
+    },
+    "foreignContribution": {
+      "winImpact": 4.1484804272408216,
+      "salaryShare": 0.3379443457721357,
+      "impactPerSalaryShare": 0.12275632006099607
+    },
+    "correlations": {
+      "potToGrowth": 0,
+      "localShareToCityBond": 0.7857592225393536,
+      "salaryOverToOperationHealth": 0
+    },
+    "foreignTitleRate": 0,
+    "foreignPremiumImbalance": false,
+    "recommendations": [
+      "外援主导球队夺冠率 0.00% 未超过阈值 70.00%，暂不需要调整外援溢价。"
+    ]
+  },
+  "improvedReport": {
+    "seasons": 100,
+    "gradeDistribution": {
+      "A": 224,
+      "B": 304,
+      "C": 246,
+      "D": 811,
+      "S": 15
+    },
+    "salaryOverRatio": 0,
+    "devilWinRate": 0.8671662125340599,
+    "localShareToGradeCorrelation": -0.02681449068621369,
+    "strategyWinRates": {
+      "aggressive": 0.4775403401657218,
+      "steady": 0.4764562260202302,
+      "local": 0.31854452601340566,
+      "balanced": 0.5556776959437177
+    },
+    "championShares": {
+      "aggressive": 0.25,
+      "steady": 0.18,
+      "local": 0.01,
+      "balanced": 0.56
+    },
+    "recommendations": [
+      "魔鬼主场主队胜率偏高，建议按 balance.json 的下调系数减小 devil.bonus。"
+    ]
+  }
+}

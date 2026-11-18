@@ -1,0 +1,65 @@
+{
+  "quarters": [
+    { "efficiencyWeight": 0.95, "volatilityScale": 0.8, "comebackWeight": 0 },
+    { "efficiencyWeight": 1.0, "volatilityScale": 1.0, "comebackWeight": 0 },
+    { "efficiencyWeight": 1.05, "volatilityScale": 1.1, "comebackWeight": 0 },
+    { "efficiencyWeight": 1.0, "volatilityScale": 1.3, "comebackWeight": 1 }
+  ],
+  "comeback": {
+    "baseProbability": 0.1,
+    "expWeight": 0.55,
+    "clutchWeight": 0.45,
+    "closeDeficitMax": 10,
+    "closeBonus": 0.35,
+    "largeDeficitMin": 20,
+    "largePenalty": 0.25,
+    "scoreBonus": 0.06
+  },
+  "garbageTime": {
+    "scoreDiffMin": 20,
+    "remainingMinutesMax": 6,
+    "starterMinutesReduction": 0.4,
+    "benchMinutesBonus": 0.35,
+    "starterFatigueReduction": 2,
+    "youngGrowthFactor": 1.3,
+    "youngPotThreshold": 75,
+    "maxStartersAffected": 5
+  },
+  "clutch": {
+    "remainingSecondsMax": 180,
+    "scoreDiffMax": 5,
+    "minEvents": 1,
+    "maxEvents": 2,
+    "expWeight": 0.35,
+    "clutchWeight": 0.3,
+    "fatiguePenaltyWeight": 0.2,
+    "crowdWeight": 0.08,
+    "devilWeight": 0.04,
+    "moraleWeight": 0.03,
+    "maxSingleModifier": 0.03,
+    "maxTotalModifier": 0.05,
+    "clutchAttributeKey": "clutch",
+    "homeCrowdText": "魔鬼主场",
+    "normalCrowdText": "主场",
+    "narratives": [
+      "末节最后 {seconds} 秒，{player} 顶住压力完成关键判罚，{crowd}声浪未能改写结局",
+      "终场前 {seconds} 秒，{player} 稳健处理球，{team} 将分差守住",
+      "最后 {seconds} 秒，{player} 在关键回合阅读防守，为 {team} 稳住局面"
+    ],
+    "awayNarratives": [
+      "末节最后 {seconds} 秒，客队老将稳住罚球，{crowd}声浪未能改写结局",
+      "终场前 {seconds} 秒，{player} 顶住客场压力，关键回合为 {team} 保留悬念"
+    ]
+  },
+  "fouls": {
+    "threshold": 5,
+    "defReductionCoeff": 0.02,
+    "innerBaseProbability": 0.16,
+    "guardProbabilityScale": 0.35,
+    "forwardProbabilityScale": 1.0,
+    "centerProbabilityScale": 1.15,
+    "freeThrowsPerFoul": 2,
+    "minutesPenaltyPerFoul": 1.5,
+    "maxFouls": 6
+  }
+}

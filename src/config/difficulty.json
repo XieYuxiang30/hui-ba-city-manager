@@ -1,0 +1,34 @@
+{
+  "default": "normal",
+  "negativeCategories": ["舆论", "阵容", "伤病"],
+  "levels": {
+    "easy": {
+      "label": "简单",
+      "description": "薪资帽更宽、外援更贵、AI 更保守、负面事件更少、初始预算更充裕。",
+      "salarySoftCapMultiplier": 1.15,
+      "foreignPremiumMultiplier": 1.2,
+      "aiStrength": 0.85,
+      "negativeEventWeight": 0.7,
+      "initialBudgetMultiplier": 1.2
+    },
+    "normal": {
+      "label": "普通",
+      "description": "标准平衡档位，所有系数保持原值。",
+      "salarySoftCapMultiplier": 1,
+      "foreignPremiumMultiplier": 1,
+      "aiStrength": 1,
+      "negativeEventWeight": 1,
+      "initialBudgetMultiplier": 1
+    },
+    "hard": {
+      "label": "困难",
+      "description": "薪资帽收紧、外援性价比提高、AI 更强、负面事件更频繁、初始预算缩水。",
+      "salarySoftCapMultiplier": 0.9,
+      "foreignPremiumMultiplier": 0.85,
+      "aiStrength": 1.15,
+      "negativeEventWeight": 1.3,
+      "initialBudgetMultiplier": 0.85
+    }
+  },
+  "notes": "难度只通过倍率修改配置派生的有效值，不改动 cities/teams 原始数值。"
+}

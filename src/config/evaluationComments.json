@@ -1,0 +1,18 @@
+{
+  "thresholds": { "high": 80, "low": 60 },
+  "record": {
+    "high": "战绩分 {score}：常规赛第 {rank} 名，胜率 {winRate}%，季后赛走到 {playoffRound} 轮，结果达到预期。",
+    "mid": "战绩分 {score}：第 {rank} 名，胜率 {winRate}%，季后赛止步 {playoffRound} 轮，仍有上升空间。",
+    "low": "战绩分 {score}：仅列第 {rank} 名，胜率 {winRate}% 偏低，攻防稳定性需要重建。"
+  },
+  "operationHealth": {
+    "high": "运营健康分 {score}：预算结余健康，薪资占比 {salaryRatio}%，外援薪资占比 {foreignSalaryRatio}%，调节费触发 {luxuryTaxCount} 次。",
+    "mid": "运营健康分 {score}：薪资占比 {salaryRatio}% 接近理想区间，外援薪资占比 {foreignSalaryRatio}%，调节费触发 {luxuryTaxCount} 次。",
+    "low": "运营健康分 {score}：薪资占比 {salaryRatio}% 偏高，外援薪资占比 {foreignSalaryRatio}%，调节费触发 {luxuryTaxCount} 次，伤病缺阵 {injuredGames} 场拖累运营。"
+  },
+  "cityBond": {
+    "high": "城市联结分 {score}：球迷情绪 {fanMood}，本土出场占比 {localShare}%，魔鬼主场激活 {devilActivations} 次，城市认同稳固。",
+    "mid": "城市联结分 {score}：球迷情绪 {fanMood}，本土出场占比 {localShare}%，正向事件 {positiveEvents} 次，主场文化仍有提升空间。",
+    "low": "城市联结分 {score}：球迷情绪 {fanMood} 偏低，本土出场占比仅 {localShare}%，正向事件 {positiveEvents} 次，需重建本土身份。"
+  }
+}

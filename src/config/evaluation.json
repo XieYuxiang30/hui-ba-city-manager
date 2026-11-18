@@ -1,0 +1,80 @@
+{
+  "weights": {
+    "record": 0.5,
+    "operationHealth": 0.25,
+    "cityBond": 0.25
+  },
+  "recordMetrics": {
+    "rankWeight": 0.7,
+    "winRateWeight": 0.1,
+    "playoffResultWeight": 0.2,
+    "playoffRoundScores": {
+      "0": 0,
+      "1": 65,
+      "2": 82,
+      "3": 100
+    },
+    "comment": "战绩分由常规赛排名、胜率与季后赛轮次合成。"
+  },
+  "operationMetrics": {
+    "budgetBalanceWeight": 0.25,
+    "salaryEfficiencyWeight": 0.25,
+    "luxuryTaxWeight": 0.25,
+    "injuryManagementWeight": 0.25,
+    "salaryIdealRate": 0.85,
+    "salaryPenaltyPerExcess": 200,
+    "budgetDeltaDivisor": 10000,
+    "luxuryTaxDivisor": 3000,
+    "injuryGamesPenalty": 6
+  },
+  "cityMetrics": {
+    "fanSentimentWeight": 0.22,
+    "localIdentityWeight": 0.28,
+    "homeRevenueWeight": 0.15,
+    "positiveEventWeight": 0.15,
+    "homeCultureWeight": 0.2,
+    "localShareTarget": 0.6,
+    "localSharePenaltyPerDeficit": 180,
+    "foreignShareTarget": 0.42,
+    "foreignSharePenaltyPerExcess": 220,
+    "revenueGrowthDivisor": 800,
+    "positiveEventDivisor": 6,
+    "cultureDivisor": 12,
+    "cultureWeights": {
+      "devil": 0.4,
+      "attendanceGrowth": 0.3,
+      "positiveEvent": 0.3
+    }
+  },
+  "attributeMetrics": {
+    "foreignSalaryShareThreshold": 0.45,
+    "foreignSalaryPenaltyPerExcess": 120,
+    "localDepthMinShare": 0.35,
+    "thinDepthPenaltyFactor": 3,
+    "localMinutesTarget": 0.6,
+    "localContributionBonusPerShare": 60,
+    "localContributionMaxBonus": 20,
+    "localCorePlmExpBaseline": 65,
+    "localCoreBonusScale": 1,
+    "localCoreMaxBonus": 15,
+    "youngPotMinutesTarget": 20,
+    "youngGrowthBonusScale": 1.5,
+    "youngGrowthMaxBonus": 15
+  },
+  "scoreDecimals": 2,
+  "gradeThresholds": [
+    { "min": 90, "grade": "S" },
+    { "min": 80, "grade": "A" },
+    { "min": 70, "grade": "B" },
+    { "min": 60, "grade": "C" },
+    { "min": 0, "grade": "D" }
+  ],
+  "gradeComments": {
+    "S": "城市、战绩与运营形成正循环，是可持续的标杆赛季。",
+    "A": "整体表现优秀，仍可在薪资结构或本土球权上精修。",
+    "B": "赛季稳健，但缺少决定性突破，需强化核心竞争力。",
+    "C": "存在明显短板，优先修复财务或城市联结问题。",
+    "D": "战绩与运营双重承压，下赛季需要结构性重建。"
+  },
+  "notes": "第 3 阶段结算参数。所有评分由配置驱动，评级不要求必须夺冠。"
+}

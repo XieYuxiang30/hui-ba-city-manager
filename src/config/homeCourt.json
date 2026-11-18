@@ -1,0 +1,84 @@
+{
+  "crowd": {
+    "homeCourtPowerWeight": 0.4,
+    "fanPassionWeight": 0.3,
+    "attendanceWeight": 0.2,
+    "homeRecordWeight": 0.1,
+    "attendanceScale": 100,
+    "homeRecordBaseline": 0.5,
+    "homeRecordScale": 100,
+    "cultureTagBonus": 1.5
+  },
+  "rivalry": {
+    "modifier": 2.2,
+    "cultureTagBonus": 0.6,
+    "pressureWeight": 0.3
+  },
+  "devil": {
+    "cooldownRounds": 2,
+    "collapseWinRateMax": 0.35,
+    "lowFanMood": 45,
+    "bonus": 2.98,
+    "maxExtra": 5,
+    "streakPattern": "连胜>=(\\d+)",
+    "fatigueCost": 8,
+    "attendanceRevenueWeight": 0.04
+  },
+  "travel": {
+    "distancePerCostCoeff": 1.6,
+    "sameRegionDiscount": 0.35,
+    "homeCostWeight": 0.5,
+    "awayCostWeight": 0.5,
+    "baseFatigue": 1.2,
+    "distanceFatigueWeight": 0.035,
+    "backToBackPenalty": 2.4,
+    "climateFatigueWeight": 1.5,
+    "adaptationWeight": 0.35,
+    "awayPenaltyWeight": 0.02,
+    "costPerDistance": 0.35,
+    "climateEmergencyWeight": 1.2,
+    "staAdaptationWeight": 0.4,
+    "expAdaptationWeight": 0.6,
+    "attributeDivisor": 100
+  },
+  "climate": {
+    "modifierWeight": 3.2,
+    "neutralFactor": 1,
+    "veteranAgeMin": 32,
+    "veteranRecoveryPenalty": 0.3,
+    "expRecoveryOffset": 0.4,
+    "recoveryFloor": 0.4,
+    "recoveryCap": 1
+  },
+  "pressure": {
+    "crowdWeight": 0.09,
+    "devilBonus": 3.5,
+    "rivalryWeight": 0.8,
+    "homePressurePenalty": 1.2
+  },
+  "away": {
+    "crowdWeight": 0.075,
+    "travelWeight": 0.03,
+    "climateWeight": 1,
+    "rivalryWeight": 2,
+    "adaptationWeight": 0.35,
+    "experienceBaseline": 50
+  },
+  "caps": {
+    "efficiencyDivisor": 100,
+    "maxModifierRate": 0.12,
+    "devilExtraCap": 4.25
+  },
+  "volatility": {
+    "base": 0.8,
+    "experienceThreshold": 45,
+    "inexperienceWeight": 0.025,
+    "devilMultiplier": 1.6,
+    "max": 4,
+    "experienceDivisor": 100
+  },
+  "critical": {
+    "minRound": 10
+  },
+  "notes": "第 2 阶段主客场参数。所有修正均先算效率点，再按 caps 限制在 ±12%，魔鬼主场额外不超过 5 点。"
+}

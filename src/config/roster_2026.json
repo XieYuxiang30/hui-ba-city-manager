@@ -1,0 +1,3374 @@
+{
+  "notes": "2026 徽BA 展示层名单，依据《2026徽BA各参赛队调整后球员名单.docx》导入。真实姓名仅存在于本文件与展示层；引擎只使用 playerId 与抽象属性。体重异常保留原始值并标记，仅展示不进入公式。",
+  "teams": [
+    {
+      "teamId": "anqing",
+      "teamName": "安庆市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "吴敏",
+        "headCoach": "左彪",
+        "assistantCoaches": [
+          "张显扬",
+          "曹益嘉"
+        ],
+        "staff": [
+          "程智凡"
+        ],
+        "doctor": "胡浩成"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "罗智豪",
+          "inPlayerName": "余晨"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "江斌",
+          "inPlayerName": "万昌东"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "方顺",
+          "number": 11,
+          "heightCm": 184,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "汪阮鹏",
+          "number": 21,
+          "heightCm": 190,
+          "weightKg": 95,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "潮雨",
+          "number": 13,
+          "heightCm": 188,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "徐一达",
+          "number": 88,
+          "heightCm": 190,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张玉杰",
+          "number": 77,
+          "heightCm": 184,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "钱叶欣",
+          "number": 10,
+          "heightCm": 187,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "石震烁",
+          "number": 67,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "檀濠文",
+          "number": 7,
+          "heightCm": 184,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈恒宇",
+          "number": 9,
+          "heightCm": 190,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "程煜桐",
+          "number": 20,
+          "heightCm": 180,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "胡晓翔",
+          "number": 8,
+          "heightCm": 195,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "汪秀东",
+          "number": 96,
+          "heightCm": 188,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张京生",
+          "number": 24,
+          "heightCm": 192,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张义振",
+          "number": 0,
+          "heightCm": 186,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "余晨",
+          "number": 15,
+          "heightCm": 208,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "朱俊杰",
+          "number": 23,
+          "heightCm": 191,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吕文涛",
+          "number": 6,
+          "heightCm": 196,
+          "weightKg": 82,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "杨涛",
+          "number": 10,
+          "heightCm": 188,
+          "weightKg": 82,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "杨步川",
+          "number": 1,
+          "heightCm": 183,
+          "weightKg": 76,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "万昌东",
+          "number": 66,
+          "heightCm": 188,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        }
+      ]
+    },
+    {
+      "teamId": "bengbu",
+      "teamName": "蚌埠市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "梁军",
+        "headCoach": "杜威",
+        "assistantCoaches": [
+          "冯梦骁",
+          "强超"
+        ],
+        "staff": [
+          "李士化"
+        ],
+        "doctor": "王子诺"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "黄徐阳",
+          "inPlayerName": "阿克力·阿布都热和曼"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "沈嘉诚",
+          "inPlayerName": "徐煜峰"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "唐旭"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "欧开雨",
+          "number": 12,
+          "heightCm": 186,
+          "weightKg": 92,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "衡周超",
+          "number": 15,
+          "heightCm": 182,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "尚玉龙",
+          "number": 16,
+          "heightCm": 198,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "田敬强",
+          "number": 18,
+          "heightCm": 185,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "徐煜峰",
+          "number": 32,
+          "heightCm": 207,
+          "weightKg": 150,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "王文栋",
+          "number": 47,
+          "heightCm": 180,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "卞远庆",
+          "number": 5,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "周宇",
+          "number": 13,
+          "heightCm": 190,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王龙",
+          "number": 8,
+          "heightCm": 190,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "武佳祥",
+          "number": 26,
+          "heightCm": 185,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张建龙",
+          "number": 35,
+          "heightCm": 194,
+          "weightKg": 107,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "姚玉龙",
+          "number": 25,
+          "heightCm": 188,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "郑志远",
+          "number": 7,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "林骏驰",
+          "number": 11,
+          "heightCm": 196,
+          "weightKg": 109,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张伟浩",
+          "number": 17,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "齐春伟",
+          "number": 21,
+          "heightCm": 180,
+          "weightKg": 72,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "阿克力·阿布都热和曼",
+          "number": 0,
+          "heightCm": 190,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "张宇乐",
+          "number": 19,
+          "heightCm": 201,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张璇",
+          "number": 27,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "常海鹏",
+          "number": 67,
+          "heightCm": 193,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "唐旭",
+          "number": 2,
+          "heightCm": 186,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "bozhou",
+      "teamName": "亳州市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "马晓磊",
+        "headCoach": "林宏",
+        "assistantCoaches": [
+          "牛磊",
+          "王子宇"
+        ],
+        "staff": [
+          "张树梅"
+        ],
+        "doctor": "明广州"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "耿昊",
+          "inPlayerName": "范子波"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "苑骏",
+          "inPlayerName": "江鑫鹏"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "盛浩杰",
+          "number": 3,
+          "heightCm": 179,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张文",
+          "number": 4,
+          "heightCm": 178,
+          "weightKg": 72,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李泽辉",
+          "number": 27,
+          "heightCm": 181,
+          "weightKg": 78,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "江鑫鹏",
+          "number": 21,
+          "heightCm": 195,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "郭祥振",
+          "number": 1,
+          "heightCm": 183,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张晋",
+          "number": 24,
+          "heightCm": 184,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王一哲",
+          "number": 8,
+          "heightCm": 184,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王乐奇",
+          "number": 30,
+          "heightCm": 188,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张伟灿",
+          "number": 12,
+          "heightCm": 189,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李国靖",
+          "number": 11,
+          "heightCm": 190,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "卢文杰",
+          "number": 35,
+          "heightCm": 190,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王晓萌",
+          "number": 19,
+          "heightCm": 190,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张嘉亮",
+          "number": 17,
+          "heightCm": 192,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "江程",
+          "number": 7,
+          "heightCm": 192,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张以恒",
+          "number": 94,
+          "heightCm": 193,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邓景林",
+          "number": 2,
+          "heightCm": 193,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "贾昊霖",
+          "number": 5,
+          "heightCm": 200,
+          "weightKg": 100,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "万博文",
+          "number": 34,
+          "heightCm": 202,
+          "weightKg": 117,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "范子波",
+          "number": 6,
+          "heightCm": 197,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "孟杰",
+          "number": 9,
+          "heightCm": 188,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        }
+      ]
+    },
+    {
+      "teamId": "chizhou",
+      "teamName": "池州市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "章满群",
+        "headCoach": "张旭东",
+        "assistantCoaches": [
+          "马力",
+          "张干"
+        ],
+        "staff": [
+          "张志友"
+        ],
+        "doctor": "曹志农"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "唐文轩",
+          "inPlayerName": "胡良宇"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "章金明",
+          "inPlayerName": "马祥捷"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "杨川",
+          "inPlayerName": "陈浚哲"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "陈诺",
+          "number": 4,
+          "heightCm": 178,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙全",
+          "number": 77,
+          "heightCm": 183,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "齐昭鹏",
+          "number": 13,
+          "heightCm": 180,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王涛",
+          "number": 55,
+          "heightCm": 173,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "桂珺",
+          "number": 8,
+          "heightCm": 192,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "胡良宇",
+          "number": 24,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "施杨伦",
+          "number": 20,
+          "heightCm": 187,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "徐礼志",
+          "number": 12,
+          "heightCm": 186,
+          "weightKg": 75,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "费凡",
+          "number": 33,
+          "heightCm": 175,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吴全鑫",
+          "number": 13,
+          "heightCm": 198,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙浩",
+          "number": 11,
+          "heightCm": 181,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "葛安博",
+          "number": 3,
+          "heightCm": 182,
+          "weightKg": 78,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李晔",
+          "number": 23,
+          "heightCm": 182,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "余博文",
+          "number": 1,
+          "heightCm": 178,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张一鸣",
+          "number": 21,
+          "heightCm": 192,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡朝伟",
+          "number": 7,
+          "heightCm": 189,
+          "weightKg": 93,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "胡炎兵",
+          "number": 15,
+          "heightCm": 179,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "马祥捷",
+          "number": 16,
+          "heightCm": 205,
+          "weightKg": 130,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "陈浚哲",
+          "number": 88,
+          "heightCm": 191,
+          "weightKg": 84,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "徐光星",
+          "number": 6,
+          "heightCm": 187,
+          "weightKg": 83,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        }
+      ]
+    },
+    {
+      "teamId": "chuzhou",
+      "teamName": "滁州市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "李志",
+        "headCoach": "吕文辉",
+        "assistantCoaches": [
+          "李松",
+          "武立海"
+        ],
+        "staff": [
+          "王志勇"
+        ],
+        "doctor": "袁勇"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "张正康",
+          "inPlayerName": "范成林"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "周浩",
+          "inPlayerName": "李龙舸"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "阮本杨",
+          "inPlayerName": "邓东东"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "许正凯",
+          "number": 0,
+          "heightCm": 185,
+          "weightKg": 75,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张保田",
+          "number": 18,
+          "heightCm": 183,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈旭",
+          "number": 24,
+          "heightCm": 193,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙浩男",
+          "number": 88,
+          "heightCm": 192,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张豪",
+          "number": 99,
+          "heightCm": 198,
+          "weightKg": 134,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王鑫龙",
+          "number": 8,
+          "heightCm": 192,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "黄玉三",
+          "number": 33,
+          "heightCm": 188,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邓东东",
+          "number": 6,
+          "heightCm": 180,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "邓昊",
+          "number": 15,
+          "heightCm": 215,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙讯",
+          "number": 77,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "晋磊",
+          "number": 1,
+          "heightCm": 184,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "武海文",
+          "number": 9,
+          "heightCm": 200,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张启航",
+          "number": 16,
+          "heightCm": 199,
+          "weightKg": 100,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张宜文",
+          "number": 13,
+          "heightCm": 193,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "花永旺",
+          "number": 3,
+          "heightCm": 197,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孟鹏",
+          "number": 91,
+          "heightCm": 185,
+          "weightKg": 86,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王厚远",
+          "number": 78,
+          "heightCm": 192,
+          "weightKg": 84,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈为国",
+          "number": 7,
+          "heightCm": 189,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "范成林",
+          "number": 35,
+          "heightCm": 202,
+          "weightKg": 105,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "李龙舸",
+          "number": 34,
+          "heightCm": 197,
+          "weightKg": 100,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        }
+      ]
+    },
+    {
+      "teamId": "fuyang",
+      "teamName": "阜阳市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "陈升",
+        "headCoach": "孙力",
+        "assistantCoaches": [
+          "王晓东",
+          "张志强"
+        ],
+        "staff": [
+          "李乐"
+        ],
+        "doctor": "王阿龙"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "李政崇",
+          "inPlayerName": "贺赵杰"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "孙文龙",
+          "inPlayerName": "李迅"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "刘子祥"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "迟佳宝",
+          "number": 11,
+          "heightCm": 181,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李慕鑫",
+          "number": 5,
+          "heightCm": 188,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李孜涵",
+          "number": 8,
+          "heightCm": 184,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张雨涛",
+          "number": 9,
+          "heightCm": 208,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张子涵",
+          "number": 28,
+          "heightCm": 180,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李迅",
+          "number": 24,
+          "heightCm": 200,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "申浩龙",
+          "number": 0,
+          "heightCm": 198,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李长辉",
+          "number": 1,
+          "heightCm": 175,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "侯杰",
+          "number": 88,
+          "heightCm": 200,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "周嘉伟",
+          "number": 55,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张世琪",
+          "number": 12,
+          "heightCm": 192,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙帅康",
+          "number": 17,
+          "heightCm": 183,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李禹乐",
+          "number": 13,
+          "heightCm": 188,
+          "weightKg": 75,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陶勇猛",
+          "number": 21,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙靖尧",
+          "number": 66,
+          "heightCm": 198,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "马惊涛",
+          "number": 10,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张天傲",
+          "number": 22,
+          "heightCm": 180,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "郝庆",
+          "number": 99,
+          "heightCm": 198,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "贺赵杰",
+          "number": 33,
+          "heightCm": 192,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "刘子祥",
+          "number": 7,
+          "heightCm": 195,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "hefei",
+      "teamName": "合肥市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "王亮",
+        "headCoach": "张布君",
+        "assistantCoaches": [
+          "吴惠玲",
+          "阮永福"
+        ],
+        "staff": [
+          "梁宣传"
+        ],
+        "doctor": "徐宜武"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "孙彬凯",
+          "inPlayerName": "邓奕豪"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "程天豹"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "李泽国",
+          "number": 5,
+          "heightCm": 182,
+          "weightKg": 76,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈诺",
+          "number": 6,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张杰",
+          "number": 7,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "朱俊哲",
+          "number": 8,
+          "heightCm": 186,
+          "weightKg": 82,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "赵项冉",
+          "number": 9,
+          "heightCm": 187,
+          "weightKg": 76,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "卓芝鑫",
+          "number": 10,
+          "heightCm": 188,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张玉圣",
+          "number": 11,
+          "heightCm": 190,
+          "weightKg": 87,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "徐轩",
+          "number": 12,
+          "heightCm": 193,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "代乔丹",
+          "number": 15,
+          "heightCm": 194,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "曹守义",
+          "number": 16,
+          "heightCm": 195,
+          "weightKg": 125,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王赟翔",
+          "number": 17,
+          "heightCm": 200,
+          "weightKg": 103,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "马隽豪",
+          "number": 18,
+          "heightCm": 200,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "郑晓东",
+          "number": 19,
+          "heightCm": 200,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "魏俊杰",
+          "number": 20,
+          "heightCm": 200,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王麒淞",
+          "number": 21,
+          "heightCm": 203,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张宇",
+          "number": 22,
+          "heightCm": 203,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡士港",
+          "number": 23,
+          "heightCm": 200,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邓奕豪",
+          "number": 25,
+          "heightCm": 206,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "程天豹",
+          "number": 26,
+          "heightCm": 206,
+          "weightKg": 95,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "huaibei",
+      "teamName": "淮北市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": "initial-public-roster",
+      "staff": {
+        "leader": "卜凡迪",
+        "headCoach": "徐杰",
+        "assistantCoaches": [
+          "周祥",
+          "李文超"
+        ],
+        "staff": [
+          "彭治政"
+        ],
+        "doctor": "翟爱森"
+      },
+      "changes": [],
+      "players": [
+        {
+          "displayName": "汪广昭",
+          "number": 18,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "任楷",
+          "number": 24,
+          "heightCm": 184,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈加利",
+          "number": 2,
+          "heightCm": 188,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李文超",
+          "number": 1,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李顺庆",
+          "number": 31,
+          "heightCm": 195,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "袁兴隆",
+          "number": 8,
+          "heightCm": 193,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "祝彬",
+          "number": 12,
+          "heightCm": 194,
+          "weightKg": 98,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张帅",
+          "number": 9,
+          "heightCm": 195,
+          "weightKg": 98,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙成语",
+          "number": 13,
+          "heightCm": 190,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "曹锰东",
+          "number": 28,
+          "heightCm": 194,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "丁浩",
+          "number": 10,
+          "heightCm": 193,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吴子龙",
+          "number": 4,
+          "heightCm": 193,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "马岳",
+          "number": 11,
+          "heightCm": 202,
+          "weightKg": 130,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "赵鑫",
+          "number": 35,
+          "heightCm": 202,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李梁瑞",
+          "number": 16,
+          "heightCm": 197,
+          "weightKg": 100,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李柏孺",
+          "number": 7,
+          "heightCm": 196,
+          "weightKg": 108,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "卓标",
+          "number": 23,
+          "heightCm": 201,
+          "weightKg": 98,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "黄天佑",
+          "number": 6,
+          "heightCm": 194,
+          "weightKg": 96,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王志楠",
+          "number": 15,
+          "heightCm": 203,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张振楠",
+          "number": 3,
+          "heightCm": 187,
+          "weightKg": 87,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        }
+      ]
+    },
+    {
+      "teamId": "huainan",
+      "teamName": "淮南市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "刘涛",
+        "headCoach": "韦峰",
+        "assistantCoaches": [
+          "马光林",
+          "胡伟"
+        ],
+        "staff": [],
+        "doctor": ""
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "姚红成",
+          "inPlayerName": "卓伟凡"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "张飞龙",
+          "inPlayerName": "付典钦"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "夏瑞安"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "李冯泽昊",
+          "number": 13,
+          "heightCm": 198,
+          "weightKg": 93,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李洪波",
+          "number": 7,
+          "heightCm": 185,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "程晋虎",
+          "number": 24,
+          "heightCm": 188,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李陆",
+          "number": 10,
+          "heightCm": 195,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈多翔",
+          "number": 11,
+          "heightCm": 198,
+          "weightKg": 102,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "范翔",
+          "number": 15,
+          "heightCm": 199,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陆博文",
+          "number": 35,
+          "heightCm": 196,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡兆弘",
+          "number": 44,
+          "heightCm": 200,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "平润祺",
+          "number": 23,
+          "heightCm": 188,
+          "weightKg": 92,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "安政",
+          "number": 77,
+          "heightCm": 198,
+          "weightKg": 122,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "丁家源",
+          "number": 14,
+          "heightCm": 202,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "龙楚",
+          "number": 12,
+          "heightCm": 190,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "唐佳丰",
+          "number": 3,
+          "heightCm": 187,
+          "weightKg": 92,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "卓伟凡",
+          "number": 0,
+          "heightCm": 200,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "苏连堂",
+          "number": 9,
+          "heightCm": 186,
+          "weightKg": 93,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "付典钦",
+          "number": 6,
+          "heightCm": 188,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "张嘉琪",
+          "number": 2,
+          "heightCm": 188,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "许勇翔",
+          "number": 8,
+          "heightCm": 196,
+          "weightKg": 94,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "朱宇琦",
+          "number": 4,
+          "heightCm": 183,
+          "weightKg": 83,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "袁若滕",
+          "number": 5,
+          "heightCm": 183,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "夏瑞安",
+          "number": 45,
+          "heightCm": 188,
+          "weightKg": 92,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "huangshan",
+      "teamName": "黄山市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "蔡维敏",
+        "headCoach": "汪杰",
+        "assistantCoaches": [
+          "叶选成",
+          "陈凯波"
+        ],
+        "staff": [
+          "许旭"
+        ],
+        "doctor": ""
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "郭泽宇",
+          "inPlayerName": "韩冷"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "段伟豪"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "汪志勇",
+          "number": 1,
+          "heightCm": 180,
+          "weightKg": 71,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "涂志斌",
+          "number": 6,
+          "heightCm": 184,
+          "weightKg": 86,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张昊",
+          "number": 7,
+          "heightCm": 187,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "方豪",
+          "number": 8,
+          "heightCm": 174,
+          "weightKg": 81,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "方晓坚",
+          "number": 10,
+          "heightCm": 186,
+          "weightKg": 98,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王平",
+          "number": 11,
+          "heightCm": 183,
+          "weightKg": 79,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "罗思",
+          "number": 16,
+          "heightCm": 195,
+          "weightKg": 101,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "杨翰成",
+          "number": 17,
+          "heightCm": 173,
+          "weightKg": 68,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吴念",
+          "number": 22,
+          "heightCm": 183,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "江一",
+          "number": 23,
+          "heightCm": 191,
+          "weightKg": 93,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "方瑞",
+          "number": 24,
+          "heightCm": 181,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "杨柳",
+          "number": 26,
+          "heightCm": 195,
+          "weightKg": 80,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "韩冷",
+          "number": 2,
+          "heightCm": 180,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "吴涛辉",
+          "number": 39,
+          "heightCm": 195,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "潘政",
+          "number": 55,
+          "heightCm": 184,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙立建",
+          "number": 66,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "徐义祥",
+          "number": 99,
+          "heightCm": 185,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡子煜",
+          "number": 9,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "钱图",
+          "number": 15,
+          "heightCm": 193,
+          "weightKg": 97,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "段伟豪",
+          "number": 77,
+          "heightCm": 198,
+          "weightKg": 119,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "luan",
+      "teamName": "六安市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "吴道年",
+        "headCoach": "蒋凌飞",
+        "assistantCoaches": [
+          "张盛",
+          "邱永良"
+        ],
+        "staff": [
+          "徐刚"
+        ],
+        "doctor": "陈跃"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "董长亮",
+          "inPlayerName": "魏良柱"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "朱晓文",
+          "inPlayerName": "高凡"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "余紫勇",
+          "inPlayerName": "冯志康"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "汪涵",
+          "number": 7,
+          "heightCm": 193,
+          "weightKg": 190,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "黄皓宇",
+          "number": 25,
+          "heightCm": 190,
+          "weightKg": 190,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李毅",
+          "number": 1,
+          "heightCm": 180,
+          "weightKg": 160,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陶荣朕",
+          "number": 28,
+          "heightCm": 190,
+          "weightKg": 170,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈世玉",
+          "number": 12,
+          "heightCm": 195,
+          "weightKg": 200,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "赵志远",
+          "number": 27,
+          "heightCm": 195,
+          "weightKg": 215,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙李杰",
+          "number": 45,
+          "heightCm": 206,
+          "weightKg": 220,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "肖杰",
+          "number": 10,
+          "heightCm": 180,
+          "weightKg": 166,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张耀扬",
+          "number": 35,
+          "heightCm": 202,
+          "weightKg": 220,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李骐煜",
+          "number": 55,
+          "heightCm": 183,
+          "weightKg": 150,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李鹭",
+          "number": 5,
+          "heightCm": 186,
+          "weightKg": 170,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "魏元超",
+          "number": 11,
+          "heightCm": 180,
+          "weightKg": 160,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡智强",
+          "number": 17,
+          "heightCm": 204,
+          "weightKg": 230,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张杰",
+          "number": 21,
+          "heightCm": 195,
+          "weightKg": 230,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "冯志康",
+          "number": 77,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "曾浩杨",
+          "number": 3,
+          "heightCm": 188,
+          "weightKg": 180,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "高凡",
+          "number": 8,
+          "heightCm": 180,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "杨宇",
+          "number": 30,
+          "heightCm": 194,
+          "weightKg": 185,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "黄沪生",
+          "number": 0,
+          "heightCm": 190,
+          "weightKg": 164,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "魏良柱",
+          "number": 4,
+          "heightCm": 190,
+          "weightKg": 89,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        }
+      ]
+    },
+    {
+      "teamId": "maanshan",
+      "teamName": "马鞍山市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "吴军",
+        "headCoach": "刘超建",
+        "assistantCoaches": [
+          "蒋天缘",
+          "尤超"
+        ],
+        "staff": [
+          "张言睿"
+        ],
+        "doctor": ""
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "李怀宏",
+          "inPlayerName": "曹宜瑞"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "凌敏",
+          "inPlayerName": "张振洋"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "邱星隆",
+          "number": 23,
+          "heightCm": 190,
+          "weightKg": 105,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "杨德志",
+          "number": 8,
+          "heightCm": 191,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吕伟弟",
+          "number": 9,
+          "heightCm": 190,
+          "weightKg": 110,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张晓帅",
+          "number": 4,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邵德华",
+          "number": 7,
+          "heightCm": 186,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "宋亚南",
+          "number": 25,
+          "heightCm": 200,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙伟飞",
+          "number": 10,
+          "heightCm": 185,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "胡培",
+          "number": 2,
+          "heightCm": 190,
+          "weightKg": 92,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈学良",
+          "number": 13,
+          "heightCm": 195,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "曹宜瑞",
+          "number": 30,
+          "heightCm": 180,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "朱云鹏",
+          "number": 88,
+          "heightCm": 180,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "何思洋",
+          "number": 12,
+          "heightCm": 190,
+          "weightKg": 105,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈维亮",
+          "number": 1,
+          "heightCm": 193,
+          "weightKg": 93,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "潘子豪",
+          "number": 11,
+          "heightCm": 187,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张振洋",
+          "number": 22,
+          "heightCm": 183,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "汪振",
+          "number": 5,
+          "heightCm": 185,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "王胜",
+          "number": 21,
+          "heightCm": 195,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "骆健伟",
+          "number": 6,
+          "heightCm": 182,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李禹辰",
+          "number": 17,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "黄天辰",
+          "number": 15,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        }
+      ]
+    },
+    {
+      "teamId": "suzhou",
+      "teamName": "宿州市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "王伟强",
+        "headCoach": "刘须礼",
+        "assistantCoaches": [
+          "刘斌",
+          "吕瑞"
+        ],
+        "staff": [
+          "徐勇"
+        ],
+        "doctor": ""
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "邹霏霏",
+          "inPlayerName": "康传贺"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "律汝帅",
+          "inPlayerName": "蒋贺雷"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "陈卓文",
+          "inPlayerName": "毛吉远"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "李大稳",
+          "number": 55,
+          "heightCm": 183,
+          "weightKg": 95,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "许权威",
+          "number": 30,
+          "heightCm": 192,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张计事",
+          "number": 19,
+          "heightCm": 197,
+          "weightKg": 108,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "毛吉远",
+          "number": 68,
+          "heightCm": 185,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "贺冲",
+          "number": 18,
+          "heightCm": 198,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陆鑫宇",
+          "number": 4,
+          "heightCm": 182,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邵威",
+          "number": 6,
+          "heightCm": 185,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "池猛",
+          "number": 7,
+          "heightCm": 198,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "丁坤鹏",
+          "number": 8,
+          "heightCm": 187,
+          "weightKg": 86,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张施迪",
+          "number": 10,
+          "heightCm": 181,
+          "weightKg": 68,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李俊颉",
+          "number": 11,
+          "heightCm": 187,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘宇航",
+          "number": 5,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蒋贺雷",
+          "number": 1,
+          "heightCm": 195,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "张天骐",
+          "number": 77,
+          "heightCm": 190,
+          "weightKg": 88,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "康传贺",
+          "number": 9,
+          "heightCm": 202,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        }
+      ]
+    },
+    {
+      "teamId": "tongling",
+      "teamName": "铜陵市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "万方",
+        "headCoach": "郑涛",
+        "assistantCoaches": [
+          "胡亭迁"
+        ],
+        "staff": [],
+        "doctor": ""
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "李晓辰",
+          "inPlayerName": "刘韦江"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "徐浩华",
+          "inPlayerName": "王立栋"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "李旭康"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "郑涛",
+          "number": 6,
+          "heightCm": 176,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "牛守立",
+          "number": 4,
+          "heightCm": 190,
+          "weightKg": 120,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "樊添琦",
+          "number": 28,
+          "heightCm": 195,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孙东豪",
+          "number": 5,
+          "heightCm": 195,
+          "weightKg": 88,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "邢博泉",
+          "number": 81,
+          "heightCm": 193,
+          "weightKg": 120,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘念",
+          "number": 13,
+          "heightCm": 185,
+          "weightKg": 90,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "任昆鹏",
+          "number": 88,
+          "heightCm": 183,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吴声国",
+          "number": 27,
+          "heightCm": 198,
+          "weightKg": 98,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "巴合加那提",
+          "number": 15,
+          "heightCm": 180,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈俊宇",
+          "number": 11,
+          "heightCm": 195,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "鲍文忠",
+          "number": 35,
+          "heightCm": 190,
+          "weightKg": 80,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "余成英",
+          "number": 77,
+          "heightCm": 182,
+          "weightKg": 78,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "夏世强",
+          "number": 26,
+          "heightCm": 190,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张俊",
+          "number": 23,
+          "heightCm": 188,
+          "weightKg": 96,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "崔文强",
+          "number": 8,
+          "heightCm": 190,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蒋亚兰",
+          "number": 7,
+          "heightCm": 177,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘韦江",
+          "number": 0,
+          "heightCm": 187,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "王立栋",
+          "number": 10,
+          "heightCm": 203,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "李旭康",
+          "number": 1,
+          "heightCm": 183,
+          "weightKg": 76,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    },
+    {
+      "teamId": "wuhu",
+      "teamName": "芜湖市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "吕效学",
+        "headCoach": "杨勇杰",
+        "assistantCoaches": [
+          "朱宏峰",
+          "唐鹏"
+        ],
+        "staff": [
+          "程思"
+        ],
+        "doctor": "张月月"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "孙智博",
+          "inPlayerName": "江壹洋"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "陆宣桑",
+          "inPlayerName": "陆峰"
+        },
+        {
+          "type": "replace",
+          "outPlayerName": "罗钦铭",
+          "inPlayerName": "陈伟"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "陈诚",
+          "number": 15,
+          "heightCm": 198,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "臧文字",
+          "number": 55,
+          "heightCm": 182,
+          "weightKg": 73,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈伟",
+          "number": 4,
+          "heightCm": 180,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "计炜辰",
+          "number": 13,
+          "heightCm": 193,
+          "weightKg": 101,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "金绪昆",
+          "number": 3,
+          "heightCm": 190,
+          "weightKg": 105,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "吴东东",
+          "number": 0,
+          "heightCm": 175,
+          "weightKg": 65,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "江奕涛",
+          "number": 7,
+          "heightCm": 183,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘昕冉",
+          "number": 8,
+          "heightCm": 187,
+          "weightKg": 78,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "郑鹏涛",
+          "number": 1,
+          "heightCm": 190,
+          "weightKg": 97,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘远",
+          "number": 73,
+          "heightCm": 195,
+          "weightKg": 85,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "孟垚",
+          "number": 14,
+          "heightCm": 203,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "周诺言",
+          "number": 12,
+          "heightCm": 192,
+          "weightKg": 93,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "苗仁疆",
+          "number": 99,
+          "heightCm": 180,
+          "weightKg": 75,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张凡",
+          "number": 34,
+          "heightCm": 192,
+          "weightKg": 115,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李思",
+          "number": 16,
+          "heightCm": 171,
+          "weightKg": 70,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "方宏",
+          "number": 22,
+          "heightCm": 190,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "葛冉",
+          "number": 45,
+          "heightCm": 180,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "艾合买提·阿力木",
+          "number": 29,
+          "heightCm": 200,
+          "weightKg": 100,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "江壹洋",
+          "number": 50,
+          "heightCm": 203,
+          "weightKg": 105,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "陆峰",
+          "number": 17,
+          "heightCm": 189,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": true,
+          "rosterStatus": "adjustedIn"
+        }
+      ]
+    },
+    {
+      "teamId": "xuancheng",
+      "teamName": "宣城市代表队",
+      "rosterVersion": "2026-adjusted-v1",
+      "inheritedFrom": null,
+      "staff": {
+        "leader": "谷波",
+        "headCoach": "郭晓博",
+        "assistantCoaches": [
+          "李永清",
+          "李先俊"
+        ],
+        "staff": [
+          "王小平"
+        ],
+        "doctor": "何先平"
+      },
+      "changes": [
+        {
+          "type": "replace",
+          "outPlayerName": "李翊",
+          "inPlayerName": "马骋"
+        },
+        {
+          "type": "add",
+          "inPlayerName": "陈龙"
+        }
+      ],
+      "players": [
+        {
+          "displayName": "李玄武",
+          "number": 0,
+          "heightCm": 183,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "董宇飞",
+          "number": 1,
+          "heightCm": 193,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈林",
+          "number": 3,
+          "heightCm": 178,
+          "weightKg": 85,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "刘烨",
+          "number": 6,
+          "heightCm": 191,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "程鑫",
+          "number": 7,
+          "heightCm": 189,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "章哲浩",
+          "number": 8,
+          "heightCm": 195,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李海峰",
+          "number": 9,
+          "heightCm": 190,
+          "weightKg": 100,
+          "position": "forward",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张殷",
+          "number": 10,
+          "heightCm": 176,
+          "weightKg": 65,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "姚飞",
+          "number": 13,
+          "heightCm": 195,
+          "weightKg": 90,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "蔡晨",
+          "number": 15,
+          "heightCm": 205,
+          "weightKg": 130,
+          "position": "center",
+          "isRegisteredForeign": true,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "马骋",
+          "number": 12,
+          "heightCm": 178,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "adjustedIn"
+        },
+        {
+          "displayName": "艾芝勇",
+          "number": 24,
+          "heightCm": 183,
+          "weightKg": 86,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "赵旭康",
+          "number": 26,
+          "heightCm": 188,
+          "weightKg": 90,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "董正杰",
+          "number": 27,
+          "heightCm": 186,
+          "weightKg": 78,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "戈锋",
+          "number": 28,
+          "heightCm": 194,
+          "weightKg": 110,
+          "position": "center",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "周恒斌",
+          "number": 54,
+          "heightCm": 187,
+          "weightKg": 95,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "李敏",
+          "number": 61,
+          "heightCm": 198,
+          "weightKg": 105,
+          "position": "forward",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "林峰",
+          "number": 77,
+          "heightCm": 185,
+          "weightKg": 78,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "张再骏",
+          "number": 98,
+          "heightCm": 185,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "active"
+        },
+        {
+          "displayName": "陈龙",
+          "number": 11,
+          "heightCm": 182,
+          "weightKg": 80,
+          "position": "guard",
+          "isRegisteredForeign": false,
+          "rosterStatus": "added"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "profiles": {
+    "highExpectationHighBudget": {
+      "label": "高期望高预算",
+      "description": "市场大、预算足，但球迷期待转化为容错压力。",
+      "fanMoodDelta": -2,
+      "cityBondDelta": 0,
+      "negativeEventWeight": 1.15,
+      "positiveEventWeight": 0.95,
+      "goalIds": ["playoffs", "noLuxuryTax"]
+    },
+    "smallMarketHighPressure": {
+      "label": "小市场高威压",
+      "description": "市场小但主场威压极强，靠声量与魔鬼主场竞争。",
+      "fanMoodDelta": 3,
+      "cityBondDelta": 4,
+      "negativeEventWeight": 1.1,
+      "positiveEventWeight": 1.05,
+      "goalIds": ["devilThree", "playoffs"]
+    },
+    "allLocalLowTolerance": {
+      "label": "全本土低容错",
+      "description": "坚持全本土阵容，球迷对外援与资本运作容忍度低。",
+      "fanMoodDelta": 0,
+      "cityBondDelta": 5,
+      "negativeEventWeight": 1.25,
+      "positiveEventWeight": 0.85,
+      "goalIds": ["localShare60", "noLuxuryTax"]
+    },
+    "singleForeignTightBudget": {
+      "label": "单外援精打细算",
+      "description": "只用一名外援，薪资空间与本土轮换需要精算。",
+      "fanMoodDelta": 1,
+      "cityBondDelta": 4,
+      "negativeEventWeight": 1.05,
+      "positiveEventWeight": 1,
+      "goalIds": ["localShare60", "noLuxuryTax"]
+    },
+    "marketContender": {
+      "label": "市场型竞争者",
+      "description": "中等以上市场，目标是稳定进入季后赛。",
+      "fanMoodDelta": 0,
+      "cityBondDelta": 1,
+      "negativeEventWeight": 1,
+      "positiveEventWeight": 1,
+      "goalIds": ["playoffs", "winEight"]
+    },
+    "developmentMarket": {
+      "label": "成长型市场",
+      "description": "预算有限，靠年轻人成长和主场认同积累。",
+      "fanMoodDelta": 1,
+      "cityBondDelta": 2,
+      "negativeEventWeight": 0.95,
+      "positiveEventWeight": 1.1,
+      "goalIds": ["localShare60", "winEight"]
+    },
+    "devilFortress": {
+      "label": "魔鬼主场堡垒",
+      "description": "球迷密度高，主场氛围是核心竞争力。",
+      "fanMoodDelta": 2,
+      "cityBondDelta": 2,
+      "negativeEventWeight": 1,
+      "positiveEventWeight": 1.1,
+      "goalIds": ["devilThree", "fanMood75"]
+    },
+    "communityRooted": {
+      "label": "社区深耕型",
+      "description": "城市联结强，靠社区运营换取稳定支持。",
+      "fanMoodDelta": 0,
+      "cityBondDelta": 3,
+      "negativeEventWeight": 0.9,
+      "positiveEventWeight": 1.15,
+      "goalIds": ["fanMood75", "localShare60"]
+    }
+  },
+  "notes": "处境标签只提供初始情绪/联结增量、事件权重和目标提示，不覆盖 teams.json 的原始数值。"
+}

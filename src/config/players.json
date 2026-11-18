@@ -1,0 +1,12 @@
+{
+  "playerIdPrefix": "p",
+  "rosterSize": 12,
+  "startersCount": 5,
+  "attributeKeys": ["off", "def", "reb", "plm", "sta", "exp", "pot"],
+  "attributesMin": 0,
+  "attributesMax": 100,
+  "strengthBaseline": 70,
+  "strengthInfluence": 0.5,
+  "starterRolePriority": ["localCore", "foreignGuard", "foreignBig", "localRotation", "veteran", "youngProspect"],
+  "notes": "球员均为抽象实体，playerId 与 label 不含真实姓名；角色模板见 playerAttributes.json。"
+}

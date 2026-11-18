@@ -1,0 +1,35 @@
+{
+  "minSentences": 3,
+  "maxSentences": 5,
+  "quarterLine": [
+    "四节比分：{scores}（主队在前）"
+  ],
+  "quarter": [
+    "{leader} 首节打出 {diff} 分优势，开局节奏更稳",
+    "半场前 {leader} 确立 {diff} 分领先，比赛走势逐渐清晰",
+    "第三节 {leader} 单节净胜 {diff} 分，成为全场转折点",
+    "末节 {leader} 守住 {diff} 分优势，比赛失去悬念"
+  ],
+  "devil": [
+    "{team} 的魔鬼主场在声浪中生效，客队轮换与沟通受到影响"
+  ],
+  "clutch": [
+    "{text}"
+  ],
+  "garbage": [
+    "比赛进入垃圾时间，{benchCount} 名替补获得额外锻炼机会，主力提前休息"
+  ],
+  "fatigue": [
+    "{team} 多名主力疲劳偏高，后续赛程需要注意轮换"
+  ],
+  "injury": [
+    "本场出现 {count} 例伤病，{team} 的轮换深度受到影响"
+  ],
+  "mvp": [
+    "本场 MVP 为 {team} 的 {player}，贡献 {points} 分、{rebounds} 篮板与 {assists} 助攻"
+  ],
+  "result": [
+    "{winner} 以 {diff} 分优势拿下比赛",
+    "双方以 {homeScore}:{awayScore} 战平，关键回合未能分出胜负"
+  ]
+}

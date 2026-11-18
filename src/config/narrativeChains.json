@@ -1,0 +1,54 @@
+{
+  "chains": [
+    { "chainId": "sponsor_promise", "nextEventId": "local_shot_demand", "delayRounds": 4, "flag": "sponsorLocalPromise", "description": "接受赞助商本土首发要求后，本土球员开始要求更多出手权" },
+    { "chainId": "veteran_mentor", "nextEventId": "veteran_legacy", "delayRounds": 5, "flag": "veteranMentorPromise", "description": "承诺老将导师角色后，赛季后期迎来传承时刻" },
+    { "chainId": "youth_promise", "nextEventId": "youth_breakthrough", "delayRounds": 3, "flag": "youthMinutesPromise", "description": "开放新人出场时间后，年轻球员迎来突破" },
+    { "chainId": "foreign_trade", "nextEventId": "foreign_agent_followup", "delayRounds": 5, "flag": "foreignTradeRumor", "description": "拒绝外援报价后，经纪人再次接触" },
+    { "chainId": "community_promise", "nextEventId": "community_return", "delayRounds": 4, "flag": "communityInvestment", "description": "社区投入后，球迷代表带来回馈" },
+    { "chainId": "facility_promise", "nextEventId": "facility_payoff", "delayRounds": 5, "flag": "facilityInvestment", "description": "设施升级后，教练组反馈训练质量变化" }
+  ],
+  "cityNarratives": [
+    { "cityId": "huaibei", "label": "魔鬼主场保卫战", "eventIds": ["huaibei_devil_1", "huaibei_devil_2", "huaibei_devil_3"] },
+    { "cityId": "luan", "label": "全本土信仰", "eventIds": ["luan_local_1", "luan_local_2", "luan_local_3"] },
+    { "cityId": "hefei", "label": "省会期望压力", "eventIds": ["hefei_expect_1", "hefei_expect_2", "hefei_expect_3"] },
+    { "cityId": "wuhu", "label": "江城远征记忆", "eventIds": ["wuhu_road_1", "wuhu_road_2", "wuhu_road_3"] }
+  ],
+  "personalStories": [
+    {
+      "eventId": "family_absence",
+      "title": "家庭原因短暂缺阵",
+      "minRound": 5,
+      "minMinutes": 12,
+      "moraleRange": [20, 70],
+      "weight": 10,
+      "options": [
+        { "optionId": "grant_leave", "label": "批准请假", "effects": { "playerMorale": 4, "teamMorale": -1, "injuredGames": 1 } },
+        { "optionId": "keep_playing", "label": "希望坚持", "effects": { "playerMorale": -6, "teamMorale": 2, "fatigue": 4 } }
+      ]
+    },
+    {
+      "eventId": "rival_offer",
+      "title": "其他球队挖角",
+      "minRound": 7,
+      "minMinutes": 18,
+      "moraleRange": [40, 90],
+      "weight": 8,
+      "options": [
+        { "optionId": "counter_offer", "label": "加薪挽留", "effects": { "budget": -180, "playerMorale": 6, "teamMorale": 1 } },
+        { "optionId": "let_go", "label": "尊重选择", "effects": { "budget": 120, "playerMorale": -5, "teamMorale": -3 } }
+      ]
+    },
+    {
+      "eventId": "slump_confession",
+      "title": "状态低谷倾诉",
+      "minRound": 9,
+      "minMinutes": 10,
+      "moraleRange": [10, 60],
+      "weight": 9,
+      "options": [
+        { "optionId": "rest_and_support", "label": "轮休调整", "effects": { "playerMorale": 5, "teamMorale": 1, "fatigue": -8 } },
+        { "optionId": "public_confidence", "label": "公开信任", "effects": { "playerMorale": 2, "teamMorale": 3, "fanMood": -1 } }
+      ]
+    }
+  ]
+}

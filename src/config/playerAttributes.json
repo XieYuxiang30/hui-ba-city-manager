@@ -1,0 +1,223 @@
+{
+  "attributesMin": 0,
+  "attributesMax": 100,
+  "attributeKeys": ["off", "def", "reb", "plm", "sta", "exp", "pot"],
+  "attributeSchema": {
+    "subOffsetMin": -8,
+    "subOffsetMax": 8,
+    "sub": {
+      "off": ["three", "mid", "finish", "ft", "drive", "offBall"],
+      "def": ["steal", "block", "switch", "rimProtect", "contest"],
+      "reb": ["offReb", "defReb"],
+      "plm": ["assist", "handle", "vision"],
+      "sta": ["speed", "burst", "endurance"],
+      "exp": ["clutch", "playoffExp", "leadership"],
+      "mental": ["pressure", "stability", "desire"]
+    },
+    "subLabels": {
+      "three": "三分", "mid": "中投", "finish": "终结", "ft": "罚球", "drive": "突破", "offBall": "无球",
+      "steal": "抢断", "block": "盖帽", "switch": "换防", "rimProtect": "护框", "contest": "干扰",
+      "offReb": "前场板", "defReb": "后场板",
+      "assist": "传球", "handle": "控球", "vision": "视野",
+      "speed": "速度", "burst": "爆发", "endurance": "耐力",
+      "clutch": "关键球", "playoffExp": "季后赛经验", "leadership": "领导力",
+      "pressure": "抗压", "stability": "稳定", "desire": "求胜欲"
+    }
+  },
+  "usage": {
+    "offWeight": 0.6,
+    "plmWeight": 0.4,
+    "divisor": 100
+  },
+  "chemistry": {
+    "baseline": -0.5,
+    "plmWeight": 0.012,
+    "expWeight": 0.008,
+    "min": -1,
+    "max": 1,
+    "teamPlmBaseline": 60,
+    "teamPlmWeight": 0.05,
+    "biasSumWeight": 0.4,
+    "foreignIdeal": 0.3,
+    "foreignPenalty": 6,
+    "ratingMin": -5,
+    "ratingMax": 5,
+    "simulationWeight": 1,
+    "veteranAgeMin": 30,
+    "veteranExpThreshold": 75,
+    "lockerRoomRiskBase": 0.35,
+    "veteranRiskReduction": 0.6
+  },
+  "salaryBase": 200,
+  "salaryWeights": {
+    "off": 1.2,
+    "def": 0.8,
+    "reb": 0.7,
+    "plm": 0.9,
+    "exp": 0.5,
+    "pot": 1.0,
+    "sta": 0
+  },
+  "foreignPremium": 1.6,
+  "cityMarket": {
+    "baseline": 60,
+    "min": 0.85,
+    "max": 1.2
+  },
+  "contract": {
+    "yearsMin": 1,
+    "yearsMax": 4,
+    "buyoutCoeff": 0.45
+  },
+  "roleTemplates": {
+    "localCore": {
+      "label": "本土核心",
+      "count": 1,
+      "eligibility": "local",
+      "age": [24, 32],
+      "salaryCoeff": 1.3,
+      "usageWeight": 1.35,
+      "fatigue": [0, 8],
+      "injury": [0, 1],
+      "morale": [72, 88],
+      "attributes": {
+        "off": [75, 88],
+        "def": [60, 75],
+        "reb": [55, 70],
+        "plm": [65, 80],
+        "sta": [65, 80],
+        "exp": [60, 75],
+        "pot": [40, 65]
+      }
+    },
+    "localRotation": {
+      "label": "本土轮换",
+      "count": 3,
+      "eligibility": "local",
+      "age": [22, 30],
+      "salaryCoeff": 0.9,
+      "usageWeight": 1,
+      "fatigue": [0, 12],
+      "injury": [0, 1],
+      "morale": [65, 82],
+      "attributes": {
+        "off": [55, 70],
+        "def": [55, 70],
+        "reb": [50, 65],
+        "plm": [50, 65],
+        "sta": [60, 75],
+        "exp": [45, 60],
+        "pot": [40, 60]
+      }
+    },
+    "foreignBig": {
+      "label": "外援内线",
+      "count": 1,
+      "eligibility": "foreign",
+      "age": [26, 33],
+      "salaryCoeff": 1.4,
+      "usageWeight": 1.2,
+      "fatigue": [0, 10],
+      "injury": [0, 2],
+      "morale": [68, 84],
+      "attributes": {
+        "off": [75, 90],
+        "def": [70, 85],
+        "reb": [80, 92],
+        "plm": [45, 60],
+        "sta": [60, 75],
+        "exp": [65, 80],
+        "pot": [30, 50]
+      }
+    },
+    "foreignGuard": {
+      "label": "外援外线",
+      "count": 1,
+      "eligibility": "foreign",
+      "age": [26, 33],
+      "salaryCoeff": 1.4,
+      "usageWeight": 1.3,
+      "fatigue": [0, 10],
+      "injury": [0, 2],
+      "morale": [68, 86],
+      "attributes": {
+        "off": [80, 92],
+        "def": [60, 75],
+        "reb": [45, 60],
+        "plm": [70, 85],
+        "sta": [65, 80],
+        "exp": [65, 80],
+        "pot": [30, 50]
+      }
+    },
+    "youngProspect": {
+      "label": "年轻潜力",
+      "count": 3,
+      "eligibility": "local",
+      "age": [18, 22],
+      "salaryCoeff": 0.7,
+      "usageWeight": 0.75,
+      "fatigue": [0, 6],
+      "injury": [0, 1],
+      "morale": [70, 90],
+      "attributes": {
+        "off": [50, 65],
+        "def": [45, 60],
+        "reb": [45, 60],
+        "plm": [50, 65],
+        "sta": [70, 85],
+        "exp": [30, 45],
+        "pot": [75, 95]
+      }
+    },
+    "veteran": {
+      "label": "老将",
+      "count": 3,
+      "eligibility": "local",
+      "age": [32, 38],
+      "salaryCoeff": 0.8,
+      "usageWeight": 0.9,
+      "fatigue": [4, 18],
+      "injury": [0, 3],
+      "morale": [62, 80],
+      "attributes": {
+        "off": [55, 70],
+        "def": [60, 75],
+        "reb": [55, 70],
+        "plm": [70, 85],
+        "sta": [40, 55],
+        "exp": [80, 95],
+        "pot": [10, 25]
+      }
+    }
+  },
+  "positionFit": {
+    "same": 1,
+    "adjacent": 0.94,
+    "mismatch": 0.86,
+    "slotOrder": ["guard", "guard", "forward", "forward", "center"],
+    "smallLineupModifier": -1.5,
+    "bigLineupModifier": -1.2,
+    "smallLineupGuardCount": 4,
+    "bigLineupCenterCount": 3,
+    "centerScarcityThreshold": 2,
+    "centerScarcityReboundPenalty": 1.2,
+    "centerScarcityRimPenalty": 1
+  },
+  "bodyMapping": {
+    "heightBaseline": 190,
+    "weightBaseline": 85,
+    "heightReboundCoeff": 0.02,
+    "heightRimProtectCoeff": 0.03,
+    "weightStrengthCoeff": 0.02,
+    "weightFatiguePenaltyCoeff": 0.015,
+    "weightInjuryRiskCoeff": 0.01,
+    "anomalyWeightMin": 60,
+    "anomalyWeightMax": 160
+  },
+  "rosterImport": {
+    "min": 15,
+    "max": 22
+  },
+  "notes": "核心七维属性、角色区间、薪资系数、位置适配、身体映射与名单导入阈值；引擎只使用 playerId 与抽象属性。"
+}

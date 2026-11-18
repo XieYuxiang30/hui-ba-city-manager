@@ -1,0 +1,22 @@
+{
+  "options": [
+    {
+      "id": "low_key",
+      "label": "低调",
+      "description": "不刺激对手，但球迷热度略有回落。",
+      "effects": { "ownMorale": 1, "opponentMorale": 1, "fanMood": -1 }
+    },
+    {
+      "id": "tough",
+      "label": "强硬",
+      "description": "激发本队斗志并压制对手士气，但舆论风险上升。",
+      "effects": { "ownMorale": 2, "opponentMorale": -2, "fanMood": -2 }
+    },
+    {
+      "id": "humorous",
+      "label": "幽默",
+      "description": "拉近球迷距离，但更衣室专注度略降、对手也放松。",
+      "effects": { "ownMorale": -1, "opponentMorale": -1, "fanMood": 3 }
+    }
+  ]
+}

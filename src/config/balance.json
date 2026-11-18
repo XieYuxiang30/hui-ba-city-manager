@@ -1,0 +1,14 @@
+{
+  "seasons": 100,
+  "devilWinRateThreshold": 0.75,
+  "devilAdjustmentFactor": 0.85,
+  "devilMinimumBonus": 0,
+  "devilMinimumExtraCap": 0,
+  "scoreDecimals": 2,
+  "foreignTitleThreshold": 0.7,
+  "foreignDominantShare": 0.5,
+  "growthEventThreshold": 0.1,
+  "aiStrategyWinRateThreshold": 0.7,
+  "adjustmentApplied": true,
+  "notes": "100 赛季平衡脚本参数：魔鬼主场胜率超阈值时下调修正；外援主导球队夺冠占比超过 foreignTitleThreshold 时标记属性溢价失衡。"
+}

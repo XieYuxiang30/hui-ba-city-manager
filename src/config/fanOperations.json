@@ -1,0 +1,27 @@
+{
+  "cooldownRounds": 3,
+  "diminishFactor": 0.5,
+  "operations": [
+    {
+      "id": "home_event",
+      "label": "主场活动",
+      "description": "比赛日组织互动活动，提升球迷情绪与上座率，消耗预算。",
+      "cost": 180,
+      "effects": { "fanMood": 4, "cityBond": 1, "attendance": 0.02 }
+    },
+    {
+      "id": "open_day",
+      "label": "球迷开放日",
+      "description": "开放训练与见面会，球迷情绪与城市联结同步提升。",
+      "cost": 120,
+      "effects": { "fanMood": 3, "cityBond": 3, "attendance": 0.01 }
+    },
+    {
+      "id": "community",
+      "label": "社区公益",
+      "description": "深入社区建立长期认同，城市联结收益最高。",
+      "cost": 150,
+      "effects": { "fanMood": 2, "cityBond": 5, "attendance": 0.005 }
+    }
+  ]
+}

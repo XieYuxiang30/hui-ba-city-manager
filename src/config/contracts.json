@@ -1,0 +1,31 @@
+{
+  "renewalRound": 8,
+  "corePotThreshold": 75,
+  "ask": {
+    "baseRatio": 1.12,
+    "potWeight": 0.004,
+    "performanceWeight": 0.006,
+    "moraleWeight": 0.002,
+    "cityBondWeight": 0.001,
+    "maxRatio": 1.6
+  },
+  "negotiation": {
+    "pressDiscount": 0.92,
+    "pressFailureBase": 0.3,
+    "pressFailurePerPot": 0.002,
+    "pressFailureMax": 0.65,
+    "failMoraleDelta": -8,
+    "deferMoraleDelta": -2,
+    "successMoraleDelta": 3
+  },
+  "commitment": {
+    "minutesThreshold": 25,
+    "moralePenalty": -5,
+    "lockerRoomEventId": "role_commitment_breach"
+  },
+  "buyout": {
+    "fanMoodDelta": -3,
+    "cityBondDelta": -1,
+    "budgetWeight": 1
+  }
+}

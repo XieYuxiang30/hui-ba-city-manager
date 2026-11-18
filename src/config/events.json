@@ -1,0 +1,506 @@
+[
+  {
+    "eventId": "devil_night",
+    "templateId": "devilNight",
+    "params": { "p0_fanMood": 5, "p0_cityBond": 3, "p0_attendance": 0.06, "p0_fatigue": 2, "p1_budget": -120, "p1_injuryRisk": -0.01, "p1_fatigue": -2, "p1_fanMood": -1 },
+    "title": "魔鬼主场之夜",
+    "category": "主场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }, { "field": "devilActive", "op": "eq", "value": true }], "weight": 14, "priority": 1 },
+    "effects": { "fanMood": 1 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "open_stand", "label": "开放南看台", "description": "放大声浪，上座率与城市联结提升，但主力体能消耗增加。", "effects": { "fanMood": 5, "cityBond": 3, "attendance": 0.06, "fatigue": 2 } },
+      { "optionId": "control_crowd", "label": "限流控场", "description": "控制风险并减少消耗，但球迷热度略有回落。", "effects": { "budget": -120, "injuryRisk": -0.01, "fatigue": -2, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "long_road",
+    "templateId": "roadTrip",
+    "params": { "p0_budget": -260, "p0_fatigue": -4, "p0_morale": 2, "p0_offense": 0.8, "p1_budget": 90, "p1_fatigue": 4, "p1_injuryRisk": 0.015, "p1_defense": -0.6 },
+    "title": "远途客场连战",
+    "category": "客场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isAway", "op": "eq", "value": true }, { "field": "travelDistance", "op": "gte", "value": 80 }, { "field": "isBackToBack", "op": "eq", "value": true }], "weight": 12, "priority": 2 },
+    "effects": { "fatigue": 1 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "charter", "label": "包机直达", "description": "降低差旅消耗，但现金流出明显。", "effects": { "budget": -260, "fatigue": -4, "morale": 2, "offense": 0.8 } },
+      { "optionId": "local_train", "label": "高铁经济舱", "description": "节省预算，但疲劳与伤病风险上升。", "effects": { "budget": 90, "fatigue": 4, "injuryRisk": 0.015, "defense": -0.6 } }
+    ]
+  },
+  {
+    "eventId": "derby_week",
+    "templateId": "derbyWeek",
+    "params": { "p0_fanMood": 4, "p0_attendance": 0.05, "p0_morale": -1, "p0_offense": 0.6, "p1_morale": 3, "p1_defense": 0.7, "p1_budget": -80, "p1_fanMood": -1 },
+    "title": "德比周",
+    "category": "赛程",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isRivalry", "op": "eq", "value": true }], "weight": 13, "priority": 1 },
+    "effects": { "rivalryMod": 1 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "fan_rally", "label": "城市集结", "description": "德比氛围拉满，但压力也会传导到年轻球员。", "effects": { "fanMood": 4, "attendance": 0.05, "morale": -1, "offense": 0.6 } },
+      { "optionId": "quiet_focus", "label": "低调备战", "description": "稳定更衣室情绪，商业热度下降。", "effects": { "morale": 3, "defense": 0.7, "budget": -80, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "climate_discomfort",
+    "templateId": "climateChoice",
+    "params": { "p0_defense": 0.8, "p0_fatigue": 2, "p0_morale": 1, "p1_fatigue": -1, "p1_offense": -0.9, "p1_injuryRisk": 0.008 },
+    "title": "气候不适",
+    "category": "客场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "climateFactor", "op": "gte", "value": 1.05 }, { "field": "isAway", "op": "eq", "value": true }], "weight": 9 },
+    "effects": { "climateMod": 1 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "acclimatize", "label": "提前适应训练", "description": "降低气候影响，但占用休整时间。", "effects": { "defense": 0.8, "fatigue": 2, "morale": 1 } },
+      { "optionId": "rush_schedule", "label": "按原计划出行", "description": "保留体力安排，但比赛中更容易波动。", "effects": { "fatigue": -1, "offense": -0.9, "injuryRisk": 0.008 } }
+    ]
+  },
+  {
+    "eventId": "home_pressure",
+    "templateId": "homePressure",
+    "params": { "p0_morale": 3, "p0_defense": 0.6, "p0_localShare": -0.03, "p0_cityBond": -1, "p1_localShare": 0.05, "p1_fanMood": 2, "p1_offense": -0.7, "p1_fatigue": 1 },
+    "title": "主场压力",
+    "category": "主场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }, { "field": "isCritical", "op": "eq", "value": true }], "weight": 10 },
+    "effects": { "pressure": 1 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "veteran_voice", "label": "老将发声", "description": "稳定军心，但年轻球员上场时间被压缩。", "effects": { "morale": 3, "defense": 0.6, "localShare": -0.03, "cityBond": -1 } },
+      { "optionId": "youth_push", "label": "大胆启用新人", "description": "提高本土观感，短期失误风险上升。", "effects": { "localShare": 0.05, "fanMood": 2, "offense": -0.7, "fatigue": 1 } }
+    ]
+  },
+  {
+    "eventId": "foreign_offer",
+    "templateId": "foreignOffer",
+    "params": { "p0_budget": 420, "p0_morale": -4, "p0_fanMood": -3, "p0_cityBond": -2, "p1_budget": -160, "p1_morale": 4, "p1_offense": 0.5, "p1_cityBond": 1 },
+    "title": "外援报价",
+    "category": "商业",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "foreignShare", "op": "gte", "value": 0.3 }], "weight": 8 },
+    "effects": { "budget": 40 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "cash_in", "label": "接受报价", "description": "立刻获得现金，但外援士气与球迷观感受损。", "effects": { "budget": 420, "morale": -4, "fanMood": -3, "cityBond": -2 } },
+      { "optionId": "keep_core", "label": "拒绝报价", "description": "保住阵容稳定，需自掏奖金安抚。", "effects": { "budget": -160, "morale": 4, "offense": 0.5, "cityBond": 1 } }
+    ]
+  },
+  {
+    "eventId": "rookie_request",
+    "templateId": "rookieRequest",
+    "params": { "p0_localShare": 0.06, "p0_cityBond": 3, "p0_offense": -0.6, "p0_morale": 2, "p1_budget": -90, "p1_morale": 3, "p1_cityBond": 1, "p1_defense": 0.3 },
+    "title": "本土新星请战",
+    "category": "阵容",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "localShare", "op": "lte", "value": 0.6 }], "weight": 9 },
+    "effects": { "morale": 1 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "give_minutes", "label": "增加出场", "description": "本土占比与城市联结提升，短期效率下滑。", "effects": { "localShare": 0.06, "cityBond": 3, "offense": -0.6, "morale": 2 } },
+      { "optionId": "mentor_plan", "label": "安排导师计划", "description": "稳步成长但花费预算。", "effects": { "budget": -90, "morale": 3, "cityBond": 1, "defense": 0.3 } }
+    ]
+  },
+  {
+    "eventId": "sponsor_condition",
+    "templateId": "sponsorDeal",
+    "params": { "p0_budget": 320, "p0_fanMood": -3, "p0_attendance": -0.02, "p0_cityBond": -1, "p1_budget": 120, "p1_cityBond": 4, "p1_fanMood": 2, "p1_fatigue": 1 },
+    "title": "赞助商条件",
+    "category": "商业",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "budget", "op": "lte", "value": 8000 }], "weight": 10 },
+    "effects": { "budget": 20 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "exposure", "label": "增加露出", "description": "赞助收入提升，但球迷对广告密度不满。", "effects": { "budget": 320, "fanMood": -3, "attendance": -0.02, "cityBond": -1 } },
+      { "optionId": "community", "label": "绑定社区活动", "description": "城市联结上升，现金回报较少。", "effects": { "budget": 120, "cityBond": 4, "fanMood": 2, "fatigue": 1 } }
+    ]
+  },
+  {
+    "eventId": "typhoon_delay",
+    "title": "台风延期",
+    "category": "赛程",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "climateFactor", "op": "gte", "value": 1.08 }], "weight": 7 },
+    "effects": { "fatigue": -1 },
+    "cooldown": 5,
+    "options": [
+      { "optionId": "delay_game", "label": "申请延期", "description": "降低伤病风险，但门票收入与球迷情绪受损。", "effects": { "budget": -220, "fanMood": -4, "injuryRisk": -0.02, "fatigue": -3 } },
+      { "optionId": "play_through", "label": "照常比赛", "description": "保住收入，但恶劣条件下波动更大。", "effects": { "budget": 180, "injuryRisk": 0.02, "offense": -1, "attendance": -0.03 } }
+    ]
+  },
+  {
+    "eventId": "injury_recovery",
+    "templateId": "injuryChoice",
+    "params": { "p0_injuryRisk": 0.018, "p0_morale": 3, "p0_offense": 0.7, "p0_budget": -80, "p1_injuryRisk": -0.015, "p1_defense": -0.8, "p1_morale": -1, "p1_fatigue": -4 },
+    "title": "伤病恢复选择",
+    "category": "伤病",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "injuredCount", "op": "gte", "value": 1 }], "weight": 12, "priority": 1 },
+    "effects": { "injuryRisk": -0.005 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "aggressive_rehab", "label": "激进康复", "description": "更快回到轮换，但复发概率提高。", "effects": { "injuryRisk": 0.018, "morale": 3, "offense": 0.7, "budget": -80 } },
+      { "optionId": "full_rest", "label": "彻底休息", "description": "降低风险，但短期战力下降。", "effects": { "injuryRisk": -0.015, "defense": -0.8, "morale": -1, "fatigue": -4 } }
+    ]
+  },
+  {
+    "eventId": "local_media",
+    "title": "本地媒体追问",
+    "category": "舆论",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "round", "op": "gte", "value": 3 }], "weight": 7 },
+    "effects": { "fanMood": 0.5 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "open_press", "label": "开放沟通", "description": "提升信任，但暴露更多战术信息。", "effects": { "fanMood": 3, "cityBond": 2, "defense": -0.5, "morale": -1 } },
+      { "optionId": "short_answer", "label": "简短回应", "description": "保护战术，舆论热度降低。", "effects": { "defense": 0.6, "fanMood": -2, "budget": 40, "morale": 1 } }
+    ]
+  },
+  {
+    "eventId": "away_chants",
+    "title": "客场嘘声",
+    "category": "客场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isAway", "op": "eq", "value": true }, { "field": "devilActive", "op": "eq", "value": true }], "weight": 8 },
+    "effects": { "morale": -0.5 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "silence_crowd", "label": "用防守回应", "description": "提升防守专注度，消耗体能。", "effects": { "defense": 1, "fatigue": 3, "morale": 1, "injuryRisk": 0.004 } },
+      { "optionId": "engage_fans", "label": "与球迷互动", "description": "缓解心理压力，但分散战术准备。", "effects": { "morale": 3, "offense": -0.6, "cityBond": -1, "fanMood": 1 } }
+    ]
+  },
+  {
+    "eventId": "market_activation",
+    "title": "市场激活计划",
+    "category": "商业",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "hasCultureTag", "op": "has", "value": "第二现场推广城市" }], "weight": 9 },
+    "effects": { "budget": 30 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "second_screen", "label": "扩大第二现场", "description": "提升上座与收入，运营支出增加。", "effects": { "budget": 240, "attendance": 0.05, "fanMood": 3, "cityBond": 2 } },
+      { "optionId": "targeted_ads", "label": "精准投放", "description": "节约成本，但城市联结收益有限。", "effects": { "budget": 80, "attendance": 0.01, "morale": 1, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "veteran_leadership",
+    "title": "老将领导力",
+    "category": "阵容",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "round", "op": "gte", "value": 6 }], "weight": 8 },
+    "effects": { "morale": 1 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "captain_meeting", "label": "队长会议", "description": "稳定更衣室，但战术调整窗口收窄。", "effects": { "morale": 4, "defense": 0.5, "offense": -0.4, "fatigue": 1 } },
+      { "optionId": "youth_council", "label": "青年议事会", "description": "激活年轻人，老将情绪略降。", "effects": { "localShare": 0.04, "morale": 2, "cityBond": 2, "defense": -0.5 } }
+    ]
+  },
+  {
+    "eventId": "rest_rotation",
+    "templateId": "rotationChoice",
+    "params": { "p0_fatigue": -5, "p0_injuryRisk": -0.012, "p0_offense": -1, "p0_morale": -1, "p1_offense": 1, "p1_defense": 0.6, "p1_fatigue": 5, "p1_injuryRisk": 0.015 },
+    "title": "轮换抉择",
+    "category": "阵容",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isBackToBack", "op": "eq", "value": true }], "weight": 9 },
+    "effects": { "fatigue": 0.5 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "rest_starters", "label": "轮休主力", "description": "降低伤病与疲劳，短期实力下滑。", "effects": { "fatigue": -5, "injuryRisk": -0.012, "offense": -1, "morale": -1 } },
+      { "optionId": "full_lineup", "label": "全主力出战", "description": "争取胜利，但体能代价明显。", "effects": { "offense": 1, "defense": 0.6, "fatigue": 5, "injuryRisk": 0.015 } }
+    ]
+  },
+  {
+    "eventId": "ticket_price",
+    "templateId": "ticketPrice",
+    "params": { "p0_budget": 280, "p0_attendance": -0.04, "p0_fanMood": -3, "p0_cityBond": -1, "p1_budget": -160, "p1_attendance": 0.06, "p1_fanMood": 4, "p1_cityBond": 2 },
+    "title": "票价调整",
+    "category": "商业",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 8 },
+    "effects": { "budget": 20 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "raise_price", "label": "提高票价", "description": "单场收入增加，上座率与情绪承压。", "effects": { "budget": 280, "attendance": -0.04, "fanMood": -3, "cityBond": -1 } },
+      { "optionId": "lower_price", "label": "惠民票价", "description": "上座与口碑提升，收入下降。", "effects": { "budget": -160, "attendance": 0.06, "fanMood": 4, "cityBond": 2 } }
+    ]
+  },
+  {
+    "eventId": "youth_gala",
+    "title": "青训之夜",
+    "category": "舆论",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "hasCultureTag", "op": "has", "value": "村BA活跃" }], "weight": 9 },
+    "effects": { "cityBond": 1 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "youth_showcase", "label": "本土球员展示", "description": "城市认同提升，战术磨合时间减少。", "effects": { "cityBond": 5, "localShare": 0.05, "offense": -0.5, "budget": -70 } },
+      { "optionId": "community_festival", "label": "社区嘉年华", "description": "球迷情绪上涨，体能安排被打乱。", "effects": { "fanMood": 4, "attendance": 0.04, "fatigue": 2, "defense": -0.3 } }
+    ]
+  },
+  {
+    "eventId": "quota_dispute",
+    "title": "外援名额争议",
+    "category": "舆论",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "foreignShare", "op": "gte", "value": 0.4 }], "weight": 10 },
+    "effects": { "fanMood": -0.5 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "explain_plan", "label": "公开说明", "description": "稳定舆论，但外援士气下降。", "effects": { "fanMood": 3, "cityBond": 2, "morale": -3, "budget": -60 } },
+      { "optionId": "double_down", "label": "坚持外援核心", "description": "短期战力强，城市联结受损。", "effects": { "offense": 1.1, "morale": 2, "cityBond": -4, "fanMood": -3 } }
+    ]
+  },
+  {
+    "eventId": "city_rally",
+    "title": "城市荣誉动员",
+    "category": "主场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }, { "field": "winRate", "op": "gte", "value": 0.55 }], "weight": 9 },
+    "effects": { "fanMood": 1 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "city_slogan", "label": "全城口号", "description": "氛围提升，但对手也会针对性备战。", "effects": { "fanMood": 4, "attendance": 0.04, "defense": -0.5, "morale": 1 } },
+      { "optionId": "closed_session", "label": "闭门动员", "description": "强化执行，外部热度下降。", "effects": { "defense": 1, "morale": 3, "attendance": -0.03, "fanMood": -2 } }
+    ]
+  },
+  {
+    "eventId": "financial_audit",
+    "templateId": "financialAudit",
+    "params": { "p0_budget": 360, "p0_morale": -4, "p0_fatigue": 2, "p0_fanMood": -1, "p1_budget": -300, "p1_morale": 4, "p1_cityBond": 3, "p1_offense": 0.5 },
+    "title": "财务审计",
+    "category": "商业",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "budget", "op": "lte", "value": 6000 }], "weight": 11, "priority": 2 },
+    "effects": { "budget": -20 },
+    "cooldown": 5,
+    "options": [
+      { "optionId": "cut_cost", "label": "压缩支出", "description": "现金改善，但球队士气受损。", "effects": { "budget": 360, "morale": -4, "fatigue": 2, "fanMood": -1 } },
+      { "optionId": "invest_growth", "label": "继续投入", "description": "保持战力与口碑，现金压力加大。", "effects": { "budget": -300, "morale": 4, "cityBond": 3, "offense": 0.5 } }
+    ]
+  },
+  {
+    "eventId": "travel_companion",
+    "title": "随行球迷专列",
+    "category": "客场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isAway", "op": "eq", "value": true }, { "field": "travelDistance", "op": "gte", "value": 45 }], "weight": 8 },
+    "effects": { "fanMood": 0.5 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "subsidized_train", "label": "补贴专列", "description": "客场氛围改善，成本上升。", "effects": { "budget": -180, "morale": 3, "cityBond": 2, "fanMood": 2 } },
+      { "optionId": "self_funded", "label": "球迷自费", "description": "节约预算，但客场声量有限。", "effects": { "budget": 60, "morale": -1, "fanMood": 1, "defense": -0.4 } }
+    ]
+  },
+  {
+    "eventId": "home_contest",
+    "title": "主场助威竞赛",
+    "category": "主场",
+    "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }, { "field": "fanMood", "op": "gte", "value": 70 }], "weight": 8 },
+    "effects": { "attendance": 0.01 },
+    "cooldown": 3,
+    "options": [
+      { "optionId": "contest_prize", "label": "设置奖品", "description": "上座率提升，支出增加。", "effects": { "attendance": 0.05, "budget": -110, "fanMood": 3, "cityBond": 1 } },
+      { "optionId": "simple_board", "label": "简单看板", "description": "低成本维持氛围，提升有限。", "effects": { "budget": -20, "fanMood": 1, "attendance": 0.01, "morale": 1 } }
+    ]
+  },
+  {
+    "eventId": "charity_clinic",
+    "title": "城市篮球公益课",
+    "category": "舆论",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "cityBond", "op": "lte", "value": 70 }], "weight": 8 },
+    "effects": { "cityBond": 0.5 },
+    "cooldown": 4,
+    "options": [
+      { "optionId": "player_visit", "label": "球员出席", "description": "城市联结提升，球员恢复时间减少。", "effects": { "cityBond": 5, "fanMood": 2, "fatigue": 3, "morale": 1 } },
+      { "optionId": "fund_only", "label": "资金赞助", "description": "降低体能消耗，但情感连接较弱。", "effects": { "budget": -140, "cityBond": 2, "fanMood": 1, "morale": -1 } }
+    ]
+  },
+  {
+    "eventId": "momentum_swing",
+    "title": "连胜/连败节点",
+    "category": "赛程",
+    "phase": "post",
+    "trigger": { "conditions": [{ "field": "streakAbs", "op": "gte", "value": 2 }], "weight": 9 },
+    "effects": { "morale": 0.5 },
+    "cooldown": 2,
+    "options": [
+      { "optionId": "ride_wave", "label": "乘胜追击", "description": "提升士气与进攻，但体能风险累积。", "effects": { "morale": 4, "offense": 0.8, "fatigue": 3, "injuryRisk": 0.008 } },
+      { "optionId": "reset_focus", "label": "重置心态", "description": "改善防守与恢复，进攻锐气略降。", "effects": { "defense": 0.9, "fatigue": -3, "offense": -0.4, "morale": 1 } }
+    ]
+  },
+  {
+    "eventId": "local_shot_demand", "title": "本土球员要求更多出手权", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "grant_shots", "label": "增加本土球权", "description": "本土出场与满意度提升，外援使用率下降。", "effects": { "localShare": 0.06, "morale": 3, "fanMood": 2 } },
+      { "optionId": "hold_line", "label": "维持战术", "description": "保持外援主导，但本土核心士气下降。", "effects": { "morale": -4, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "veteran_legacy", "title": "老将传承时刻", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "honor_veteran", "label": "致敬仪式", "description": "更衣室凝聚提升，预算小幅支出。", "effects": { "budget": -100, "morale": 5, "cityBond": 2 } },
+      { "optionId": "focus_game", "label": "专注比赛", "description": "节省预算，但老将情绪略降。", "effects": { "morale": -2, "defense": 0.5 } }
+    ]
+  },
+  {
+    "eventId": "youth_breakthrough", "title": "年轻球员突破", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "expand_role", "label": "扩大角色", "description": "年轻球员成长加速，短期波动上升。", "effects": { "morale": 3, "offense": 0.5, "fatigue": 2 } },
+      { "optionId": "protect_minutes", "label": "控制出场", "description": "保护轮换稳定性，成长机会减少。", "effects": { "defense": 0.4, "morale": -2 } }
+    ]
+  },
+  {
+    "eventId": "foreign_agent_followup", "title": "外援经纪人再次接触", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "reopen_talk", "label": "重启谈判", "description": "薪资压力上升，外援满意度提升。", "effects": { "budget": -150, "morale": 3 } },
+      { "optionId": "decline_again", "label": "再次拒绝", "description": "保持薪资结构，球迷情绪小幅波动。", "effects": { "fanMood": -2, "morale": -1 } }
+    ]
+  },
+  {
+    "eventId": "community_return", "title": "社区回馈", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "accept_return", "label": "接受回馈", "description": "城市联结与球迷情绪提升。", "effects": { "cityBond": 5, "fanMood": 3 } },
+      { "optionId": "keep_distance", "label": "保持距离", "description": "避免舆论关注，联结收益有限。", "effects": { "cityBond": 1, "budget": 40 } }
+    ]
+  },
+  {
+    "eventId": "facility_payoff", "title": "设施升级反馈", "category": "事件链", "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "trust_staff", "label": "信任教练组", "description": "疲劳下降，成长环境改善。", "effects": { "fatigue": -4, "morale": 2 } },
+      { "optionId": "push_results", "label": "要求成绩", "description": "短期专注提升，恢复空间被压缩。", "effects": { "offense": 0.6, "fatigue": 3, "morale": -1 } }
+    ]
+  },
+  {
+    "eventId": "huaibei_devil_1", "title": "淮北：魔鬼主场保卫战·动员", "category": "城市叙事", "cityNarrative": "huaibei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": { "fanMood": 1 }, "cooldown": 3,
+    "options": [
+      { "optionId": "rally", "label": "全城动员", "description": "主场声浪提升，球迷情绪上涨。", "effects": { "fanMood": 4, "attendance": 0.03, "fatigue": 2 } },
+      { "optionId": "steady", "label": "稳住节奏", "description": "减少消耗，声浪收益较低。", "effects": { "defense": 0.5, "fatigue": -2, "fanMood": 1 } }
+    ]
+  },
+  {
+    "eventId": "huaibei_devil_2", "title": "淮北：魔鬼主场保卫战·考验", "category": "城市叙事", "cityNarrative": "huaibei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "hold", "label": "守住主场", "description": "城市联结提升。", "effects": { "cityBond": 4, "morale": 2 } },
+      { "optionId": "rotate", "label": "轮换应对", "description": "保护主力体能，球迷略有微词。", "effects": { "fatigue": -3, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "huaibei_devil_3", "title": "淮北：魔鬼主场保卫战·传承", "category": "城市叙事", "cityNarrative": "huaibei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "ceremony", "label": "南看台仪式", "description": "球迷情绪与城市联结双升。", "effects": { "fanMood": 5, "cityBond": 4 } },
+      { "optionId": "business", "label": "商业合作", "description": "增加预算，情感收益较低。", "effects": { "budget": 180, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "luan_local_1", "title": "六安：全本土信仰·宣言", "category": "城市叙事", "cityNarrative": "luan", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "declare", "label": "公开宣言", "description": "本土认同提升，外援压力上升。", "effects": { "cityBond": 5, "fanMood": 2 } },
+      { "optionId": "quiet", "label": "低调执行", "description": "保持稳定，情绪变化小。", "effects": { "morale": 2, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "luan_local_2", "title": "六安：全本土信仰·阵容", "category": "城市叙事", "cityNarrative": "luan", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "trust_local", "label": "信任本土", "description": "本土出场提升，短期效率波动。", "effects": { "localShare": 0.07, "morale": 2, "offense": -0.3 } },
+      { "optionId": "balance", "label": "内外平衡", "description": "维持竞争力，本土诉求被搁置。", "effects": { "defense": 0.6, "cityBond": -1 } }
+    ]
+  },
+  {
+    "eventId": "luan_local_3", "title": "六安：全本土信仰·回应", "category": "城市叙事", "cityNarrative": "luan", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "community", "label": "社区共鸣", "description": "城市联结大幅提升。", "effects": { "cityBond": 6, "fanMood": 2 } },
+      { "optionId": "sponsor", "label": "商业赞助", "description": "预算增加，城市认同略降。", "effects": { "budget": 200, "cityBond": -1 } }
+    ]
+  },
+  {
+    "eventId": "hefei_expect_1", "title": "合肥：省会期望压力·开幕", "category": "城市叙事", "cityNarrative": "hefei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "embrace", "label": "拥抱期待", "description": "士气提升，压力带来的波动上升。", "effects": { "morale": 4, "offense": -0.3 } },
+      { "optionId": "lower", "label": "降低预期", "description": "稳住更衣室，球迷热情回落。", "effects": { "morale": 2, "fanMood": -2 } }
+    ]
+  },
+  {
+    "eventId": "hefei_expect_2", "title": "合肥：省会期望压力·质疑", "category": "城市叙事", "cityNarrative": "hefei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "respond", "label": "强势回应", "description": "球迷情绪回升，体能消耗增加。", "effects": { "fanMood": 4, "fatigue": 3 } },
+      { "optionId": "ignore", "label": "专注训练", "description": "防守改善，舆论热度下降。", "effects": { "defense": 0.7, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "hefei_expect_3", "title": "合肥：省会期望压力·答卷", "category": "城市叙事", "cityNarrative": "hefei", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "deliver", "label": "用胜利回答", "description": "城市联结提升。", "effects": { "cityBond": 5, "morale": 3 } },
+      { "optionId": "invest", "label": "加大投入", "description": "预算支出换短期战力。", "effects": { "budget": -200, "offense": 0.8 } }
+    ]
+  },
+  {
+    "eventId": "wuhu_road_1", "title": "芜湖：江城远征记忆·启程", "category": "城市叙事", "cityNarrative": "wuhu", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "share", "label": "分享远征故事", "description": "球迷情绪提升。", "effects": { "fanMood": 3, "cityBond": 2 } },
+      { "optionId": "save", "label": "节省开支", "description": "预算增加，热度下降。", "effects": { "budget": 120, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "wuhu_road_2", "title": "芜湖：江城远征记忆·客场", "category": "城市叙事", "cityNarrative": "wuhu", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "carry", "label": "延续远征精神", "description": "士气提升，长途消耗增加。", "effects": { "morale": 4, "fatigue": 3 } },
+      { "optionId": "rest", "label": "以逸待劳", "description": "体能恢复，客场气势略降。", "effects": { "fatigue": -4, "morale": -1 } }
+    ]
+  },
+  {
+    "eventId": "wuhu_road_3", "title": "芜湖：江城远征记忆·归来", "category": "城市叙事", "cityNarrative": "wuhu", "phase": "pre",
+    "trigger": { "conditions": [{ "field": "isHome", "op": "eq", "value": true }], "weight": 7, "priority": 3 }, "effects": {}, "cooldown": 3,
+    "options": [
+      { "optionId": "welcome", "label": "球迷欢迎仪式", "description": "城市联结与球迷情绪双升。", "effects": { "cityBond": 4, "fanMood": 4 } },
+      { "optionId": "business", "label": "商务答谢", "description": "预算增加，情感收益有限。", "effects": { "budget": 180, "fanMood": -1 } }
+    ]
+  },
+  {
+    "eventId": "family_absence", "title": "家庭原因短暂缺阵", "category": "个人故事", "personalStory": true, "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "grant_leave", "label": "批准请假", "description": "球员士气提升，球队短暂缺人。", "effects": { "morale": 4, "fanMood": -1 } },
+      { "optionId": "keep_playing", "label": "希望坚持", "description": "球队士气稳定，球员状态受影响。", "effects": { "morale": -5, "teamMorale": 2 } }
+    ]
+  },
+  {
+    "eventId": "rival_offer", "title": "其他球队挖角", "category": "个人故事", "personalStory": true, "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "counter_offer", "label": "加薪挽留", "description": "预算支出换稳定。", "effects": { "budget": -180, "morale": 5 } },
+      { "optionId": "let_go", "label": "尊重选择", "description": "获得补偿，球队士气下降。", "effects": { "budget": 120, "morale": -4, "teamMorale": -3 } }
+    ]
+  },
+  {
+    "eventId": "slump_confession", "title": "状态低谷倾诉", "category": "个人故事", "personalStory": true, "phase": "post",
+    "trigger": { "conditions": [], "weight": 1, "priority": 1 }, "effects": {}, "cooldown": 0,
+    "options": [
+      { "optionId": "rest_and_support", "label": "轮休调整", "description": "球员恢复，球队短期轮换承压。", "effects": { "fatigue": -8, "morale": 5, "teamMorale": -1 } },
+      { "optionId": "public_confidence", "label": "公开信任", "description": "球队士气提升，舆论略有风险。", "effects": { "teamMorale": 3, "fanMood": -1 } }
+    ]
+  }
+]

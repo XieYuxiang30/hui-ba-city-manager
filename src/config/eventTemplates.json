@@ -1,0 +1,101 @@
+{
+  "templates": [
+    {
+      "templateId": "devilNight",
+      "title": "魔鬼主场之夜",
+      "options": [
+        { "optionId": "open_stand", "label": "开放南看台", "description": "放大声浪，上座率与城市联结提升，但主力体能消耗增加。", "effectPrefix": "p0", "effects": ["fanMood", "cityBond", "attendance", "fatigue"] },
+        { "optionId": "control_crowd", "label": "限流控场", "description": "控制风险并减少消耗，但球迷热度略有回落。", "effectPrefix": "p1", "effects": ["budget", "injuryRisk", "fatigue", "fanMood"] }
+      ]
+    },
+    {
+      "templateId": "roadTrip",
+      "title": "远途客场连战",
+      "options": [
+        { "optionId": "charter", "label": "包机直达", "description": "降低差旅消耗，但现金流出明显。", "effectPrefix": "p0", "effects": ["budget", "fatigue", "morale", "offense"] },
+        { "optionId": "local_train", "label": "高铁经济舱", "description": "节省预算，但疲劳与伤病风险上升。", "effectPrefix": "p1", "effects": ["budget", "fatigue", "injuryRisk", "defense"] }
+      ]
+    },
+    {
+      "templateId": "derbyWeek",
+      "title": "德比周",
+      "options": [
+        { "optionId": "fan_rally", "label": "城市集结", "description": "德比氛围拉满，但压力也会传导到年轻球员。", "effectPrefix": "p0", "effects": ["fanMood", "attendance", "morale", "offense"] },
+        { "optionId": "quiet_focus", "label": "低调备战", "description": "稳定更衣室情绪，商业热度下降。", "effectPrefix": "p1", "effects": ["morale", "defense", "budget", "fanMood"] }
+      ]
+    },
+    {
+      "templateId": "climateChoice",
+      "title": "气候不适",
+      "options": [
+        { "optionId": "acclimatize", "label": "提前适应训练", "description": "降低气候影响，但占用休整时间。", "effectPrefix": "p0", "effects": ["defense", "fatigue", "morale"] },
+        { "optionId": "rush_schedule", "label": "按原计划出行", "description": "保留体力安排，但比赛中更容易波动。", "effectPrefix": "p1", "effects": ["fatigue", "offense", "injuryRisk"] }
+      ]
+    },
+    {
+      "templateId": "homePressure",
+      "title": "主场压力",
+      "options": [
+        { "optionId": "veteran_voice", "label": "老将发声", "description": "稳定军心，但年轻球员上场时间被压缩。", "effectPrefix": "p0", "effects": ["morale", "defense", "localShare", "cityBond"] },
+        { "optionId": "youth_push", "label": "大胆启用新人", "description": "提高本土观感，短期失误风险上升。", "effectPrefix": "p1", "effects": ["localShare", "fanMood", "offense", "fatigue"] }
+      ]
+    },
+    {
+      "templateId": "foreignOffer",
+      "title": "外援报价",
+      "options": [
+        { "optionId": "cash_in", "label": "接受报价", "description": "立刻获得现金，但外援士气与球迷观感受损。", "effectPrefix": "p0", "effects": ["budget", "morale", "fanMood", "cityBond"] },
+        { "optionId": "keep_core", "label": "拒绝报价", "description": "保住阵容稳定，需自掏奖金安抚。", "effectPrefix": "p1", "effects": ["budget", "morale", "offense", "cityBond"] }
+      ]
+    },
+    {
+      "templateId": "rookieRequest",
+      "title": "本土新星请战",
+      "options": [
+        { "optionId": "give_minutes", "label": "增加出场", "description": "本土占比与城市联结提升，短期效率下滑。", "effectPrefix": "p0", "effects": ["localShare", "cityBond", "offense", "morale"] },
+        { "optionId": "mentor_plan", "label": "安排导师计划", "description": "稳步成长但花费预算。", "effectPrefix": "p1", "effects": ["budget", "morale", "cityBond", "defense"] }
+      ]
+    },
+    {
+      "templateId": "sponsorDeal",
+      "title": "赞助商条件",
+      "options": [
+        { "optionId": "exposure", "label": "增加露出", "description": "赞助收入提升，但球迷对广告密度不满。", "effectPrefix": "p0", "effects": ["budget", "fanMood", "attendance", "cityBond"] },
+        { "optionId": "community", "label": "绑定社区活动", "description": "城市联结上升，现金回报较少。", "effectPrefix": "p1", "effects": ["budget", "cityBond", "fanMood", "fatigue"] }
+      ]
+    },
+    {
+      "templateId": "injuryChoice",
+      "title": "伤病恢复选择",
+      "options": [
+        { "optionId": "aggressive_rehab", "label": "激进康复", "description": "更快回到轮换，但复发概率提高。", "effectPrefix": "p0", "effects": ["injuryRisk", "morale", "offense", "budget"] },
+        { "optionId": "full_rest", "label": "彻底休息", "description": "降低风险，但短期战力下降。", "effectPrefix": "p1", "effects": ["injuryRisk", "defense", "morale", "fatigue"] }
+      ]
+    },
+    {
+      "templateId": "ticketPrice",
+      "title": "票价调整",
+      "options": [
+        { "optionId": "raise_price", "label": "提高票价", "description": "单场收入增加，上座率与情绪承压。", "effectPrefix": "p0", "effects": ["budget", "attendance", "fanMood", "cityBond"] },
+        { "optionId": "lower_price", "label": "惠民票价", "description": "上座与口碑提升，收入下降。", "effectPrefix": "p1", "effects": ["budget", "attendance", "fanMood", "cityBond"] }
+      ]
+    },
+    {
+      "templateId": "rotationChoice",
+      "title": "轮换抉择",
+      "options": [
+        { "optionId": "rest_starters", "label": "轮休主力", "description": "降低伤病与疲劳，短期实力下滑。", "effectPrefix": "p0", "effects": ["fatigue", "injuryRisk", "offense", "morale"] },
+        { "optionId": "full_lineup", "label": "全主力出战", "description": "争取胜利，但体能代价明显。", "effectPrefix": "p1", "effects": ["offense", "defense", "fatigue", "injuryRisk"] }
+      ]
+    },
+    {
+      "templateId": "financialAudit",
+      "title": "财务审计",
+      "options": [
+        { "optionId": "cut_cost", "label": "压缩支出", "description": "现金改善，但球队士气受损。", "effectPrefix": "p0", "effects": ["budget", "morale", "fatigue", "fanMood"] },
+        { "optionId": "invest_growth", "label": "继续投入", "description": "保持战力与口碑，现金压力加大。", "effectPrefix": "p1", "effects": ["budget", "morale", "cityBond", "offense"] }
+      ]
+    }
+  ],
+  "notes": "模板只定义标题、选项文案与效果维度；具体数值由 events.json 的 params 填充，生成结果与手写事件结构一致。"
+}

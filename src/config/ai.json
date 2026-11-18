@@ -1,0 +1,87 @@
+{
+  "planning": {
+    "aggressivePriorityThreshold": 0.5,
+    "opportunisticPriorityThreshold": 0.1,
+    "maxBidBaseFactor": 0.6
+  },
+  "strategies": {
+    "aggressive": {
+      "label": "激进型",
+      "description": "中期优先抢外援、堆即战力，愿意接受调节费。",
+      "foreignPriority": 0.9,
+      "salarySpaceReserve": 0.05,
+      "maxBidOverBase": 0.45,
+      "acceptLuxuryTax": true,
+      "youngPreference": 0.2,
+      "localShareTarget": 0.4,
+      "marketParticipation": 0.9,
+      "tacticCounterWeight": 0.8,
+      "moraleBonus": 0.8
+    },
+    "steady": {
+      "label": "稳健型",
+      "description": "保留薪资空间、培养年轻人，尽量避免调节费。",
+      "foreignPriority": 0.2,
+      "salarySpaceReserve": 0.25,
+      "maxBidOverBase": 0.1,
+      "acceptLuxuryTax": false,
+      "youngPreference": 0.75,
+      "localShareTarget": 0.55,
+      "marketParticipation": 0.35,
+      "tacticCounterWeight": 0.45,
+      "moraleBonus": 0.5
+    },
+    "local": {
+      "label": "本土型",
+      "description": "坚持全本土或单外援，优先本土出场占比。",
+      "foreignPriority": 0.05,
+      "salarySpaceReserve": 0.3,
+      "maxBidOverBase": 0.05,
+      "acceptLuxuryTax": false,
+      "youngPreference": 0.85,
+      "localShareTarget": 0.75,
+      "marketParticipation": 0.1,
+      "tacticCounterWeight": 0.4,
+      "moraleBonus": 0.7
+    },
+    "balanced": {
+      "label": "均衡型",
+      "description": "按战绩与财务动态调整，外援与本土并重。",
+      "foreignPriority": 0.5,
+      "salarySpaceReserve": 0.15,
+      "maxBidOverBase": 0.25,
+      "acceptLuxuryTax": true,
+      "youngPreference": 0.45,
+      "localShareTarget": 0.55,
+      "marketParticipation": 0.55,
+      "tacticCounterWeight": 0.6,
+      "moraleBonus": 0.6
+    }
+  },
+  "derby": {
+    "aiMoraleBonus": 1.5,
+    "aiPhysicalityBonus": 0.004,
+    "aiEfficiencyModifier": 0.8,
+    "homeModifierReserve": 0.001
+  },
+  "targeting": {
+    "winStreakThreshold": 3,
+    "counterOffenseModifier": 0.6,
+    "counterDefenseModifier": 0.5,
+    "foreignInjuryPhysicalityBonus": 0.006,
+    "foreignInjuryChance": 0.6,
+    "commonTacticLookback": 8
+  },
+  "market": {
+    "openRound": 8,
+    "targetCount": 3,
+    "bidIncrement": 60,
+    "basePriceRange": [800, 1800],
+    "marketFeeRate": 0.1,
+    "playerBidMaxRatio": 0.6,
+    "maxTargetsPerTeam": 1,
+    "attributeJitter": 4,
+    "targetRoles": ["foreignBig", "foreignGuard"]
+  },
+  "notes": "AI 策略、德比修正、针对玩家与中期外援市场的全部系数。德比效率修正 0.8 远低于主客场总修正上限 12。"
+}

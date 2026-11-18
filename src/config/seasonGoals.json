@@ -1,0 +1,68 @@
+{
+  "goals": {
+    "playoffs": {
+      "goalId": "playoffs",
+      "label": "打进季后赛",
+      "description": "常规赛排名进入前 8。",
+      "metric": "finalRank",
+      "comparator": "lte",
+      "target": 8,
+      "reward": { "budget": 600, "gradeBonus": 1.5 }
+    },
+    "topFour": {
+      "goalId": "topFour",
+      "label": "常规赛前四",
+      "description": "常规赛排名进入前 4。",
+      "metric": "finalRank",
+      "comparator": "lte",
+      "target": 4,
+      "reward": { "budget": 900, "gradeBonus": 2.5 }
+    },
+    "localShare60": {
+      "goalId": "localShare60",
+      "label": "本土出场占比 ≥ 60%",
+      "description": "赛季平均本土出场占比不低于 60%。",
+      "metric": "localShare",
+      "comparator": "gte",
+      "target": 0.6,
+      "reward": { "budget": 500, "gradeBonus": 1.5 }
+    },
+    "noLuxuryTax": {
+      "goalId": "noLuxuryTax",
+      "label": "不触发调节费",
+      "description": "赛季累计调节费为 0。",
+      "metric": "luxuryTax",
+      "comparator": "lte",
+      "target": 0,
+      "reward": { "budget": 700, "gradeBonus": 2 }
+    },
+    "devilThree": {
+      "goalId": "devilThree",
+      "label": "魔鬼主场激活 ≥ 3 次",
+      "description": "赛季内魔鬼主场至少激活 3 次。",
+      "metric": "devilActivations",
+      "comparator": "gte",
+      "target": 3,
+      "reward": { "budget": 450, "gradeBonus": 1.5 }
+    },
+    "winEight": {
+      "goalId": "winEight",
+      "label": "常规赛 ≥ 8 胜",
+      "description": "常规赛胜场达到 8 场。",
+      "metric": "wins",
+      "comparator": "gte",
+      "target": 8,
+      "reward": { "budget": 400, "gradeBonus": 1 }
+    },
+    "fanMood75": {
+      "goalId": "fanMood75",
+      "label": "球迷情绪 ≥ 75",
+      "description": "赛季结束时球迷情绪不低于 75。",
+      "metric": "fanMood",
+      "comparator": "gte",
+      "target": 75,
+      "reward": { "budget": 350, "gradeBonus": 1 }
+    }
+  },
+  "notes": "目标之间允许冲突（例如堆外援与不触发调节费）；奖励在结算时显式展示，不进入隐藏评分项。"
+}

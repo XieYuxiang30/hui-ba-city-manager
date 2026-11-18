@@ -1,0 +1,62 @@
+{
+  "offenses": [
+    { "id": "外援单点", "label": "外援单点" },
+    { "id": "本土发起", "label": "本土发起" },
+    { "id": "均衡分享", "label": "均衡分享" }
+  ],
+  "defenses": [
+    { "id": "收缩护框", "label": "收缩护框" },
+    { "id": "换防施压", "label": "换防施压" },
+    { "id": "退守保篮板", "label": "退守保篮板" }
+  ],
+  "defaultOffense": "均衡分享",
+  "defaultDefense": "换防施压",
+  "offenseVsDefense": {
+    "外援单点": { "收缩护框": 6, "换防施压": -5, "退守保篮板": 1 },
+    "本土发起": { "收缩护框": -2, "换防施压": 3, "退守保篮板": 4 },
+    "均衡分享": { "收缩护框": 1, "换防施压": 0, "退守保篮板": -3 }
+  },
+  "roleOffenseWeight": {
+    "外援单点": {
+      "localCore": 0.85, "localRotation": 0.8, "foreignBig": 1.2,
+      "foreignGuard": 1.3, "youngProspect": 0.7, "veteran": 0.8
+    },
+    "本土发起": {
+      "localCore": 1.3, "localRotation": 1.15, "foreignBig": 0.85,
+      "foreignGuard": 0.9, "youngProspect": 0.9, "veteran": 1.1
+    },
+    "均衡分享": {
+      "localCore": 1.05, "localRotation": 1, "foreignBig": 1,
+      "foreignGuard": 1, "youngProspect": 0.95, "veteran": 1
+    }
+  },
+  "roleDefenseWeight": {
+    "收缩护框": {
+      "localCore": 1, "localRotation": 0.95, "foreignBig": 1.25,
+      "foreignGuard": 0.8, "youngProspect": 0.85, "veteran": 1.05
+    },
+    "换防施压": {
+      "localCore": 1.1, "localRotation": 1.15, "foreignBig": 0.85,
+      "foreignGuard": 1.1, "youngProspect": 1.1, "veteran": 0.9
+    },
+    "退守保篮板": {
+      "localCore": 1, "localRotation": 1, "foreignBig": 1.2,
+      "foreignGuard": 0.9, "youngProspect": 0.95, "veteran": 1.05
+    }
+  },
+  "usageTendency": {
+    "外援单点": {
+      "localCore": 0.85, "localRotation": 0.75, "foreignBig": 1.25,
+      "foreignGuard": 1.45, "youngProspect": 0.7, "veteran": 0.8
+    },
+    "本土发起": {
+      "localCore": 1.45, "localRotation": 1.2, "foreignBig": 0.8,
+      "foreignGuard": 0.85, "youngProspect": 0.95, "veteran": 1.1
+    },
+    "均衡分享": {
+      "localCore": 1.1, "localRotation": 1, "foreignBig": 1,
+      "foreignGuard": 1, "youngProspect": 0.9, "veteran": 0.95
+    }
+  },
+  "notes": "攻防三角克制只提供效率修正系数，不直接判定胜负。"
+}

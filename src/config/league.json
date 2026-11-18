@@ -1,0 +1,102 @@
+{
+  "leagueId": "hui-ba-s1",
+  "name": "徽BA",
+  "seasonLabel": "S1",
+  "teamCount": 16,
+  "regularSeason": {
+    "rounds": 15,
+    "gamesPerTeam": 15,
+    "playoffCutoff": 8
+  },
+  "playoffs": {
+    "qualifyingTeams": 8,
+    "seriesFormat": "bestOf3",
+    "winsNeeded": 2,
+    "homePattern": ["higher", "lower", "higher"],
+    "roundNames": ["八强", "四强", "决赛"],
+    "pairings": [[1, 8], [2, 7], [3, 6], [4, 5]],
+    "tieBreak": "higherSeed"
+  },
+  "roster": {
+    "foreignQuotaDefault": 2,
+    "startersCount": 5,
+    "rosterSize": 12
+  },
+  "salarySoftCap": 12000,
+  "seedSchedule": { "homeAwayFlipChance": 0.12 },
+  "simulation": {
+    "quarters": 4,
+    "efficiencyDivisor": 100,
+    "offense": {
+      "base": 42,
+      "starterAttackWeight": 0.16
+    },
+    "defense": {
+      "base": 74,
+      "starterDefenseWeight": 0.12,
+      "reboundProtectionWeight": 0.06,
+      "tacticCounterScale": 1
+    },
+    "foreignHardSolve": {
+      "perForeignStarter": 3.2,
+      "attributeWeight": 0.03,
+      "highUsageThreshold": 0.38,
+      "highUsagePenalty": 15
+    },
+    "chemistry": {
+      "base": 0,
+      "moraleWeight": 0.05,
+      "cityBondWeight": 0.03
+    },
+    "homeCourt": {
+      "baseBonus": 2.4,
+      "homePowerWeight": 0.012,
+      "awayPenaltyWeight": 0.006
+    },
+    "fatigue": {
+      "offenseWeight": 0.1,
+      "defenseWeight": 0.07
+    },
+    "injury": {
+      "offenseWeight": 0.8,
+      "defenseWeight": 0.5
+    },
+    "scoring": {
+      "defenseBaseline": 100,
+      "defenseSuppressionWeight": 0.35,
+      "pace": 100,
+      "quarterWeights": [0.23, 0.25, 0.26, 0.26],
+      "noiseMin": -2.5,
+      "noiseMax": 2.5,
+      "minimumScore": 0
+    },
+    "rebounding": {
+      "teamRebounds": 42,
+      "teamAssists": 25
+    },
+    "allocator": {
+      "staminaBase": 0.6,
+      "staminaScale": 0.4,
+      "moraleBase": 0.7,
+      "moraleScale": 0.3,
+      "reboundAttributeWeight": 0.5,
+      "assistAttributeWeight": 0.5,
+      "foreignShareThreshold": 0.38,
+      "foreignOverusePenalty": 0.45,
+      "localMultiplierFloor": 0.55
+    },
+    "starterSelection": {
+      "attributeWeights": {
+        "off": 1,
+        "def": 1,
+        "reb": 0.8,
+        "plm": 0.8,
+        "sta": 0.6,
+        "exp": 0.5,
+        "pot": 0.3
+      },
+      "rolePriorityBonus": 2
+    }
+  },
+  "notes": "第 1 阶段：所有模拟数值均集中在配置中，引擎不内置平衡常数。"
+}
