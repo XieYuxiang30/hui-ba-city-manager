@@ -1,0 +1,61 @@
+{
+  "linksPerPlayerMin": 1,
+  "linksPerPlayerMax": 3,
+  "types": {
+    "friendly": { "label": "友好", "weight": 2, "chemistryBonus": 0.08, "riskReduction": 0.02 },
+    "neutral": { "label": "中立", "weight": 3, "chemistryBonus": 0, "riskReduction": 0 },
+    "tense": { "label": "紧张", "weight": 1, "chemistryPenalty": 0.12, "riskIncrease": 0.04 }
+  },
+  "chemistryCap": 1.5,
+  "lockerRoomEventChanceBase": 0.1,
+  "moralePropagation": {
+    "friendlyShare": 0.25,
+    "tenseShare": 0.1
+  },
+  "ui": {
+    "title": "更衣室关系网",
+    "noneLabel": "暂无关联",
+    "note": "关系通过化学反应与更衣室事件间接影响，不直接进入比赛主公式。"
+  },
+  "events": [
+    {
+      "eventId": "locker_room_trade_demand",
+      "title": "更衣室：交易要求",
+      "category": "阵容",
+      "phase": "pre",
+      "cooldown": 5,
+      "trigger": { "conditions": [{ "field": "hasTenseRelationship", "op": "eq", "value": true }], "weight": 1 },
+      "effects": { "morale": -3, "fanMood": -2 },
+      "options": [
+        { "optionId": "calm", "label": "安抚并承诺出场时间", "effects": { "morale": 3, "budget": -40 } },
+        { "optionId": "ignore", "label": "暂时搁置", "effects": { "morale": -2, "cityBond": -1 } }
+      ]
+    },
+    {
+      "eventId": "locker_room_chemistry_boost",
+      "title": "更衣室：默契配合",
+      "category": "阵容",
+      "phase": "pre",
+      "cooldown": 6,
+      "trigger": { "conditions": [{ "field": "hasFriendlyRelationship", "op": "eq", "value": true }], "weight": 1 },
+      "effects": { "morale": 2, "cityBond": 2 },
+      "options": [
+        { "optionId": "encourage", "label": "鼓励双人组继续配合", "effects": { "fanMood": 2, "cityBond": 1 } },
+        { "optionId": "rest", "label": "让他们轮休调整", "effects": { "fatigue": -3, "morale": -1 } }
+      ]
+    },
+    {
+      "eventId": "locker_room_veteran_mediation",
+      "title": "更衣室：老将调解",
+      "category": "阵容",
+      "phase": "post",
+      "cooldown": 7,
+      "trigger": { "conditions": [{ "field": "hasTenseRelationship", "op": "eq", "value": true }], "weight": 1 },
+      "effects": { "cityBond": 1 },
+      "options": [
+        { "optionId": "accept", "label": "请老将出面调解", "effects": { "morale": 2, "fanMood": 1 } },
+        { "optionId": "decline", "label": "保持教练组权威", "effects": { "morale": -1 } }
+      ]
+    }
+  ]
+}

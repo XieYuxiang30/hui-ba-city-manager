@@ -1,4 +1,6 @@
+import { relationshipsConfig } from '../config';
 import { applyBodyMapping } from './bodyMapping';
+import { generateRelationships } from './relationships';
 import { createRng, deriveSeed, type RNG } from './rng';
 import { buildRosterInfo, getTeamRosterEntry, isStatusEligible } from './rosterData';
 import { calculatePlayerSalary } from './salary';
@@ -252,6 +254,7 @@ export function buildTeams({
         foreignUsageRate: config.foreignQuota > 0 ? foreignRegisteredCount / config.foreignQuota : 0,
       } : {}),
     };
+    team.relationships = generateRelationships(team, relationshipsConfig, String(seed));
     assertForeignQuota(team, league);
     return team;
   });

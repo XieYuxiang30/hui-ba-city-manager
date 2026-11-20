@@ -1,0 +1,75 @@
+{
+  "encoding": "utf-8-sig",
+  "timestampFormat": "YYYYMMDD-HHmmss",
+  "datasets": {
+    "players": {
+      "fileName": "球员数据",
+      "columns": [
+        { "key": "teamId", "label": "球队ID" },
+        { "key": "playerId", "label": "球员编号" },
+        { "key": "roleType", "label": "角色" },
+        { "key": "eligibility", "label": "注册类型" },
+        { "key": "off", "label": "进攻" },
+        { "key": "def", "label": "防守" },
+        { "key": "reb", "label": "篮板" },
+        { "key": "ath", "label": "运动能力" },
+        { "key": "stl", "label": "抢断" },
+        { "key": "blk", "label": "盖帽" },
+        { "key": "iq", "label": "球商" },
+        { "key": "morale", "label": "士气" },
+        { "key": "fatigue", "label": "疲劳" },
+        { "key": "injury", "label": "伤病" },
+        { "key": "usageWeight", "label": "使用率权重" }
+      ]
+    },
+    "matches": {
+      "fileName": "比赛结果",
+      "columns": [
+        { "key": "matchId", "label": "比赛ID" },
+        { "key": "round", "label": "轮次" },
+        { "key": "homeTeamId", "label": "主队ID" },
+        { "key": "awayTeamId", "label": "客队ID" },
+        { "key": "homeScore", "label": "主队得分" },
+        { "key": "awayScore", "label": "客队得分" },
+        { "key": "winnerTeamId", "label": "胜队ID" }
+      ]
+    },
+    "finance": {
+      "fileName": "财务流水",
+      "columns": [
+        { "key": "teamId", "label": "球队ID" },
+        { "key": "round", "label": "轮次" },
+        { "key": "budget", "label": "预算" },
+        { "key": "salaryUsed", "label": "薪资占用" },
+        { "key": "gateRevenue", "label": "门票收入" },
+        { "key": "sponsorIncome", "label": "赞助收入" },
+        { "key": "travelCost", "label": "差旅支出" },
+        { "key": "luxuryTax", "label": "调节费" },
+        { "key": "netCashFlow", "label": "净现金流" }
+      ]
+    },
+    "events": {
+      "fileName": "事件记录",
+      "columns": [
+        { "key": "round", "label": "轮次" },
+        { "key": "eventId", "label": "事件ID" },
+        { "key": "title", "label": "标题" },
+        { "key": "optionId", "label": "选项ID" },
+        { "key": "summary", "label": "摘要" }
+      ]
+    },
+    "standings": {
+      "fileName": "积分榜",
+      "columns": [
+        { "key": "teamId", "label": "球队ID" },
+        { "key": "rank", "label": "排名" },
+        { "key": "wins", "label": "胜场" },
+        { "key": "losses", "label": "负场" },
+        { "key": "gamesPlayed", "label": "已赛场次" },
+        { "key": "pointDiff", "label": "净胜分" },
+        { "key": "homeRecord", "label": "主场战绩" },
+        { "key": "awayRecord", "label": "客场战绩" }
+      ]
+    }
+  }
+}

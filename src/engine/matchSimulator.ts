@@ -1,4 +1,5 @@
 import { generateMatchBriefing } from './briefing';
+import { generateAudioCues, generateCommentary } from './commentary';
 import { computeChemistryModifier } from './chemistry';
 import {
   computeComebackScoreBonus, computePlayerFouls, getQuarterPace, isGarbageTime, resolveKeyPossessions,
@@ -246,12 +247,22 @@ export function simulateMatch(input: SimulateMatchInput): Match {
   const {
     fixture, home, away, homeEnvironment, awayEnvironment, league, tacticsConfig, playerConfig, rng,
     temporaryModifiers, homeCourtConfig, playerProgress, matchPaceConfig, briefingTemplatesConfig,
+    commentaryConfig, audioConfig, commentarySeed, efficiencyCache,
   } = input;
 
   const homeImpact = calculateForeignUsageImpact({ roster: getAvailablePlayers(home) }, home.tactics.offense, tacticsConfig, league);
   const awayImpact = calculateForeignUsageImpact({ roster: getAvailablePlayers(away) }, away.tactics.offense, tacticsConfig, league);
 
-  const homeEfficiency = computeTeamEfficiency({
+  const resolveEfficiency = (context: EfficiencyContext): TeamEfficiency => {
+    const cached = efficiencyCache?.get(context);
+    if (cached) {
+      return cached;
+    }
+    const computed = computeTeamEfficiency(context);
+    efficiencyCache?.set(context, computed);
+    return computed;
+  };
+  const homeEfficiency = resolveEfficiency({
     team: home,
     opponent: away,
     environment: homeEnvironment,
@@ -262,7 +273,7 @@ export function simulateMatch(input: SimulateMatchInput): Match {
     temporaryModifier: temporaryModifiers?.home,
     playerProgress,
   });
-  const awayEfficiency = computeTeamEfficiency({
+  const awayEfficiency = resolveEfficiency({
     team: away,
     opponent: home,
     environment: awayEnvironment,
@@ -422,6 +433,24 @@ export function simulateMatch(input: SimulateMatchInput): Match {
   };
   if (briefingTemplatesConfig) {
     match.briefing = generateMatchBriefing(match, [home, away], briefingTemplatesConfig);
+  }
+  if (commentaryConfig && audioConfig) {
+    match.commentary = generateCommentary({
+      match,
+      home,
+      away,
+      config: commentaryConfig,
+      audio: audioConfig,
+      seed: commentarySeed ?? fixture.matchId,
+      homeCrowdIntensity: homeEnvironment.homeCrowdIntensity,
+      devilActive: homeEnvironment.devilActive,
+    });
+    match.audioCues = generateAudioCues(
+      match.commentary,
+      audioConfig,
+      homeEnvironment.homeCrowdIntensity,
+      homeEnvironment.devilActive,
+    );
   }
   return match;
 }

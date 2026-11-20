@@ -1,0 +1,68 @@
+{
+  "chart": {
+    "width": 360,
+    "height": 220,
+    "padding": 30,
+    "gridLevels": 4,
+    "attributeMax": 100,
+    "pointRadius": 3
+  },
+  "colors": {
+    "radarFill": "rgba(88, 166, 255, 0.25)",
+    "radarStroke": "#58a6ff",
+    "radarGrid": "#27364f",
+    "axisText": "#9fb3d1",
+    "ranking": "#6ee7a8",
+    "gateRevenue": "#58a6ff",
+    "sponsorIncome": "#f2c94c",
+    "travelCost": "#ff8f8f",
+    "luxuryTax": "#c084fc",
+    "home": "#2f6db3",
+    "away": "#463f6b",
+    "travelShort": "#3f8f6b",
+    "travelMedium": "#b8863f",
+    "travelLong": "#a44b5b",
+    "rivalry": "#e07a5f",
+    "backToBack": "#d96c75"
+  },
+  "thresholds": {
+    "travel": { "shortMax": 45, "mediumMax": 75 },
+    "difficulty": { "easyMax": 66, "hardMin": 80 },
+    "chartLineWidth": 2
+  },
+  "attributeLabels": {
+    "off": "进攻", "def": "防守", "reb": "篮板", "plm": "组织",
+    "sta": "体能", "exp": "经验", "pot": "潜力"
+  },
+  "labels": {
+    "radarTitle": "七维属性雷达",
+    "rankingTrendTitle": "积分榜排名趋势",
+    "financeTrendTitle": "财务趋势",
+    "heatmapTitle": "赛程难度热力图",
+    "calendarTitle": "赛程日历",
+    "dictionaryTitle": "术语词典",
+    "analyticsTitle": "数据趋势",
+    "settingsTitle": "设置",
+    "roundLabel": "第 {round} 轮",
+    "homeLabel": "主场",
+    "awayLabel": "客场",
+    "rivalryLabel": "德比",
+    "backToBackLabel": "背靠背",
+    "travelLabel": "差旅系数",
+    "opponentLabel": "对手",
+    "fatigueLabel": "预计差旅疲劳",
+    "strengthLabel": "对手强度",
+    "rankLabel": "排名",
+    "gateRevenueLabel": "门票",
+    "sponsorIncomeLabel": "赞助",
+    "travelCostLabel": "差旅",
+    "luxuryTaxLabel": "调节费",
+    "noData": "暂无数据，完成比赛后显示趋势",
+    "beginner": "新手推荐",
+    "advanced": "进阶",
+    "hardcore": "硬核",
+    "tutorialReplay": "重玩新手教学",
+    "tutorialStatusDone": "教学已完成",
+    "tutorialStatusTodo": "教学未完成"
+  }
+}

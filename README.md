@@ -14,7 +14,11 @@ npm run dev
 其他命令：
 
 ```bash
-npm test           # 运行全部 101 项测试（含本阶段新增 14 项）
+npm test           # 运行全部 140 项测试（含 UI 设计规范 14 项）
+npm run test:coverage  # v8 覆盖率报告，阈值 engine≥85% / validator≥90%
+npm run test:e2e   # 轻量 E2E（jsdom）：完整流程 / 存档 / 教学 / 分享卡片
+npm run benchmark  # 单场与批量模拟性能基准，输出 docs/benchmark-report.md
+npm run ci         # 校验 + 覆盖率 + E2E + 构建
 npm run build      # 类型检查 + 生产构建
 npm run preview    # 预览生产构建
 npm run validate   # 配置热校验：字段完整性、数值范围、跨文件引用
@@ -54,6 +58,19 @@ src/
     ai.json              AI 策略、德比修正、针对玩家与外援市场系数
     situations.json      球队运营处境标签
     seasonGoals.json     赛季目标与奖励
+    tutorial.json        教学比赛步骤与文案
+    glossary.json        术语词典条目
+    recommendation.json  推荐球队标签与新手资格阈值
+    visualization.json   图表配色、阈值与页面文案
+    commentary.json      逐节解说词库与回放文案
+    audio.json           音效占位事件与强度参数
+    relationships.json   关系网系数与更衣室事件
+    achievements.json    成就定义与纪录墙字段
+    shareCard.json       SVG 分享卡片模板
+    engineering.json     批量模拟、基准、覆盖率与调参阈值
+    accessibility.json   高对比度/色盲配色、字号、aria 标签
+    csvExport.json       5 组 CSV 列定义
+    theme.json           视觉基调、布局、动效与全部界面文案 token
     balance.json         平衡脚本阈值
     matchPace.json       四节节奏、反扑、垃圾时间、关键回合与犯规罚球参数
     briefingTemplates.json 赛后叙事简报模板
@@ -75,17 +92,25 @@ src/
     homeCourt.ts / fatigueInjury.ts / economy.ts / events.ts
     playoffs.ts / evaluation.ts / season.ts
     difficulty.ts / aiManager.ts / goals.ts / eventGenerator.ts
-    balanceImproved.ts / saveManager.ts / validator 在 config/ 下
+    balanceImproved.ts / saveManager.ts / tutorial.ts / glossary.ts / visualization.ts
+    commentary.ts / relationships.ts / achievements.ts / shareCard.ts / easterEggs.ts
+    matchCache.ts / batchSimulation.ts / tuning.ts / saveSlots.ts / csvExport.ts / accessibility.ts
+    validator 在 config/ 下
   store/           Zustand 赛季状态机
-  ui/              React 页面
-  tests/           十组测试（共 101 项，含本阶段新增 14 项）
+  ui/              React 页面（App / Shell / TutorialScreen / Glossary / Charts / EnhancedPanels / Phase2Panels / TuningPanel）
+  tests/           十四组测试（共 140 项，含 UI 设计规范 14 项）
+tests/e2e/        jsdom 轻量 E2E（4 项完整流程）
+.github/workflows/ci.yml  CI：校验 → 覆盖率 → E2E → 构建
   cli.ts           命令行单场/常规赛验证
 scripts/
   balance.ts       100 赛季平衡脚本（基础 + 属性 + 改进版三份报告）
+  benchmark.ts     单场/批量性能基准脚本
   validate.ts      配置热校验入口
   importRoster.ts  名单导入校验脚本
 docs/
   interfaces.md    接口契约
+  data-export.md   CSV 导出列定义
+  benchmark-report.md  性能基准报告
   balance-report.md 平衡报告
   balance-report-improved.md  改进版分布图与策略胜率报告
   balance-report-attributes.md / .json  属性平衡报告
@@ -114,6 +139,8 @@ docs/
 - **contracts.json**：第 8 轮续约窗口、要价公式权重、压价失败概率、角色承诺 25 分钟门槛与买断舆论惩罚。
 - **narrativeChains.json**：6 条事件链（延迟 3–5 轮）、4 座城市叙事线（每城 3 环）、3 条球员个人故事。
 - **difficulty.json / ai.json / situations.json / seasonGoals.json / eventTemplates.json**：难度倍率、AI 策略与德比/针对系数、处境标签、赛季目标奖励、事件模板。启动与 `npm run validate` 会对全部配置做字段/范围/引用校验；`teams.json` 的 `aiStrategy / situationTag / seasonGoals` 必须与这些配置一致。
+- **tutorial.json / glossary.json / recommendation.json / visualization.json**：教学步骤与文案、词典条目、推荐标签与新手资格阈值、图表配色和阈值。`teams.json` 的 `recommendedFor / recommendationReason` 与新手资格由校验器交叉检查。
+- **commentary.json / audio.json / relationships.json / achievements.json / shareCard.json**：逐节解说、音效占位、关系网与更衣室事件、成就纪录、分享卡片。16 城新增 `cultureEasterEggs` 叙事字段，数值未改动。
 
 ## 100 赛季平衡结果摘要
 
@@ -213,6 +240,40 @@ docs/
 - **H3 改进版平衡报告**：`npm run balance` 额外输出 `docs/balance-report-improved.md`，含评级分布直方图、薪资超限比例、魔鬼主场胜率、本土占比×评级散点、AI 策略胜率与调参建议。
 - **H4 存档与复盘**：「存档复盘」页支持 JSON 导出/导入（同步 localStorage），包含完整状态与随机种子；导入后可在关键决策时间线上逐步查看报价、针对调整与目标完成节点。
 
+## 新手引导与信息可读性（补充 1/3）
+
+- **教学关卡**：首次进入选队页可选择「开始教学比赛」。固定合肥 vs 芜湖、固定种子、固定德比事件，五步依次讲解阵容位置合法性、三角克制、球探报告、逐节节奏与关键回合、赛后简报与收入归因；完成后写入 `tutorialCompleted`，设置页可重玩。
+- **术语词典**：12 条术语覆盖调节费、魔鬼主场、化学反应、本土联结、使用率、垃圾时间、关键回合、外援注册名额、差旅疲劳、位置适配、薪资软上限、外援溢价。首次出现的术语带下划线，点击弹出定义/影响系统/配置字段卡片；「词典」页可搜索。
+- **推荐球队标签**：每队标记新手推荐 / 进阶 / 硬核并显示一句理由。新手推荐需满足预算、阵容均衡与主场无极端惩罚，阈值在 `recommendation.json` 可调。
+- **赛程日历**：15 轮主客场视图标记德比、背靠背与远途客场（按 `travelCostCoeff` 三档着色），点击某轮查看对手球探摘要与预计差旅疲劳。
+- **数据可视化**：阵容页与教学阵容步骤显示七维雷达图；新增「数据趋势」页展示积分榜排名趋势、门票/赞助/差旅/调节费四条财务趋势与赛程难度热力图，均为轻量 SVG，配色与阈值全部来自 `visualization.json`。
+
+## 氛围、叙事与重玩（补充 2/3）
+
+- **文字直播**：每节根据种子生成 4–6 条解说（开局/得分高潮/失误/犯规/魔鬼主场），末节追加 1–2 条关键回合；赛后结果页按节回放、逐条推进或跳过。
+- **音效占位**：`audio.json` 定义主场进球、客队失误、关键回合、魔鬼主场声浪、终场哨 5 个占位事件；强度与 `homeCrowdIntensity`、`devilActive` 联动，赛季页开关可关闭触发，替换真实音频只需补文件。
+- **关系网与更衣室**：`buildTeams` 按种子为每名球员生成 1–3 条友好/中立/紧张关系；关系通过化学反应与更衣室风险间接影响，不进入比赛主公式。新增交易要求、默契配合、老将调解 3 个更衣室事件。
+- **成就与纪录墙**：18 个成就在结算时统一判定；纪录（最佳战绩、最佳评级、单场最高得分、最长连胜、最高本土占比、执教赛季数）写入 localStorage 与存档，跨赛季保留；「纪录墙」页展示解锁状态。
+- **分享卡片**：结算页生成包含球队、评级、三项评分与关键数据的 SVG 卡片，可本地导出图片，无网络上传。
+- **城市彩蛋**：16 城各配置 1–2 条文化彩蛋，按目标完成/德比胜利/魔鬼主场/主场连胜优先级在赛后呈现，不改变数值。
+
+## 工程健壮性与运营工具（补充 3/3）
+
+- **性能**：`computeTeamEfficiency` 可按阵容/战术/环境/修正建键缓存；`npm run benchmark` 实测单场无缓存约 0.092ms、共享缓存约 0.052ms（阈值 5ms），10 赛季批量模拟约 372ms，报告见 `docs/benchmark-report.md`。
+- **测试与 CI**：Vitest v8 覆盖率报告写入 `coverage/`；引擎行覆盖率 91.05%、配置校验 92.11%、结算模块 100%。`npm run test:e2e` 以 jsdom 轻量跑通选队→赛季→结算→重开、存档往返、教学与分享卡片；`npm run ci` 与 GitHub Actions 自动执行全流程。
+- **调参面板**：仅 `import.meta.env.DEV` 下渲染，生产构建剔除。可实时修改薪资软上限、外援溢价、魔鬼主场加成、负面事件权重与 AI 强度，支持设为基线、导出 diff、恢复基线与同种子 10 赛季 A/B 对比。
+- **多存档槽与自动存档**：3 个本地存档槽，每轮结算与进轮后自动写入当前槽，存档页可切换、手动另存/读取、JSON 导入导出；旧版本存档自动迁移，高版本给出不兼容提示。
+- **CSV 导出**：一键导出球员、比赛结果、财务流水、事件记录、积分榜 5 个 CSV，文件名含赛季与种子，列定义见 `docs/data-export.md`。
+- **无障碍**：设置页提供高对比度、色盲友好配色与三档字号，偏好保存在本地；核心操作使用原生控件并带 `aria-label`，布局覆盖 ≥1280px 与 768–1280px 两档。
+
+## UI 设计与实现规范
+
+- **视觉基调**：`theme.json` 提供墨绿/藏青/深灰三套底色预设，当前使用「墨绿台账」。暖白文字、金黄高亮、绿/红/灰语义色全游戏统一；城市主色按地区文化推定写入 `cities.json.themeColor`，仅用于卡片与主场标签的小面积点缀。
+- **全局架构**：赛季界面常驻顶部状态栏（球队/轮次/排名、预算/薪资空间/球迷情绪/城市联结四项迷你进度与趋势、待处理角标）和左侧导航；宽屏展开文字、窄屏折叠为图标。事件卡改为居中浮层，支持「稍后处理」并保留待办角标。
+- **核心界面**：选队页为左列表右详情（城市画像雷达、强度/预算/薪资、目标预览、推荐理由）；阵容页加入半场首发点位、外援槽、三色属性条与雷达详情；赛前页加入三选一战术卡与发布会正负影响；结果页加入四节堆叠柱、关键回合与折叠文字直播；财务页加入变化归因因子列表；结算页加入三项评分卡、目标、时间线与成就。
+- **图表与本土表达**：雷达/三色条/折线/热力图统一读取 `visualization.json` 与 `theme.json`；德比与魔鬼主场使用克制暖色标签，城市文化文案全部来自 `cultureTags / cultureEasterEggs`。
+- **可访问性**：所有核心操作为原生按钮/表单，可用 Tab/Enter；高对比度、色盲友好、三档字号与动效开关生效并本地保存；768–1280px 两栏折叠，移动端提示仅保证查看与事件处理。
+
 ## 已知限制
 
 - 仅支持单赛季，不支持多赛季存档、青训或球馆升级；存档仅覆盖当前赛季中途状态。
@@ -223,7 +284,10 @@ docs/
 - 中期外援市场只实现「争夺同一目标 + 薪资空间约束」的简化竞价，未实现球队间球员互换或完整转会流程。
 - 体重异常与同号只标记并交由赛前技术会议确认，不自动修正名单数据。
 - 平局在日常赛显示为平局；季后赛三场后未分胜负时按高种子晋级。
-- 经济为每轮简化结算，未建模赞助合约谈判、门票定价策略或转会市场。
+- 教学比赛为固定数据演示，不写入正式赛季战绩；逐节暂停展示的是同种子模拟结果的回放切片，不是实时交互模拟。
+- 趋势图只覆盖常规赛轮次，季后赛排名与分红不写入 `rankingHistory / financeHistory`。
+- 音效仅做事件流占位，没有真实音频文件；成就与纪录按单队累计，尚未按多队分别建档案。
+- 批量模拟采用分片让出主线程，而非独立 Web Worker；调参面板不会进入生产构建。存档与无障碍偏好仅存在浏览器本地，无云同步。
 - 事件选项由玩家选择；平衡脚本默认选择第一项。
 
 ## 后续扩展接口
@@ -236,5 +300,12 @@ docs/
 - **多队竞价扩展**：`ForeignMarket.bids` 与 `resolveMarket` 已抽出胜负判定，可扩展为多轮竞价或球队间交易。
 - **事件模板扩展**：`EventTemplateOption.effectPrefix + effects` 可继续映射新维度，无需修改 `events.ts` 接口。
 - **多赛季复盘**：`SaveFile.state` 与 `ReplayEntry` 可扩展为跨赛季时间线。
+- **教学扩展**：`tutorial.json.steps` 可追加步骤，`TutorialSession` 已把阵容/战术/事件/比赛/财务拆成独立数据，便于接入新讲解页。
+- **图表扩展**：`Charts.tsx` 的 `TrendChart` 接受任意 series，可继续接入外援使用率、化学反应等趋势。
+- **音频替换**：`AudioCueEvent` 已带 cueId/intensity，接入 `<audio>` 或 WebAudio 即可替换占位。
+- **成就扩展**：`achievements.json.definitions[].conditions` 可追加 metric，`buildAchievementMetrics` 负责计算；纪录墙结构支持多赛季。
+- **批量模拟扩展**：`simulateBatchSeasons` 已抽出进度回调与分片大小，可替换为 Web Worker 或远程任务；`compareTuning` 的 A/B 参数组可由配置继续增加。
+- **存档扩展**：`migrateSave` 可按 `version` 继续追加升级步骤，`SaveFile.state` 已含完整状态与种子。
+- **换肤接口**：`theme.json.presets` 可追加预设，切换 `preset` 并由 `applyTheme` 重新注入 CSS 变量；城市只需更换 `themeColor` 即可换主色。
 
 接口细节见 `docs/interfaces.md`。

@@ -1,0 +1,32 @@
+{
+  "width": 720,
+  "height": 460,
+  "padding": 36,
+  "palette": {
+    "background": "#0d1628",
+    "panel": "#15233d",
+    "accent": "#58a6ff",
+    "text": "#e6eefc",
+    "muted": "#9fb3d1",
+    "gold": "#ffd166"
+  },
+  "title": "徽BA · 赛季结算",
+  "lines": [
+    "{team} · {seasonLabel}",
+    "综合评级 {grade}",
+    "战绩 {wins}-{losses} · 季后赛 {playoffRound}",
+    "战绩分 {recordScore} · 运营健康 {operationScore} · 城市联结 {cityScore}",
+    "本土出场 {localShare}% · 魔鬼主场 {devilActivations} 次",
+    "种子 {seed} · 难度 {difficulty}"
+  ],
+  "footer": "抽象球员 · 城市经理模拟",
+  "variables": {
+    "seasonLabel": "赛季",
+    "playoffRound": "未进入",
+    "unknown": "—"
+  },
+  "ui": {
+    "exportLabel": "导出 SVG 图片",
+    "altLabel": "赛季分享卡片"
+  }
+}

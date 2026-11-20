@@ -1,0 +1,86 @@
+{
+  "seed": "tutorial-fixed-seed",
+  "title": "十分钟上手：教学比赛",
+  "description": "固定种子、固定阵容、固定事件。按顺序完成五步，理解核心循环。",
+  "entryLabel": "开始教学比赛",
+  "replayLabel": "重玩教学",
+  "exitLabel": "返回选队",
+  "nextLabel": "下一步",
+  "prevLabel": "上一步",
+  "finishLabel": "完成教学并开始选队",
+  "completeFlag": "tutorialCompleted",
+  "homeTeamId": "hefei",
+  "awayTeamId": "wuhu",
+  "homeTactics": { "offense": "外援单点", "defense": "换防施压" },
+  "awayTactics": { "offense": "均衡分享", "defense": "退守保篮板" },
+  "eventId": "derby_week",
+  "attendance": 0.72,
+  "localShare": 0.62,
+  "labels": {
+    "stepCounter": "第 {current} / {total} 步",
+    "lineupTitle": "首发与位置合法性",
+    "startsTitle": "首发五人",
+    "rotationTitle": "主要轮换",
+    "positionCheck": "位置检查：后卫 {guard} / 前锋 {forward} / 中锋 {center}",
+    "positionValid": "位置合法，效率修正 {modifier}",
+    "positionInvalid": "{warning}；建议调整首发位置，当前效率修正 {modifier}",
+    "tacticsTitle": "进攻重心与三角克制",
+    "offenseLabel": "进攻重心",
+    "defenseLabel": "防守策略",
+    "counterHint": "对手常用 {offense} 时，{defense} 的克制值为 {value}；数值越高越有利。",
+    "scoutTitle": "球探报告怎么看",
+    "usageRate": "使用率",
+    "noData": "本时段没有关键回合",
+    "scoutUsage": "使用率高说明该球员承担更多回合；注意体力与伤病状态。",
+    "scoutRole": "角色与位置决定适配度，外援注册名额限制可出场外援数量。",
+    "simulationTitle": "逐节模拟与关键回合",
+    "quarterTitle": "第 {quarter} 节",
+    "quarterScore": "本节比分 {home} : {away}",
+    "paceHint": "本节效率权重 {pace}，波动 {volatility}；末节落后时可能触发反扑，关键回合受经验与clutch影响。",
+    "clutchHint": "关键回合：最后 3 分钟分差 ≤5 时触发，单次修正不超过 ±3%。",
+    "reviewTitle": "赛后简报与收入归因",
+    "briefingTitle": "赛后简报",
+    "attributionTitle": "收入归因",
+    "attributionItem": "{label}：{delta}",
+    "budgetDelta": "预算变化 {delta}",
+    "completedTitle": "教学完成",
+    "completedText": "你已掌握：阵容合法性 → 战术克制 → 球探报告 → 节间节奏 → 收入归因。现在可以选择球队开始正式赛季。"
+  },
+  "steps": [
+    {
+      "stepId": "lineup",
+      "titleKey": "lineupTitle",
+      "body": "默认按七维属性与位置优先级选出首发。调整首发时，后卫/前锋/中锋数量必须合法，否则效率会被修正。",
+      "tips": ["点击球员卡查看七维属性", "位置警告只影响效率，不会阻止开赛", "外援出场受注册名额限制"],
+      "actionLabel": "我了解阵容选择"
+    },
+    {
+      "stepId": "tactics",
+      "titleKey": "tacticsTitle",
+      "body": "进攻重心决定球权倾向，防守策略与对手进攻形成三角克制。克制矩阵来自 tactics.json。",
+      "tips": ["外援单点怕换防施压", "本土发起怕收缩护框", "均衡分享怕退守保篮板"],
+      "actionLabel": "我了解三角克制"
+    },
+    {
+      "stepId": "scout",
+      "titleKey": "scoutTitle",
+      "body": "球探报告关注使用率、角色位置、体力、士气与伤病；这些数据决定对手的真实战斗力。",
+      "tips": ["使用率不等于效率", "疲劳会放大波动", "伤病缺阵会改变轮换"],
+      "actionLabel": "我了解球探报告"
+    },
+    {
+      "stepId": "simulation",
+      "titleKey": "simulationTitle",
+      "body": "比赛按四节推进，每节有独立效率权重与波动。点击“下一节”逐节查看比分与关键回合。",
+      "tips": ["节间节奏可在 matchPace.json 调整", "关键回合不超过累计 ±5%", "垃圾时间会影响年轻球员成长"],
+      "actionLabel": "我看完四节比赛"
+    },
+    {
+      "stepId": "review",
+      "titleKey": "reviewTitle",
+      "body": "赛后简报汇总四节走势与关键事件；收入归因把门票、赞助、差旅、调节费拆成可追溯的因子。",
+      "tips": ["预算不等于现金流", "主场门票受上座率与球迷情绪影响", "调节费来自薪资超限"],
+      "actionLabel": "完成教学"
+    }
+  ]
+}

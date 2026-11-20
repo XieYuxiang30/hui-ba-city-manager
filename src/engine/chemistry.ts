@@ -1,3 +1,5 @@
+import { relationshipsConfig } from '../config';
+import { relationshipChemistryModifier, relationshipRiskAdjuster } from './relationships';
 import { getAvailablePlayers } from './roster';
 import type { PlayerAttributesConfig, Team } from './types';
 
@@ -44,13 +46,15 @@ export function calculateTeamChemistry(team: Team, config: PlayerAttributesConfi
   const plmTerm = (plmAverage - chem.teamPlmBaseline) * chem.teamPlmWeight;
   const foreignGap = foreignUsageShare - chem.foreignIdeal;
   const foreignTerm = -chem.foreignPenalty * foreignGap * foreignGap;
+  const relationBonus = relationshipChemistryModifier(team.relationships, relationshipsConfig);
   const rating = clamp(
-    plmTerm + biasSum * chem.biasSumWeight + foreignTerm,
+    plmTerm + biasSum * chem.biasSumWeight + foreignTerm + relationBonus,
     chem.ratingMin,
     chem.ratingMax,
   );
   const lockerRoomRisk = clamp(
-    chem.lockerRoomRiskBase * (1 - veteranStability * chem.veteranRiskReduction),
+    chem.lockerRoomRiskBase * (1 - veteranStability * chem.veteranRiskReduction) +
+      relationshipRiskAdjuster(team.relationships, relationshipsConfig),
     0,
     1,
   );

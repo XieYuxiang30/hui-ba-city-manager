@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
-  aiConfig, contracts, difficulty as difficultyConfig, economy, facilities as facilityConfig,
-  fanOperations, homeCourt, league, mediaRelations, players, roster2026,
-  seasonGoals as goalConfig, situations, tactics as tacticConfig,
+  achievements as achievementConfig, accessibility as accessibilityConfig,
+  aiConfig, audio as audioConfig, contracts, difficulty as difficultyConfig,
+  economy, facilities as facilityConfig, fanOperations, homeCourt, league, mediaRelations,
+  players, recommendation, roster2026, seasonGoals as goalConfig, situations,
+  tactics as tacticConfig, theme as themeConfig, tutorial as tutorialConfig,
 } from '../config';
 import { calculateTeamChemistry } from '../engine/chemistry';
 import { FACILITY_TYPES, getUpgradeCost } from '../engine/facilities';
@@ -11,12 +13,25 @@ import { checkStarterPositions } from '../engine/positionRules';
 import { getPlayoffFixture } from '../engine/playoffs';
 import { getPositionLabel, resolveDisplayName } from '../engine/rosterData';
 import { getSubSummary } from '../engine/subAttributes';
+import { cityAccent, themeCopy } from '../engine/theme';
 import { selectStarters } from '../engine/matchSimulator';
 import type {
   DefensiveTactic, EventDimension, Match, OffensiveTactic, Player, PlayerChangeRecord,
   RoleType, StandingRow, Team,
 } from '../engine/types';
+import { buildCsvBundle, downloadCsv } from '../engine/csvExport';
+import { listSlots } from '../engine/saveSlots';
 import { useGameStore } from '../store/gameStore';
+import { GlossaryPanel, GlossaryProvider, Term } from './Glossary';
+import { AnalyticsPanel, CalendarPanel, SettingsPanel } from './EnhancedPanels';
+import { RadarChart } from './Charts';
+import TutorialScreen from './TutorialScreen';
+import { CommentaryReplay, RecordsPanel, RelationshipsPanel, ShareCardButton } from './Phase2Panels';
+import TuningPanel from './TuningPanel';
+import {
+  AppFrame, AttributionList, AttributeBar, EventOverlay, FinalScoreCards,
+  HalfCourt, QuarterBars, SetupDetail, TacticCards,
+} from './Shell';
 
 const effectLabels: Record<EventDimension, string> = {
   budget: '预算',
@@ -87,16 +102,9 @@ function PlayerCard({ player, anonymize }: { player: Player; anonymize: boolean 
         </span>
       </div>
       <div className="attr-bars">
-        {attributeBars.map(({ key, label }) => {
-          const value = player.attributes[key];
-          return (
-            <div className="attr-item" key={key}>
-              <span className="attr-label">{label}</span>
-              <span className="attr-value">{value}</span>
-              <span className="attr-track"><span className="attr-fill" style={{ width: `${value}%` }} /></span>
-            </div>
-          );
-        })}
+        {attributeBars.map(({ key, label }) => (
+          <AttributeBar key={key} label={label} value={player.attributes[key]} />
+        ))}
       </div>
       <div className="player-meta">
         <span>年薪 <b>{player.contract.annualSalary}</b></span>
@@ -113,8 +121,8 @@ function PlayerCard({ player, anonymize }: { player: Player; anonymize: boolean 
 
 function SetupScreen() {
   const {
-    seed, teams, selectedTeamId, difficulty, effectiveSalaryCap,
-    setSeed, setDifficulty, selectTeam, startSeason,
+    seed, teams, selectedTeamId, difficulty, effectiveSalaryCap, tutorialCompleted,
+    setSeed, setDifficulty, selectTeam, startSeason, startTutorial,
   } = useGameStore();
   const [seedInput, setSeedInput] = useState(seed);
   const selected = teams.find((team) => team.teamId === selectedTeamId) ?? teams[0];
@@ -127,8 +135,8 @@ function SetupScreen() {
       <header className="hero">
         <div>
           <span className="eyebrow">{league.name} · {league.seasonLabel} · 常规赛完整版</span>
-          <h1>选择你的城市球队</h1>
-          <p>15 轮单循环，前 {league.playoffs.qualifyingTeams} 名晋级。难度、处境与种子共同决定开局。</p>
+          <h1>{themeConfig.copy.setupTitle}</h1>
+          <p>{themeCopy('setupLead', { count: league.playoffs.qualifyingTeams })}</p>
         </div>
         <div className="seed-box">
           <label>随机种子<input value={seedInput} onChange={(event) => setSeedInput(event.target.value)} /></label>
@@ -141,13 +149,16 @@ function SetupScreen() {
             }}>随机开局</button>
           </div>
           <p className="muted">同一种子下球员属性、事件顺序与赛程分布可复现。</p>
+          {!tutorialCompleted && (
+            <button type="button" className="primary" onClick={startTutorial}>{tutorialConfig.entryLabel}</button>
+          )}
         </div>
       </header>
 
       <section className="panel difficulty-panel">
         <div className="panel-heading">
           <h2>难度档位</h2>
-          <span className="tag">当前薪资软上限 {effectiveSalaryCap}</span>
+          <span className="tag"><Term term="薪资软上限" /> {effectiveSalaryCap}</span>
         </div>
         <div className="button-row">
           {(Object.keys(difficultyConfig.levels) as Array<keyof typeof difficultyConfig.levels>).map((level) => (
@@ -165,46 +176,47 @@ function SetupScreen() {
         <p className="muted">{difficultyConfig.levels[difficulty].description}</p>
       </section>
 
+      <div className="setup-layout">
       <div className="team-grid">
         {teams.map((team) => {
           const profile = team.situationTag ? situations.profiles[team.situationTag] : undefined;
+          const isDevil = team.city.homeCourtLevel.includes('魔鬼');
           return (
             <button
               type="button"
               key={team.teamId}
-              className={`team-card ${team.teamId === selectedTeamId ? 'active' : ''}`}
+              className={`team-card ${team.teamId === selectedTeamId ? 'active' : ''} ${isDevil ? 'devil-team' : ''}`}
+              style={{ borderLeftColor: cityAccent(team.city) }}
+              aria-label={`${accessibilityConfig.ariaLabels.teamSelect}：${team.name}`}
               onClick={() => selectTeam(team.teamId)}
             >
               <span className="team-city">{team.city.name} · {team.city.region}</span>
               <strong>{team.name}</strong>
               <span className="tag">{profile?.label ?? team.city.homeCourtLevel}</span>
+              <span className={`tag recommend-${team.recommendedFor ?? 'advanced'}`}>
+                {recommendation.levels[team.recommendedFor ?? 'advanced'].label}
+              </span>
               <div className="team-meta">
                 <span>市场 {team.cityMarket}</span>
                 <span>预算 {team.budget}</span>
                 <span>薪资 {team.salaryUsed}/{effectiveSalaryCap}</span>
               </div>
               <p className="muted">{profile?.description ?? team.city.cultureTags.join(' / ')}</p>
+              <p className="muted">{recommendation.reasonLabel}：{team.recommendationReason}</p>
             </button>
           );
         })}
       </div>
 
+      <SetupDetail team={selected} goalLabels={goalLabels} />
+      </div>
       <section className="panel setup-footer">
-        <div>
-          <h2>{selected.name} 开局画像</h2>
-          <p className="muted">
-            处境：{situation?.label ?? '—'} · AI 风格：{aiProfile.label} ·
-            {roleLabels.localCore} {selected.roster.filter((p) => p.roleType === 'localCore').length} ·
-            外援 {selected.roster.filter((p) => p.eligibility === 'foreign').length}/{selected.foreignQuota}
-          </p>
-          <p className="muted">赛季目标：{goalLabels.join(' / ') || '—'}</p>
-          <ul className="goal-list">
-            {(selected.seasonGoals ?? []).map((goalId) => (
-              <li key={goalId}>{goalConfig.goals[goalId]?.description ?? goalId}</li>
-            ))}
-          </ul>
-        </div>
-        <button type="button" className="primary large" onClick={startSeason}>进入常规赛</button>
+        <p className="muted">
+          {situation?.label ?? '—'} · {aiProfile.label} ·
+          {roleLabels.localCore} {selected.roster.filter((p) => p.roleType === 'localCore').length} ·
+          外援 {selected.roster.filter((p) => p.eligibility === 'foreign').length}/{selected.foreignQuota}
+        </p>
+        <button type="button" className="primary large" aria-label={accessibilityConfig.ariaLabels.startSeason} onClick={startSeason}>进入常规赛</button>
       </section>
     </div>
   );
@@ -226,12 +238,22 @@ function RosterPanel({ team, anonymize }: { team: Team; anonymize: boolean }) {
     <section className="panel">
       <div className="panel-heading">
         <h2>阵容与薪资</h2>
-        <span className="tag">注册外援 {registered}/{team.foreignQuota} · 薪资空间 {space}</span>
+        <span className="tag"><Term term="外援注册名额" /> {registered}/{team.foreignQuota} · 薪资空间 {space}</span>
       </div>
       {!positionCheck.valid && (
-        <p className="accent">位置警告：后卫 {positionCheck.counts.guard} / 前锋 {positionCheck.counts.forward} / 中锋 {positionCheck.counts.center}（{positionCheck.warning}），效率修正 {positionCheck.efficiencyModifier}，适配度 {positionCheck.averageFit.toFixed(2)}。</p>
+        <p className="accent"><Term term="位置适配" />警告：后卫 {positionCheck.counts.guard} / 前锋 {positionCheck.counts.forward} / 中锋 {positionCheck.counts.center}（{positionCheck.warning}），效率修正 {positionCheck.efficiencyModifier}，适配度 {positionCheck.averageFit.toFixed(2)}。</p>
       )}
-      <p className="muted">球员姓名以大字显示在卡片顶部；七维属性用进度条从左到右展示，开关仅影响展示层姓名。</p>
+      <p className="muted">球员姓名以大字显示在卡片顶部；七维属性用进度条与雷达图展示，开关仅影响展示层姓名。</p>
+      <HalfCourt team={team} starters={starters} anonymize={anonymize} />
+      <div className="foreign-slots" aria-label={themeConfig.copy.foreignSlots}>
+        {Array.from({ length: team.foreignQuota }, (_, index) => (
+          <span key={index} className={`foreign-slot ${index < registered ? 'filled' : ''}`}>
+            {index < registered ? themeCopy('slotRegistered', { count: index + 1, total: team.foreignQuota }) : themeConfig.copy.slotEmpty}
+          </span>
+        ))}
+      </div>
+      {starters[0] && <RadarChart player={starters[0]} />}
+      <RelationshipsPanel team={team} />
       <div className="two-col roster-groups">
         <div>
           <h3>首发 5 人</h3>
@@ -365,11 +387,12 @@ function PreMatchPanel({ anonymize }: { anonymize: boolean }) {
           )}
           {aiState.derbyNotes.map((note, index) => <p className="accent" key={index}>{note}</p>)}
         </div>
-        <button type="button" className="primary" onClick={prepareMatch}>赛前准备并开赛</button>
+        <button type="button" className="primary" aria-label={accessibilityConfig.ariaLabels.prepareMatch} onClick={prepareMatch}>赛前准备并开赛</button>
       </div>
       <div className="two-col">
         <div>
           <h3>赛前决策</h3>
+          <TacticCards />
           <label className="field">
             进攻重心
             <select value={tactics.offense} onChange={(event) => setTactic({ offense: event.target.value as OffensiveTactic })}>
@@ -396,8 +419,8 @@ function PreMatchPanel({ anonymize }: { anonymize: boolean }) {
             </div>
             <p className="muted">通过士气与球迷情绪间接影响比赛，不直接修改效率。</p>
           </div>
-          <p className="muted">球队化学反应：{chemistry.rating.toFixed(2)}（{chemistry.rating >= 0 ? '良好' : '需磨合'}）</p>
-          <p className="muted">客场适应度：{adaptation.toFixed(2)}（{adaptation >= 0 ? '适应良好' : '需警惕'}{isHome ? ' · 本场主场' : ''}）</p>
+          <p className="muted"><Term term="化学反应" />：{chemistry.rating.toFixed(2)}（{chemistry.rating >= 0 ? '良好' : '需磨合'}）</p>
+          <p className="muted"><Term term="差旅疲劳" />：{adaptation.toFixed(2)}（{adaptation >= 0 ? '适应良好' : '需警惕'}{isHome ? ' · 本场主场' : ''}）</p>
           <p className="muted">名单确认：注册外援 {team.foreignRegisteredCount ?? 0}/{team.foreignQuota} · 待确认 {team.roster.filter((player) => player.rosterInfo?.rosterStatus === 'pendingConfirm').length} 人不可出场</p>
         </div>
         <div className="scout">
@@ -431,24 +454,33 @@ function PreMatchPanel({ anonymize }: { anonymize: boolean }) {
 
 function EventCard() {
   const { pendingEvent, resolveEvent } = useGameStore();
-  if (!pendingEvent) {
+  const [snoozed, setSnoozed] = useState(false);
+  if (!pendingEvent || snoozed) {
     return null;
   }
   return (
-    <section className="panel event-card">
-      <span className="tag">{pendingEvent.event.category} · {pendingEvent.phase === 'pre' ? '赛前' : '赛后'}事件</span>
-      <h2>{pendingEvent.event.title}</h2>
-      <p className="muted">基础效果：{formatEffects(pendingEvent.event.effects) || '无'}</p>
-      <div className="option-grid">
-        {pendingEvent.event.options.map((option) => (
-          <button type="button" key={option.optionId} className="option" onClick={() => resolveEvent(option.optionId)}>
-            <strong>{option.label}</strong>
-            <p>{option.description}</p>
-            <span className="effect">{formatEffects(option.effects)}</span>
-          </button>
-        ))}
-      </div>
-    </section>
+    <EventOverlay onLater={() => setSnoozed(true)}>
+      <section className="panel event-card">
+        <span className="tag">{pendingEvent.event.category} · {pendingEvent.phase === 'pre' ? '赛前' : '赛后'}事件</span>
+        <h2>{pendingEvent.event.title}</h2>
+        <p className="muted">基础效果：{formatEffects(pendingEvent.event.effects) || '无'}</p>
+        <div className="option-grid">
+          {pendingEvent.event.options.map((option) => (
+            <button
+              type="button"
+              key={option.optionId}
+              className="option"
+              aria-label={`${accessibilityConfig.ariaLabels.eventChoice}：${option.label}`}
+              onClick={() => resolveEvent(option.optionId)}
+            >
+              <strong>{option.label}</strong>
+              <p>{option.description}</p>
+              <span className="effect">{formatEffects(option.effects)}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    </EventOverlay>
   );
 }
 
@@ -457,7 +489,7 @@ function StatsTable({ team, stats }: { team: Team | undefined; stats: Match['pla
     <div>
       <h3>{team?.name} 球员数据</h3>
       <table className="compact">
-        <thead><tr><th>编号</th><th>得分</th><th>篮板</th><th>助攻</th><th>分钟</th><th>使用率</th></tr></thead>
+        <thead><tr><th>编号</th><th>得分</th><th>篮板</th><th>助攻</th><th>分钟</th><th><Term term="使用率" /></th></tr></thead>
         <tbody>
           {stats.map((stat) => (
             <tr key={stat.playerId}>
@@ -476,7 +508,9 @@ function StatsTable({ team, stats }: { team: Team | undefined; stats: Match['pla
 }
 
 function ResultPanel() {
-  const { teams, selectedTeamId, lastSettlement, advanceRound, currentRound, stage, prepareMatch } = useGameStore();
+  const {
+    teams, selectedTeamId, lastSettlement, advanceRound, currentRound, stage, prepareMatch, easterEggs,
+  } = useGameStore();
   if (!lastSettlement) {
     return <section className="panel empty">尚无比赛结果。完成赛前准备后查看战报。</section>;
   }
@@ -522,7 +556,7 @@ function ResultPanel() {
       )}
       {match.garbageTime?.triggered && (
         <p className="accent">
-          垃圾时间：分差 {match.garbageTime.scoreDiff} 分、剩余 {Math.round(match.garbageTime.remainingSeconds / 60)} 分钟，
+          <Term term="垃圾时间" />：分差 {match.garbageTime.scoreDiff} 分、剩余 {Math.round(match.garbageTime.remainingSeconds / 60)} 分钟，
           {match.garbageTime.affectedPlayerIds.length} 名主力提前休息，
           {match.garbageTime.benchPlayerIds.map((id) => findPlayerName(id)).join('、')} 获得锻炼。
         </p>
@@ -530,6 +564,7 @@ function ResultPanel() {
       <div className="two-col">
         <div>
           <h3>四节比分与节奏</h3>
+          <QuarterBars match={match} />
           <table className="compact">
             <thead><tr><th>节次</th><th>主队</th><th>客队</th><th>节奏</th><th>波动</th></tr></thead>
             <tbody>
@@ -542,7 +577,7 @@ function ResultPanel() {
               ))}
             </tbody>
           </table>
-          <h3 className="spaced">关键回合</h3>
+          <h3 className="spaced"><Term term="关键回合" /></h3>
           {match.keyPossessions && match.keyPossessions.length > 0 && (
             <ul className="moment-list clutch-list">
               {match.keyPossessions.map((event, index) => (
@@ -575,6 +610,10 @@ function ResultPanel() {
         <StatsTable team={teams.find((team) => team.teamId === match.homeTeamId)} stats={match.playerStats[match.homeTeamId] ?? []} />
         <StatsTable team={teams.find((team) => team.teamId === match.awayTeamId)} stats={match.playerStats[match.awayTeamId] ?? []} />
       </div>
+      {easterEggs[match.matchId] && (
+        <p className="easter-egg">{easterEggs[match.matchId]}</p>
+      )}
+      <CommentaryReplay match={match} teams={teams} />
     </section>
   );
 }
@@ -665,6 +704,7 @@ function FinalPanel() {
         </div>
         <button type="button" className="primary" onClick={resetSeason}>重新开始新赛季</button>
       </div>
+      <FinalScoreCards scores={score ? finalResult!.scores : []} />
       <div className="final-score-grid">
         <div className="final-grade">
           <span>综合评级</span>
@@ -686,7 +726,7 @@ function FinalPanel() {
         <div>
           <h3>关键数据</h3>
           <p className="muted">排名分 {score.breakdown.rankScore} · 季后赛分 {score.breakdown.playoffScore}</p>
-          <p className="muted">薪资效率 {score.breakdown.salaryScore} · 调节费扣分后 {score.breakdown.taxScore}</p>
+          <p className="muted">薪资效率 {score.breakdown.salaryScore} · <Term term="调节费" />扣分后 {score.breakdown.taxScore}</p>
           <p className="muted">本土认同 {score.breakdown.localScore} · 主场文化 {score.breakdown.cultureScore}</p>
           <p className="muted">魔鬼激活 {score.breakdown.cultureDetails.devilActivations} 次 · 正向事件 {score.breakdown.cultureDetails.positiveEvents} 次</p>
           <p className="muted">薪资结构扣分 {score.breakdown.salaryStructurePenalty ?? 0} · 本土贡献加分 {score.breakdown.localContributionBonus ?? 0} · 成长加分 {score.breakdown.cityGrowthBonus ?? 0}</p>
@@ -714,6 +754,11 @@ function FinalPanel() {
         {score.breakdown.goalBonus ? (
           <p className="accent">目标评级加成：+{score.breakdown.goalBonus}（已计入综合分）</p>
         ) : null}
+      </div>
+      <div className="panel-block">
+        <h3 className="spaced">{achievementConfig.ui.title}</h3>
+        <RecordsPanel />
+        <ShareCardButton />
       </div>
       {score.comments && (
         <div className="comment-grid">
@@ -799,6 +844,7 @@ function FinancePanel() {
           </div>
         ))}
       </div>
+      <AttributionList />
       {attributions.length > 0 && (
         <div className="panel-block">
           <h3 className="spaced">本轮变化归因</h3>
@@ -969,7 +1015,7 @@ function MarketPanel() {
           <h2>外援市场</h2>
           <span className="tag">中期窗口 · 第 {aiConfig.market.openRound} 轮开启</span>
         </div>
-        <p className="muted">多支 AI 球队会竞逐同一名外援，出价高者得，但须受薪资空间约束。</p>
+        <p className="muted">多支 AI 球队会竞逐同一名外援，<Term term="外援溢价" />与薪资空间共同约束报价。</p>
         <button type="button" className="primary" onClick={openForeignMarket}>开启外援市场</button>
       </section>
     );
@@ -1033,11 +1079,25 @@ function MarketPanel() {
 }
 
 function SavePanel() {
-  const { exportSave, importSave, replayLog, seed, difficulty } = useGameStore();
+  const {
+    exportSave, importSave, replayLog, seed, difficulty,
+    activeSlot, setActiveSlot, saveToCurrentSlot, loadFromCurrentSlot,
+    autoSaveEnabled, toggleAutoSave, lastAutoSaveAt,
+    teams, matches, financeHistory, standings, selectedTeamId,
+  } = useGameStore();
   const [saveText, setSaveText] = useState('');
   const [message, setMessage] = useState('');
   const [replayIndex, setReplayIndex] = useState(0);
+  const [slots, setSlots] = useState(() => listSlots());
   const entry = replayLog[Math.min(replayIndex, Math.max(0, replayLog.length - 1))];
+  const refreshSlots = () => setSlots(listSlots());
+  const exportCsv = () => {
+    const files = buildCsvBundle({
+      teams, matches, financeHistory, replayLog, standings, selectedTeamId, seed,
+    } as never);
+    files.forEach(downloadCsv);
+    setMessage(`已导出 ${files.length} 个 CSV 文件`);
+  };
 
   return (
     <section className="panel">
@@ -1069,6 +1129,38 @@ function SavePanel() {
             placeholder="在此粘贴存档 JSON"
             onChange={(event) => setSaveText(event.target.value)}
           />
+          <h3 className="spaced">存档槽</h3>
+          <div className="button-row">
+            {slots.map((item) => (
+              <button
+                type="button"
+                key={item.slot}
+                className={item.slot === activeSlot ? 'active' : ''}
+                aria-pressed={item.slot === activeSlot}
+                onClick={() => setActiveSlot(item.slot)}
+              >
+                槽 {item.slot}{item.save ? ` · 第 ${item.save.state.currentRound ?? 0} 轮` : ' · 空'}
+              </button>
+            ))}
+          </div>
+          <div className="button-row">
+            <button type="button" onClick={() => {
+              const ok = saveToCurrentSlot();
+              refreshSlots();
+              setMessage(ok ? '已另存到当前槽' : '存档失败');
+            }}>另存当前槽</button>
+            <button type="button" onClick={() => {
+              const warnings = loadFromCurrentSlot();
+              refreshSlots();
+              setMessage(warnings.length > 0 ? warnings.join('；') : '已读取当前槽');
+            }}>读取当前槽</button>
+            <button type="button" aria-pressed={autoSaveEnabled} onClick={toggleAutoSave}>
+              自动存档：{autoSaveEnabled ? '开' : '关'}
+            </button>
+          </div>
+          <p className="muted">最近自动存档：{lastAutoSaveAt ?? '尚未触发'}</p>
+          <h3 className="spaced">数据导出</h3>
+          <button type="button" onClick={exportCsv}>导出 CSV（球员/比赛/财务/事件/积分榜）</button>
           {message && <p className="muted">{message}</p>}
         </div>
         <div>
@@ -1103,13 +1195,12 @@ function SavePanel() {
   );
 }
 
-function SeasonScreen() {
+function SeasonScreen({ view }: { view: string }) {
   const {
     seed, teams, selectedTeamId, currentRound, standings, lastSettlement,
     pendingEvent, eventLog, resetSeason, stage, playoffRoundIndex,
-    regularSeasonComplete,
+    regularSeasonComplete, audioEnabled, toggleAudio,
   } = useGameStore();
-  const [view, setView] = useState<'dashboard' | 'roster' | 'standings' | 'finance' | 'facilities' | 'fan' | 'contracts' | 'market' | 'save'>('dashboard');
   const [anonymize, setAnonymize] = useState(true);
   const selected = teams.find((team) => team.teamId === selectedTeamId) ?? teams[0];
   const record = standings.find((row) => row.teamId === selectedTeamId);
@@ -1127,19 +1218,19 @@ function SeasonScreen() {
                 ? `季后赛 ${league.playoffs.roundNames[playoffRoundIndex - 1]}`
                 : '赛季结算'}
           </h1>
-          <p>{selected.city.homeCourtLevel} · 球迷情绪 {Math.round(selected.fanMood)} · 城市联结 {Math.round(selected.cityBond)} · 战绩 {record?.wins ?? 0}-{record?.losses ?? 0}</p>
+          <p><Term term="魔鬼主场" /> · {selected.city.homeCourtLevel} · 球迷情绪 {Math.round(selected.fanMood)} · <Term term="本土联结" /> {Math.round(selected.cityBond)} · 战绩 {record?.wins ?? 0}-{record?.losses ?? 0}</p>
         </div>
-        <nav className="tabs">
-          {([
-            ['dashboard', '赛程中心'], ['roster', '阵容'], ['standings', '积分榜'], ['finance', '财务'],
-            ['facilities', '设施'], ['fan', '球迷运营'], ['contracts', '续约'],
-            ['market', '外援市场'], ['save', '存档复盘'],
-          ] as const).map(([id, label]) => (
-            <button type="button" key={id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>{label}</button>
-          ))}
+        <div className="season-actions">
+          <button
+            type="button"
+            title={audioConfig.ui.placeholder}
+            onClick={toggleAudio}
+          >
+            {audioConfig.ui.toggleLabel}：{audioEnabled ? audioConfig.ui.onLabel : audioConfig.ui.offLabel}
+          </button>
           <button type="button" onClick={() => setAnonymize((value) => !value)}>{anonymize ? '匿名展示中' : '真实姓名展示中'}</button>
           <button type="button" onClick={resetSeason}>重开赛季</button>
-        </nav>
+        </div>
       </header>
 
       {regularSeasonComplete && stage !== 'finished' && (
@@ -1184,11 +1275,26 @@ function SeasonScreen() {
       {view === 'contracts' && <ContractsPanel />}
       {view === 'market' && <MarketPanel />}
       {view === 'save' && <SavePanel />}
+      {view === 'calendar' && <CalendarPanel />}
+      {view === 'analytics' && <AnalyticsPanel />}
+      {view === 'glossary' && <GlossaryPanel />}
+      {view === 'settings' && <SettingsPanel />}
+      {view === 'records' && <RecordsPanel />}
+      {import.meta.env.DEV && <TuningPanel />}
     </div>
   );
 }
 
 export default function App() {
-  const { phase } = useGameStore();
-  return <div className="app-shell">{phase === 'setup' ? <SetupScreen /> : <SeasonScreen />}</div>;
+  const { phase, tutorialActive } = useGameStore();
+  const [view, setView] = useState('dashboard');
+  return (
+    <GlossaryProvider>
+      <AppFrame view={view} onNavigate={setView}>
+        {tutorialActive
+          ? <TutorialScreen />
+          : phase === 'setup' ? <SetupScreen /> : <SeasonScreen view={view} />}
+      </AppFrame>
+    </GlossaryProvider>
+  );
 }

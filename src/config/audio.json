@@ -1,0 +1,18 @@
+{
+  "enabledByDefault": true,
+  "crowdWeight": 0.4,
+  "devilBonus": 0.3,
+  "events": [
+    { "cueId": "homeScore", "label": "主场进球", "triggerCategory": "scoringRun", "baseIntensity": 0.55 },
+    { "cueId": "awayTurnover", "label": "客队失误", "triggerCategory": "turnover", "baseIntensity": 0.35 },
+    { "cueId": "clutch", "label": "关键回合", "triggerCategory": "clutch", "baseIntensity": 0.8 },
+    { "cueId": "devilRoar", "label": "魔鬼主场声浪", "triggerCategory": "devil", "baseIntensity": 0.9 },
+    { "cueId": "finalWhistle", "label": "终场哨", "triggerCategory": "final", "baseIntensity": 0.5 }
+  ],
+  "ui": {
+    "toggleLabel": "主场音效",
+    "onLabel": "音效开启",
+    "offLabel": "音效关闭",
+    "placeholder": "音效占位：后续可替换为音频文件"
+  }
+}

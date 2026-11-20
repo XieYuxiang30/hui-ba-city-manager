@@ -156,6 +156,13 @@ export interface City {
   devilTrigger: DevilTrigger | null;
   cultureTags: string[];
   rivalryTags: string[];
+  themeColor: string;
+  cultureEasterEggs?: CultureEasterEgg[];
+}
+
+export interface CultureEasterEgg {
+  condition: 'homeStreak' | 'devilActive' | 'rivalryWin' | 'goalComplete';
+  text: string;
 }
 
 export type AIStrategy = 'aggressive' | 'steady' | 'local' | 'balanced';
@@ -172,6 +179,8 @@ export type SituationTag =
 
 export type DifficultyId = 'easy' | 'normal' | 'hard';
 
+export type RecommendationLevel = 'beginner' | 'advanced' | 'hardcore';
+
 export interface TeamConfig {
   teamId: string;
   name: string;
@@ -187,6 +196,8 @@ export interface TeamConfig {
   aiStrategy?: AIStrategy;
   situationTag?: SituationTag;
   seasonGoals?: string[];
+  recommendedFor?: RecommendationLevel;
+  recommendationReason?: string;
 }
 
 export interface Team extends Omit<
@@ -208,6 +219,7 @@ export interface Team extends Omit<
   eventFlags?: Record<string, boolean>;
   roleCommitments?: RoleCommitment[];
   renewalOffers?: RenewalOffer[];
+  relationships?: Record<string, RelationshipLink[]>;
 }
 
 export interface SimulationConfig {
@@ -1061,6 +1073,31 @@ export interface Match {
   briefing?: string[];
   keyPossessions?: ClutchEvent[];
   garbageTime?: GarbageTimeInfo;
+  commentary?: CommentaryEntry[];
+  audioCues?: AudioCueEvent[];
+  easterEgg?: string;
+}
+
+export interface CommentaryEntry {
+  matchId: string;
+  quarter: number;
+  category: string;
+  text: string;
+  audioCue: string | null;
+}
+
+export interface AudioCueEvent {
+  cueId: string;
+  matchId: string;
+  quarter: number;
+  intensity: number;
+}
+
+export interface RelationshipLink {
+  fromPlayerId: string;
+  toPlayerId: string;
+  type: 'friendly' | 'neutral' | 'tense';
+  label: string;
 }
 
 export interface HeadToHeadRecord {
@@ -1111,6 +1148,10 @@ export interface SimulateMatchInput {
   playerProgress?: PlayerProgressConfig;
   matchPaceConfig?: MatchPaceConfig;
   briefingTemplatesConfig?: BriefingTemplatesConfig;
+  commentaryConfig?: CommentaryConfig;
+  audioConfig?: AudioConfig;
+  commentarySeed?: string;
+  efficiencyCache?: import('./matchCache').EfficiencyCache;
 }
 
 export interface AllocationInput {
@@ -1590,4 +1631,249 @@ export interface ReplayEntry {
   detail: string;
   snapshot: string;
   type: SeasonTimelineType;
+}
+
+export interface TutorialStepConfig {
+  stepId: string;
+  titleKey: string;
+  body: string;
+  tips: string[];
+  actionLabel: string;
+}
+
+export interface TutorialConfig {
+  seed: string;
+  title: string;
+  description: string;
+  entryLabel: string;
+  replayLabel: string;
+  exitLabel: string;
+  nextLabel: string;
+  prevLabel: string;
+  finishLabel: string;
+  completeFlag: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  homeTactics: Tactics;
+  awayTactics: Tactics;
+  eventId: string;
+  attendance: number;
+  localShare: number;
+  labels: Record<string, string>;
+  steps: TutorialStepConfig[];
+}
+
+export interface GlossaryTerm {
+  termId: string;
+  term: string;
+  aliases: string[];
+  definition: string;
+  systems: string[];
+  configFields: string[];
+}
+
+export interface GlossaryConfig {
+  ui: Record<string, string>;
+  terms: GlossaryTerm[];
+}
+
+export interface RecommendationConfig {
+  levels: Record<RecommendationLevel, { label: string; description: string }>;
+  beginnerCriteria: {
+    minBudget: number;
+    minStrength: number;
+    maxStrength: number;
+    forbiddenHomeCourtLevels: string[];
+  };
+  reasonLabel: string;
+  labelKey: string;
+}
+
+export interface VisualizationConfig {
+  chart: {
+    width: number;
+    height: number;
+    padding: number;
+    gridLevels: number;
+    attributeMax: number;
+    pointRadius: number;
+  };
+  colors: Record<string, string>;
+  thresholds: {
+    travel: { shortMax: number; mediumMax: number };
+    difficulty: { easyMax: number; hardMin: number };
+    chartLineWidth: number;
+  };
+  attributeLabels: Record<string, string>;
+  labels: Record<string, string>;
+}
+
+export interface RankingTrendPoint {
+  round: number;
+  rank: number;
+}
+
+export interface FinanceTrendPoint {
+  round: number;
+  gateRevenue: number;
+  sponsorIncome: number;
+  travelCost: number;
+  luxuryTax: number;
+}
+
+export interface CalendarEntry {
+  round: number;
+  matchId: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  isHome: boolean;
+  opponentId: string;
+  opponentName: string;
+  opponentStrength: number;
+  isRivalry: boolean;
+  isBackToBack: boolean;
+  travelCostCoeff: number;
+  travelFatigue: number;
+  difficultyScore: number;
+  difficultyLevel: 'easy' | 'normal' | 'hard';
+}
+
+export interface CommentaryConfig {
+  perQuarterMin: number;
+  perQuarterMax: number;
+  clutchMin: number;
+  clutchMax: number;
+  labels: Record<string, string>;
+  ui: Record<string, string>;
+  categories: Record<string, string[]>;
+}
+
+export interface AudioCueDefinition {
+  cueId: string;
+  label: string;
+  triggerCategory: string;
+  baseIntensity: number;
+}
+
+export interface AudioConfig {
+  enabledByDefault: boolean;
+  crowdWeight: number;
+  devilBonus: number;
+  events: AudioCueDefinition[];
+  ui: Record<string, string>;
+}
+
+export interface RelationshipTypeConfig {
+  label: string;
+  weight: number;
+  chemistryBonus?: number;
+  chemistryPenalty?: number;
+  riskReduction?: number;
+  riskIncrease?: number;
+}
+
+export interface RelationshipConfig {
+  linksPerPlayerMin: number;
+  linksPerPlayerMax: number;
+  types: Record<'friendly' | 'neutral' | 'tense', RelationshipTypeConfig>;
+  chemistryCap: number;
+  lockerRoomEventChanceBase: number;
+  moralePropagation: { friendlyShare: number; tenseShare: number };
+  ui: Record<string, string>;
+  events: GameEventDefinition[];
+}
+
+export interface AchievementCondition {
+  metric: string;
+  op: 'gte' | 'lte' | 'eq';
+  value: number;
+}
+
+export interface AchievementDefinition {
+  id: string;
+  label: string;
+  description: string;
+  conditions: AchievementCondition[];
+}
+
+export interface AchievementConfig {
+  version: number;
+  definitions: AchievementDefinition[];
+  records: Array<{ key: string; label: string; unit: string }>;
+  ui: Record<string, string>;
+}
+
+export interface UnlockedAchievement {
+  id: string;
+  teamId: string;
+  seasonSeed: string;
+  unlockedAt: string;
+}
+
+export interface SeasonRecords {
+  bestWins: number;
+  bestGrade: string;
+  highestSingleScore: number;
+  longestWinStreak: number;
+  bestLocalShare: number;
+  seasonsPlayed: number;
+}
+
+export interface EngineeringConfig {
+  batch: { defaultSeasons: number; maxSeasons: number; chunkSize: number; yieldEveryChunks: number };
+  benchmark: { singleRuns: number; maxSingleMs: number; maxBatchMsPerSeason: number };
+  coverage: { engineLines: number; validatorLines: number; evaluationLines: number };
+  tuning: {
+    abSeasons: number;
+    parameters: Array<{
+      key: string; label: string; group: string; field: string;
+      min: number; max: number; step: number;
+    }>;
+  };
+}
+
+export interface ThemeConfig {
+  preset: string;
+  presets: Record<string, { name: string; background: string; surface: string; accent: string }>;
+  colors: Record<string, string>;
+  fonts: Record<string, string>;
+  spacing: Record<string, string>;
+  radius: Record<string, string>;
+  shadows: Record<string, string>;
+  layout: Record<string, string>;
+  breakpoints: Record<string, string>;
+  motion: Record<string, string | boolean>;
+  texture: { opacity: number; pattern: string; edgeGlow: boolean };
+  attributeThresholds: { low: number; high: number };
+  statusBar: { metrics: string[]; trendWindow: number; badgeRed: boolean };
+  navigation: Array<{ id: string; label: string }>;
+  copy: Record<string, string>;
+}
+
+export interface AccessibilityConfig {
+  defaults: { highContrast: boolean; fontSize: 'small' | 'medium' | 'large' };
+  fontSizes: Record<string, number>;
+  breakpoints: { compactMax: number; wideMin: number };
+  palettes: Record<string, Record<string, string>>;
+  ariaLabels: Record<string, string>;
+  ui: Record<string, string>;
+}
+
+export interface CsvColumn { key: string; label: string }
+export interface CsvExportConfig {
+  encoding: string;
+  timestampFormat: string;
+  datasets: Record<string, { fileName: string; columns: CsvColumn[] }>;
+}
+
+export interface ShareCardConfig {
+  width: number;
+  height: number;
+  padding: number;
+  palette: Record<string, string>;
+  title: string;
+  lines: string[];
+  footer: string;
+  variables: Record<string, string>;
+  ui: Record<string, string>;
 }

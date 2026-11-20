@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "definitions": [
+    { "id": "first_playoffs", "label": "初登季后赛", "description": "首次带队进入季后赛", "conditions": [{ "metric": "playoffReached", "op": "gte", "value": 1 }] },
+    { "id": "city_champion", "label": "城市冠军", "description": "夺得季后赛总冠军", "conditions": [{ "metric": "champion", "op": "gte", "value": 1 }] },
+    { "id": "devil_three", "label": "魔鬼主场三连胜", "description": "魔鬼主场至少连续 3 场胜利", "conditions": [{ "metric": "devilHomeStreakMax", "op": "gte", "value": 3 }] },
+    { "id": "all_local_top8", "label": "全本土信仰", "description": "本土出场占比≥95% 且进入季后赛", "conditions": [{ "metric": "localShareFinal", "op": "gte", "value": 0.95 }, { "metric": "playoffReached", "op": "gte", "value": 1 }] },
+    { "id": "zero_tax", "label": "零调节费赛季", "description": "全队全赛季未触发调节费", "conditions": [{ "metric": "luxuryTaxTotal", "op": "lte", "value": 0 }] },
+    { "id": "greatest_comeback", "label": "大逆转", "description": "单场完成至少 15 分逆转", "conditions": [{ "metric": "maxComeback", "op": "gte", "value": 15 }] },
+    { "id": "home_fortress", "label": "堡垒主场", "description": "主场至少 12 胜", "conditions": [{ "metric": "homeWins", "op": "gte", "value": 12 }] },
+    { "id": "road_warrior", "label": "远征铁军", "description": "客场至少 8 胜", "conditions": [{ "metric": "awayWins", "op": "gte", "value": 8 }] },
+    { "id": "derby_king", "label": "德比之王", "description": "德比战至少 4 胜", "conditions": [{ "metric": "rivalryWins", "op": "gte", "value": 4 }] },
+    { "id": "streak_10", "label": "十连胜", "description": "赛季最长连胜达到 10 场", "conditions": [{ "metric": "maxWinStreak", "op": "gte", "value": 10 }] },
+    { "id": "local_60", "label": "本土六成", "description": "本土出场占比达到 60%", "conditions": [{ "metric": "localShareFinal", "op": "gte", "value": 0.6 }] },
+    { "id": "goal_sweep", "label": "目标大满贯", "description": "完成全部 3 个赛季目标", "conditions": [{ "metric": "goalsCompleted", "op": "gte", "value": 3 }] },
+    { "id": "grade_s", "label": "城市传奇", "description": "赛季评级达到 S", "conditions": [{ "metric": "gradePoints", "op": "gte", "value": 5 }] },
+    { "id": "high_fan", "label": "满城欢呼", "description": "赛季末球迷情绪达到 80", "conditions": [{ "metric": "finalFanMood", "op": "gte", "value": 80 }] },
+    { "id": "iron_health", "label": "铁人阵容", "description": "全赛季无伤病缺阵", "conditions": [{ "metric": "noInjuryGames", "op": "gte", "value": 15 }] },
+    { "id": "big_score", "label": "百分先生", "description": "单场得分达到 100", "conditions": [{ "metric": "maxScore", "op": "gte", "value": 100 }] },
+    { "id": "stable_rotation", "label": "稳定轮换", "description": "外援使用率≤25% 且至少 8 胜", "conditions": [{ "metric": "foreignShare", "op": "lte", "value": 0.25 }, { "metric": "wins", "op": "gte", "value": 8 }] },
+    { "id": "perfect_home", "label": "主场不败", "description": "常规赛主场全部获胜", "conditions": [{ "metric": "perfectHome", "op": "gte", "value": 1 }] }
+  ],
+  "records": [
+    { "key": "bestWins", "label": "历史最佳战绩", "unit": "胜" },
+    { "key": "bestGrade", "label": "历史最佳评级", "unit": "" },
+    { "key": "highestSingleScore", "label": "单场最高得分", "unit": "分" },
+    { "key": "longestWinStreak", "label": "最长连胜", "unit": "场" },
+    { "key": "bestLocalShare", "label": "最高本土占比", "unit": "%" },
+    { "key": "seasonsPlayed", "label": "执教赛季数", "unit": "季" }
+  ],
+  "ui": {
+    "title": "纪录墙",
+    "lockedLabel": "未解锁",
+    "unlockedLabel": "已解锁",
+    "emptyHint": "完成赛季后解锁成就",
+    "recordsTitle": "历史最佳",
+    "shareButton": "生成分享卡片"
+  }
+}

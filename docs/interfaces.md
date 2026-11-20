@@ -847,7 +847,7 @@ interface RenewalOffer {
 ```bash
 npm install
 npm run dev        # 选队 → 常规赛 → 季后赛 → 结算 → 重新开始
-npm test           # 全部 101 项测试通过（含第三阶段新增 14 项）
+npm test           # 全部 140 项测试通过（含 UI 设计规范 14 项）
 npm run build      # 类型检查 + 生产构建
 npm run balance    # 100 赛季统计：基础 + 属性报告（Markdown + JSON）
 npm run import:roster  # 名单导入校验并生成 docs/roster-import-report.md
@@ -949,3 +949,234 @@ interface ReplayEntry {
 - `npm run validate` 对全部配置做字段完整性、数值范围、跨文件引用校验；启动入口自动调用 `assertValidAllConfig()`。
 - 存档 UI：赛季页「存档复盘」页签支持 JSON 导出/导入（同时写入 localStorage），并逐步查看关键决策复盘时间线。
 - `scripts/balance.ts` 额外输出 `docs/balance-report-improved.md`：评级分布直方图、薪资超限比例、魔鬼主场胜率、本土占比×评级散点、AI 策略胜率与调参建议。
+
+## 22. 补充第一阶段接口（新手引导与信息可读性）
+
+### 22.1 新增配置
+
+| 文件 | 作用 |
+| --- | --- |
+| `src/config/tutorial.json` | 教学种子、固定双方/战术/事件、5 个步骤、全部步骤文案与按钮文案 |
+| `src/config/glossary.json` | 12 条术语：定义、别名、影响系统、相关配置字段、词典页文案 |
+| `src/config/recommendation.json` | 三档推荐标签、新手推荐资格阈值、推荐理由标题 |
+| `src/config/visualization.json` | 图表尺寸、配色、远途/强度阈值、属性标签与页面文案 |
+
+`teams.json` 增加 `recommendedFor`（beginner / advanced / hardcore）与 `recommendationReason`。校验器会检查新手推荐球队的预算、强度区间与主场类型是否满足 `recommendation.beginnerCriteria`。
+
+### 22.2 教学关卡
+
+```ts
+interface TutorialSession {
+  config: TutorialConfig;
+  home: Team; away: Team;
+  fixture: Fixture;
+  environments: MatchEnvironmentPair;
+  event: EventConfig[number] | undefined;
+  match: Match;
+  economy: EconomySnapshot;
+  attributions: EconomyAttributionItem[];
+  starters: { home: Player[]; away: Player[] };
+  positionCheck: PositionCheck;
+}
+
+function createTutorialSession(input?: TutorialSessionInput): TutorialSession;
+function getTutorialSteps(config?: TutorialConfig): TutorialStepConfig[];
+function getTutorialStep(index: number, config?: TutorialConfig): TutorialStepConfig | undefined;
+function buildCounterHint(offense: string, defense: string, tacticsConfig: TacticsConfig, template: string): string;
+```
+
+- 步骤固定顺序：`lineup → tactics → scout → simulation → review`；文案全部来自 `tutorial.json.labels`。
+- `GameState.tutorialCompleted` 与 `tutorialActive` 随存档写入/恢复；首次进入选队页显示教学入口，设置页可重玩。
+- 教学比赛用 `createRng(deriveSeed(config.seed, 'tutorial-match'))`，双方阵容由 `buildTeams` 固定种子生成，事件取 `events.json` 中 `config.eventId`，不做随机抽取。
+
+### 22.3 术语词典与图表数据
+
+```ts
+type TermCard = Pick<GlossaryTerm, 'termId' | 'term' | 'definition' | 'systems' | 'configFields'>;
+function searchGlossary(query: string): GlossaryTerm[];
+function findTermById(termId: string): GlossaryTerm | undefined;
+function buildTermCard(term: GlossaryTerm): TermCard;
+
+interface RadarPoint { key: AttributeKey; label: string; value: number; }
+function buildRadarSeries(player: Player): RadarPoint[];
+function buildRankingTrend(history: Record<string, RankingTrendPoint[]>, teamId: string): RankingTrendPoint[];
+function buildFinanceTrend(history: Record<string, FinanceTrendPoint[]>, teamId: string): FinanceTrendPoint[];
+function buildCalendarEntries(input: {
+  schedule: Schedule; teams: Team[]; selectedTeamId: string;
+}): CalendarEntry[];
+function getTravelTier(coefficient: number): 'short' | 'medium' | 'long';
+```
+
+- `GlossaryProvider` 记录术语首次展示（`localStorage: hui-ba-glossary:seen:v1`），`Term` 组件首次出现加下划线，点击弹出定义/系统/配置字段卡片。
+- 新增存档字段：`rankingHistory: Record<teamId, RankingTrendPoint[]>`、`financeHistory: Record<teamId, FinanceTrendPoint[]>`。每轮 `resolveEvent` 在后赛结算时追加排名与四项财务值，重复结算按轮次去重。
+- `CalendarEntry` 从 `schedule.ts` 的 `Fixture` 派生，`isRivalry` 复用 `isRivalryMatch`，`travelFatigue` 复用 `buildMatchEnvironment`，不新增隐藏项。
+- SVG 图表为轻量实现：`RadarChart` / `TrendChart` / `HeatmapGrid`，所有颜色、阈值与文案读取 `visualization.json`。
+
+## 23. 补充第二阶段接口（氛围、叙事与重玩）
+
+### 23.1 新增配置
+
+| 文件 | 作用 |
+| --- | --- |
+| `src/config/commentary.json` | 每节 4–6 条、末节额外 1–2 条；7 类解说词库与 UI 文案 |
+| `src/config/audio.json` | 5 个音效占位事件、强度参数与开关文案 |
+| `src/config/relationships.json` | 关系数量/权重、化学与更衣室风险系数、3 个更衣室事件 |
+| `src/config/achievements.json` | 18 个成就定义、6 项纪录字段与纪录墙 UI 文案 |
+| `src/config/shareCard.json` | SVG 卡片尺寸、配色、6 行模板与变量默认值 |
+| `cities.json.cultureEasterEggs` | 16 城各 1–2 条文化彩蛋（数值字段未改动） |
+
+### 23.2 文字直播与音效占位
+
+```ts
+function generateCommentary(input: {
+  match: Match; home: Team; away: Team; config: CommentaryConfig;
+  audio: AudioConfig; seed: string; homeCrowdIntensity?: number; devilActive?: boolean;
+}): CommentaryEntry[];
+function generateAudioCues(entries: CommentaryEntry[], config: AudioConfig,
+  homeCrowdIntensity?: number, devilActive?: boolean): AudioCueEvent[];
+function filterAudioCues(cues: AudioCueEvent[], enabled: boolean): AudioCueEvent[];
+```
+
+- `simulateMatch` 新增可选参数 `commentaryConfig / audioConfig / commentarySeed`；生成的 `Match.commentary` 与 `Match.audioCues` 随存档写入，可在赛后「文字直播回放」按节查看、逐条推进或跳过。
+- 音效强度 = `baseIntensity + homeCrowdIntensity × audio.crowdWeight + (devilActive ? audio.devilBonus : 0)`，上限 1；`audioEnabled=false` 时 `filterAudioCues` 返回空数组，UI 不显示触发标记。
+
+### 23.3 关系网、成就与彩蛋
+
+```ts
+function generateRelationships(team: Team, config: RelationshipConfig, seed: string): Record<string, RelationshipLink[]>;
+function relationshipChemistryModifier(links: Record<string, RelationshipLink[]> | undefined, config: RelationshipConfig): number;
+function relationshipRiskAdjuster(links: Record<string, RelationshipLink[]> | undefined, config: RelationshipConfig): number;
+function propagateMorale(team: Team, config: RelationshipConfig, seed: string): Team;
+function selectLockerRoomEvent(input: {
+  team: Team; values: EventContextValues; config: RelationshipConfig; rng: RNG;
+}): GameEventDefinition | null;
+
+function evaluateAchievements(input: AchievementInput): UnlockedAchievement[];
+function updateRecords(current: SeasonRecords, metrics: Record<string, number>,
+  finalResult: FinalResult | null, teamId: string): SeasonRecords;
+function loadRecords(): SeasonRecords;
+function saveRecords(records: SeasonRecords): boolean;
+function buildShareCardSvg(input: ShareCardInput): string;
+function selectEasterEgg(city: City, flags: EasterEggFlags): string | null;
+```
+
+- `Team.relationships` 由 `playerGenerator` 按 `(seed, teamId)` 派生；`chemistry.ts` 将友好/紧张关系折算为 `rating` 与 `lockerRoomRisk` 修正，不新增比赛公式项。
+- `GameState` 新增 `audioEnabled / achievements / records / easterEggs`；成就在赛季结算时统一判定，纪录写入 `localStorage: hui-ba-city-manager:records:v1` 并进入存档，可跨赛季累积。
+- 彩蛋条件优先级：`goalComplete → rivalryWin → devilActive → homeStreak`；命中后写入 `Match.easterEgg` 与 `GameState.easterEggs[matchId]`，仅叙事、不修改数值。
+
+## 24. 补充第三阶段接口（工程健壮性与运营工具）
+
+### 24.1 新增配置
+
+| 文件 | 作用 |
+| --- | --- |
+| `src/config/engineering.json` | 批量模拟、性能基准阈值、覆盖率阈值、调参参数定义 |
+| `src/config/accessibility.json` | 高对比度/色盲友好配色、字号、断点、aria 标签、设置页文案 |
+| `src/config/csvExport.json` | 5 组 CSV 数据集的列定义与文件命名规则 |
+
+### 24.2 性能与批量模拟
+
+```ts
+interface EfficiencyCache {
+  get(context: EfficiencyContext): TeamEfficiency | undefined;
+  set(context: EfficiencyContext, value: TeamEfficiency): void;
+  clear(): void;
+  readonly size: number;
+}
+function createEfficiencyCache(): EfficiencyCache;
+function buildEfficiencyCacheKey(context: EfficiencyContext): string;
+
+interface BatchSeasonResult {
+  index: number; seed: string; championTeamId: string | null;
+  championStrategy: string | null; scores: Array<{ teamId: string; grade: string; total: number }>;
+  completedRounds: number;
+}
+interface BatchSummary {
+  seasons: number; results: BatchSeasonResult[]; averageTotal: number;
+  gradeCounts: Record<string, number>; strategyCounts: Record<string, number>; elapsedMs: number;
+}
+function simulateBatchSeasons(input: {
+  seasons?: number; seed: string; teamId?: string; chunkSize?: number;
+  onProgress?: (done: number, total: number) => void;
+}): Promise<BatchSummary>;
+function compareTuning(input: {
+  seed: string; seasons?: number; teamId?: string;
+  baseline: Record<string, number>; candidate: Record<string, number>;
+}): Promise<{ baseline: BatchSummary; candidate: BatchSummary; restored: boolean }>;
+```
+
+- `SimulateMatchInput.efficiencyCache` 为可选参数；缓存键序列化阵容/战术/环境/修正，命中后跳过 `computeTeamEfficiency`。
+- 批量模拟按 `engineering.batch.chunkSize` 分片，每片 `setTimeout(0)` 让出主线程；`compareTuning` 在 `finally` 中恢复原始参数。
+- `npm run benchmark` 输出 `docs/benchmark-report.md`：单场冷/热耗时、批量耗时、堆内存变化与阈值判定。
+
+### 24.3 调参、存档槽与导出
+
+```ts
+function snapshotTuning(): Record<string, number>;
+function applyTuning(values: Record<string, number>): Record<string, { from: number; to: number }>;
+function exportTuningDiff(baseline: Record<string, number>, current: Record<string, number>): string;
+
+function slotKey(slot: number): string; // hui-ba-city-manager:slot:{1|2|3}
+function migrateSave(raw: unknown): { save: SaveFile | null; warnings: string[]; compatible: boolean };
+function saveToSlot(slot: number, save: SaveFile): boolean;
+function loadFromSlot(slot: number): MigrationResult;
+function listSlots(): Array<{ slot: number; save: SaveFile | null; warnings: string[] }>;
+
+function buildCsvBundle(state: unknown, config?: CsvExportConfig): CsvFile[];
+function toCsv(datasetKey: string, rows: Array<Record<string, unknown>>, config: CsvExportConfig): string;
+function downloadCsv(file: CsvFile): void;
+```
+
+- `GameState` 新增 `activeSlot / autoSaveEnabled / lastAutoSaveAt`。每轮 `resolveEvent` 结算和 `advanceRound` 后自动写入当前槽；手动「另存当前槽」与「读取当前槽」在存档页提供。
+- 存档版本当前仍为 `1`；`migrateSave` 支持旧版（缺少 `version` 或 `version < 1`）补齐字段并升级，版本高于当前返回 `compatible:false` 与提示文案。`importSave` 走迁移入口。
+- CSV 列定义见 `docs/data-export.md`；导出文件名包含赛季标识与种子（时间戳由 `savedAt/seed` 提供，避免单测不稳定）。
+
+### 24.4 无障碍与 CI
+
+```ts
+interface AccessibilityPrefs { highContrast: boolean; colorBlind: boolean; fontSize: 'small' | 'medium' | 'large' }
+function loadAccessibilityPrefs(): AccessibilityPrefs;
+function saveAccessibilityPrefs(prefs: AccessibilityPrefs): boolean;
+function applyAccessibility(prefs: AccessibilityPrefs): void; // 写入 documentElement 的 data-* 与 CSS 变量
+```
+
+- 核心操作均使用原生 `button/select/input`，支持 Tab / Shift+Tab / Enter；选队、开赛、事件选择按钮带配置中的 `aria-label`。
+- `npm run test:coverage`：v8 覆盖率报告写入 `coverage/`，阈值 `engine ≥85%`、`validator ≥90%`、`evaluation ≥90%`。
+- `npm run test:e2e`：jsdom + React `act` 轻量 E2E，覆盖完整流程、存档往返、教学与分享卡片。`npm run ci` 顺序执行校验、覆盖率、E2E 与构建；`.github/workflows/ci.yml` 同步。
+
+## 25. UI 设计与实现规范接口
+
+### 25.1 新增配置
+
+| 文件 | 作用 |
+| --- | --- |
+| `src/config/theme.json` | 底色预设、颜色/字体/间距/圆角/阴影/布局/动效 token、属性阈值、导航与全部 UI 文案 |
+| `cities.json.themeColor` | 每城 `#RRGGBB` 主色（按地区文化推定，仅 UI 小面积点缀，不改变数值） |
+
+### 25.2 主题引擎
+
+```ts
+function getTheme(): ThemeConfig;
+function themeCssVars(config?: ThemeConfig): Record<string, string>;
+function applyTheme(config?: ThemeConfig, animationsEnabled?: boolean): void;
+function themeCopy(key: string, values?: Record<string, string | number>, config?: ThemeConfig): string;
+function cityAccent(city?: City): string;
+function attributeTone(value: number, config?: ThemeConfig): 'low' | 'mid' | 'high';
+```
+
+- `themeCssVars` 将配置展开为 `--t-color-* / --t-font-* / --t-space-* / --t-radius-* / --t-shadow-* / --t-layout-* / --t-motion-*` 等 CSS 变量，`applyTheme` 在 `documentElement` 上注入并设置 `data-theme` / `data-animations`。
+- `styles.css` 只引用 `var(--t-*)` 与无障碍 `var(--a11y-*)`，不再写死颜色、字体、间距、圆角或阴影。
+- 三档字号与高对比度/色盲友好仍由 `accessibility.json` 与 `applyAccessibility` 提供；`data-animations='false'` 时禁用所有动效。
+
+### 25.3 新增 UI 组件
+
+`src/ui/Shell.tsx` 提供：
+
+- `AppFrame` / `TopStatusBar` / `SideNav`：常驻顶部状态栏、待处理角标、左侧导航与窄屏折叠。
+- `ThemeRoot`：把主题 token 注入根节点。
+- `SetupDetail` / `CityRadar`：选队页右侧详情与城市主场画像。
+- `HalfCourt` / `AttributeBar`：半场首发点位与配置阈值的三色属性条。
+- `TacticCards` / `QuarterBars` / `AttributionList`：三选一战术卡与克制提示、四节堆叠柱、财务归因因子。
+- `EventOverlay` / `FinalScoreCards`：事件浮层（稍后处理保留待办）与结算三项评分卡。
+
+所有可见文案通过 `theme.copy` 与 `themeCopy` 变量占位生成；术语解释沿用 `GlossaryProvider`。

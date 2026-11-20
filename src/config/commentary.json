@@ -1,0 +1,55 @@
+{
+  "perQuarterMin": 4,
+  "perQuarterMax": 6,
+  "clutchMin": 1,
+  "clutchMax": 2,
+  "labels": {
+    "quarter": "第 {quarter} 节",
+    "opening": "开局",
+    "final": "终场",
+    "home": "主队",
+    "away": "客队"
+  },
+  "ui": {
+    "title": "文字直播回放",
+    "allLabel": "全部",
+    "prevLabel": "上一条",
+    "nextLabel": "下一条",
+    "skipLabel": "跳过"
+  },
+  "categories": {
+    "opening": [
+      "{quarterLabel}，{homeTeam} 主场迎战 {awayTeam}，进攻节奏由 {pace} 的权重展开",
+      "{quarterLabel}开球，{homeTeam} 希望借 {intensity} 的现场声浪先发制人"
+    ],
+    "scoringRun": [
+      "{player} 打成 {points} 分进攻波，{team} 把分差拉到 {diff} 分",
+      "{team} 连续命中，单节 {quarterPoints} 分，节奏来到 {pace}",
+      "{player} 在 {quarterLabel} 接管进攻，{team} 暂时领先 {diff} 分"
+    ],
+    "turnover": [
+      "{team} 出现一次失误，对手抓住机会转换进攻",
+      "{player} 传接球被断，{team} 的进攻节奏被打断"
+    ],
+    "foul": [
+      "{player} 领到本场第 {fouls} 次犯规，{team} 轮换需要更谨慎",
+      "{quarterLabel}中段对抗升级，{team} 被吹罚一次防守犯规"
+    ],
+    "clutch": [
+      "关键回合：{player} 在落后 {deficit} 分时命中，概率修正 {modifier}",
+      "{narrative}"
+    ],
+    "garbage": [
+      "比赛进入垃圾时间，{benchCount} 名替补获得额外锻炼机会",
+      "{team} 大比分领先，主力提前下场休息"
+    ],
+    "devil": [
+      "魔鬼主场声浪达到 {intensity}，{team} 的沟通与轮换受到影响",
+      "{reason} 触发魔鬼主场，{homeTeam} 的主场威压继续放大"
+    ],
+    "final": [
+      "终场哨响，{winner} 以 {diff} 分优势拿下比赛",
+      "全场结束，{homeTeam} {homeScore}:{awayScore} {awayTeam}"
+    ]
+  }
+}

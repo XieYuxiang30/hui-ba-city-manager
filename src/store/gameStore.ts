@@ -1,16 +1,19 @@
 import { create } from 'zustand';
 import {
-  aiConfig, briefingTemplates, cities, contracts, difficulty as difficultyConfig,
+  achievements as achievementConfig, aiConfig, audio as audioConfig, briefingTemplates,
+  cities, commentary as commentaryConfig, contracts, difficulty as difficultyConfig,
   economy, evaluation as evaluationConfig, evaluationComments, eventTemplates,
   events as eventConfig, facilities, fanOperations, homeCourt, league, matchPace, mediaRelations,
-  narrativeChains, playerAttributes, playerProgress, players, roster2026, seasonGoals,
-  situations, tactics, teams as teamConfigs,
+  narrativeChains, playerAttributes, playerProgress, players, relationshipsConfig, roster2026,
+  seasonGoals, situations, tactics, teams as teamConfigs, tutorial as tutorialConfig,
 } from '../config';
 import {
   createForeignMarket, getDerbyAdjustment, getTargetingAdjustment,
   placeBid, resolveMarket, trackCommonTactic,
 } from '../engine/aiManager';
+import { buildAchievementMetrics, evaluateAchievements, loadRecords, saveRecords, updateRecords } from '../engine/achievements';
 import { appendSettlementBriefing } from '../engine/briefing';
+import { selectEasterEgg } from '../engine/easterEggs';
 import { computeAttributeSummaries } from '../engine/attributeEvaluation';
 import { buyoutPlayer, checkRoleCommitment, computeRenewalAsk, negotiateRenewal } from '../engine/contracts';
 import {
@@ -47,17 +50,20 @@ import {
   createInitialPlayoffSeries, createNextRoundSeries, getPlayoffChampion,
   getPlayoffFixture, getPlayoffRoundForTeam, recordPlayoffGame,
 } from '../engine/playoffs';
+import { propagateMorale, selectLockerRoomEvent } from '../engine/relationships';
 import { createRng, deriveSeed } from '../engine/rng';
 import { decrementInjuries } from '../engine/roster';
-import { createSaveFile, parseSave, saveToLocalStorage } from '../engine/saveManager';
+import { createSaveFile, saveToLocalStorage } from '../engine/saveManager';
+import { loadFromSlot, parseSaveWithMigration, saveToSlot } from '../engine/saveSlots';
 import { buildSeasonSchedule } from '../engine/season';
 import { buildSeasonTimeline } from '../engine/seasonTimeline';
 import { buildStandings } from '../engine/standings';
 import type {
   DifficultyId, EconomyAttributionItem, EconomySnapshot, EventConfig, EventContextValues,
-  FacilityType, FinalResult, Fixture, ForeignMarket, GoalResult, Match, MatchEnvironment,
-  PendingEvent, PlayoffSeries, ReplayEntry, RoundSettlement, Schedule, SeasonTimelineEntry,
-  StandingRow, Tactics, Team, TemporaryModifiers, TeamSeasonStats,
+  FacilityType, FinanceTrendPoint, FinalResult, Fixture, ForeignMarket, GoalResult, Match,
+  MatchEnvironment, PendingEvent, PlayoffSeries, RankingTrendPoint, ReplayEntry, RoundSettlement,
+  Schedule, SeasonRecords, SeasonTimelineEntry, StandingRow, Tactics, Team, TemporaryModifiers,
+  TeamSeasonStats, UnlockedAchievement,
 } from '../engine/types';
 
 interface PreparedMatch {
@@ -122,6 +128,17 @@ interface GameState {
   aiState: AIState;
   replayLog: ReplayEntry[];
   goalResults: Record<string, GoalResult[]>;
+  rankingHistory: Record<string, RankingTrendPoint[]>;
+  financeHistory: Record<string, FinanceTrendPoint[]>;
+  tutorialCompleted: boolean;
+  tutorialActive: boolean;
+  audioEnabled: boolean;
+  achievements: UnlockedAchievement[];
+  records: SeasonRecords;
+  easterEggs: Record<string, string>;
+  activeSlot: number;
+  autoSaveEnabled: boolean;
+  lastAutoSaveAt: string | null;
   upgradeFacility: (type: FacilityType) => void;
   runFanOperation: (operationId: string) => void;
   setMediaChoice: (optionId: string) => void;
@@ -141,6 +158,14 @@ interface GameState {
   resolveForeignMarket: () => void;
   exportSave: () => string;
   importSave: (json: string) => void;
+  setActiveSlot: (slot: number) => void;
+  toggleAutoSave: () => void;
+  saveToCurrentSlot: () => boolean;
+  loadFromCurrentSlot: () => string[];
+  startTutorial: () => void;
+  completeTutorial: () => void;
+  exitTutorial: () => void;
+  toggleAudio: () => void;
 }
 
 const generatedEvents: EventConfig = generateEvents(eventConfig, eventTemplates);
@@ -148,6 +173,34 @@ const initialDifficulty = normalizeDifficulty(undefined, difficultyConfig);
 
 function clampScore(value: number): number {
   return Math.min(100, Math.max(0, value));
+}
+
+const SNAPSHOT_KEYS = [
+  'phase', 'stage', 'seed', 'difficulty', 'effectiveSalaryCap', 'teams', 'selectedTeamId',
+  'schedule', 'currentRound', 'matches', 'standings', 'tactics', 'lastSettlement', 'pendingEvent',
+  'prepared', 'eventLog', 'cooldowns', 'devilCooldowns', 'lastPlayedRound', 'finances',
+  'seasonStats', 'playoffSeries', 'playoffRoundIndex', 'playoffChampionId',
+  'regularSeasonComplete', 'finalResult', 'isSeasonOver', 'facilities', 'facilityCooldown',
+  'fanCooldowns', 'fanUses', 'mediaChoice', 'chainSchedules', 'attributions', 'foreignMarket',
+  'aiState', 'replayLog', 'goalResults', 'rankingHistory', 'financeHistory',
+  'tutorialCompleted', 'tutorialActive', 'audioEnabled', 'achievements', 'records',
+  'easterEggs', 'activeSlot', 'autoSaveEnabled',
+] as const;
+
+function buildSaveSnapshot(state: GameState): Record<string, unknown> {
+  const snapshot: Record<string, unknown> = {};
+  SNAPSHOT_KEYS.forEach((key) => { snapshot[key] = state[key]; });
+  return snapshot;
+}
+
+function performAutoSave(state: GameState): string | null {
+  if (!state.autoSaveEnabled || state.phase !== 'season') {
+    return null;
+  }
+  const save = createSaveFile({
+    seed: state.seed, difficulty: state.difficulty, state: buildSaveSnapshot(state),
+  });
+  return saveToSlot(state.activeSlot, save) ? save.savedAt : null;
 }
 
 function createInitialAIState(): AIState {
@@ -415,6 +468,17 @@ export const useGameStore = create<GameState>((set, get) => ({
   aiState: createInitialAIState(),
   replayLog: [],
   goalResults: {},
+  rankingHistory: {},
+  financeHistory: {},
+  tutorialCompleted: false,
+  tutorialActive: false,
+  audioEnabled: audioConfig.enabledByDefault,
+  achievements: [],
+  records: loadRecords(),
+  easterEggs: {},
+  activeSlot: 1,
+  autoSaveEnabled: true,
+  lastAutoSaveAt: null,
 
   upgradeFacility: (type) => {
     const state = get();
@@ -538,6 +602,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       aiState: createInitialAIState(),
       replayLog: [],
       goalResults: {},
+      rankingHistory: {},
+      financeHistory: {},
+      tutorialActive: false,
+      achievements: [],
+      easterEggs: {},
       finances: createFinances(rebuilt, resolveSalarySoftCap(league, difficultyConfig, difficulty)),
     });
   },
@@ -584,6 +653,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       aiState: createInitialAIState(),
       replayLog: [],
       goalResults: {},
+      rankingHistory: {},
+      financeHistory: {},
+      tutorialActive: false,
+      achievements: [],
+      easterEggs: {},
       finances: createFinances(rebuilt, cap),
     });
   },
@@ -625,6 +699,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       foreignMarket: null,
       aiState: createInitialAIState(),
       goalResults: {},
+      rankingHistory: {},
+      financeHistory: {},
+      tutorialActive: false,
+      achievements: [],
+      easterEggs: {},
       replayLog: [{
         round: 0,
         label: '赛季启动',
@@ -810,7 +889,14 @@ export const useGameStore = create<GameState>((set, get) => ({
       finances,
       currentRound: stage === 'playoff' ? league.regularSeason.rounds + playoffRoundIndex : currentRound,
     });
-    const event = playerInvolved
+    const selectedTeamForEvent = teamMap.get(selectedTeamId) as Team;
+    const lockerRoomEvent = selectLockerRoomEvent({
+      team: selectedTeamForEvent,
+      values,
+      config: relationshipsConfig,
+      rng: createRng(deriveSeed(seed, `${mainFixture.matchId}:locker-room`)),
+    });
+    const event = lockerRoomEvent ?? (playerInvolved
       ? selectEvent({
         values,
         phase: 'pre',
@@ -822,7 +908,7 @@ export const useGameStore = create<GameState>((set, get) => ({
           difficultyConfig, state.difficulty, candidate.category,
         ),
       })
-      : null;
+      : null);
 
     const prepared: PreparedMatch = {
       stage,
@@ -975,6 +1061,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         playerProgress,
         matchPaceConfig: matchPace,
         briefingTemplatesConfig: briefingTemplates,
+        commentaryConfig,
+        audioConfig,
+        commentarySeed: `${state.seed}:${fixture.matchId}`,
       });
       roundMatches.push(match);
       teamContexts.set(home.teamId, { match, environment: envPair.home });
@@ -985,10 +1074,29 @@ export const useGameStore = create<GameState>((set, get) => ({
     if (!mainMatch) {
       return;
     }
+    const eggTeam = currentTeams.find((team) => team.teamId === selectedTeamId) ?? currentTeams[0];
+    const opponentOfMain = teamMap.get(
+      selectedTeamId === mainFixture.homeTeamId ? mainFixture.awayTeamId : mainFixture.homeTeamId,
+    );
+    const easterEggText = selectEasterEgg(eggTeam.city, {
+      isHome: mainFixture.homeTeamId === selectedTeamId,
+      devilActive: Boolean(environments[mainFixture.matchId]?.home.devilActive),
+      rivalryWin: Boolean(opponentOfMain) &&
+        mainMatch.winnerTeamId === selectedTeamId &&
+        eggTeam.city.rivalryTags.includes(opponentOfMain!.city.name),
+      homeStreak: mainFixture.homeTeamId === selectedTeamId ? getStreak(state.matches, selectedTeamId) : 0,
+      goalComplete: (state.goalResults[selectedTeamId] ?? []).some((goal) => goal.completed),
+    });
+    if (easterEggText) {
+      mainMatch.easterEgg = easterEggText;
+    }
+    const nextEasterEggs = easterEggText
+      ? { ...state.easterEggs, [mainMatch.matchId]: easterEggText }
+      : state.easterEggs;
 
     const settlements: RoundSettlement['settlements'] = {};
     const attributions: EconomyAttributionItem[] = [];
-    const settledTeams = currentTeams.map((team) => {
+    const settledTeamsBase = currentTeams.map((team) => {
       const context = teamContexts.get(team.teamId);
       if (!context) {
         return team;
@@ -1071,6 +1179,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       };
       return { ...sentimentTeam, budget: economyResult.snapshot.budget };
     });
+    const settledTeams = settledTeamsBase.map((team) =>
+      propagateMorale(team, relationshipsConfig, `${state.seed}:${state.currentRound}:${team.teamId}`));
 
     const updatedStandings = buildStandings(
       [...state.matches, ...roundMatches],
@@ -1102,6 +1212,34 @@ export const useGameStore = create<GameState>((set, get) => ({
     Object.values(settlements).forEach((settlement) => {
       updatedFinances[settlement.teamId] = settlement.economy;
     });
+    const nextRankingHistory = { ...state.rankingHistory };
+    const nextFinanceHistory = { ...state.financeHistory };
+    if (prepared.stage === 'regular') {
+      updatedStandings.forEach((row) => {
+        const previous = nextRankingHistory[row.teamId] ?? [];
+        if (previous.some((point) => point.round === state.currentRound)) {
+          return;
+        }
+        nextRankingHistory[row.teamId] = [...previous, {
+          round: state.currentRound,
+          rank: row.rank,
+        }].sort((a, b) => a.round - b.round);
+      });
+      Object.entries(settlements).forEach(([teamId, settlement]) => {
+        const previous = nextFinanceHistory[teamId] ?? [];
+        if (previous.some((point) => point.round === state.currentRound)) {
+          return;
+        }
+        const snapshot = settlement.economy;
+        nextFinanceHistory[teamId] = [...previous, {
+          round: state.currentRound,
+          gateRevenue: snapshot.gateRevenue,
+          sponsorIncome: snapshot.sponsorIncome,
+          travelCost: snapshot.travelCost ?? 0,
+          luxuryTax: snapshot.luxuryTax ?? 0,
+        }].sort((a, b) => a.round - b.round);
+      });
+    }
 
     nextSeasonStats = { ...nextSeasonStats };
     teamContexts.forEach((context, teamId) => {
@@ -1340,6 +1478,45 @@ export const useGameStore = create<GameState>((set, get) => ({
         }))));
     }
 
+    let nextAchievements = state.achievements;
+    let nextRecords = state.records;
+    if (nextStage === 'finished') {
+      const achievementTeam = nextTeams.find((team) => team.teamId === selectedTeamId) ?? nextTeams[0];
+      const metrics = buildAchievementMetrics({
+        config: achievementConfig,
+        team: achievementTeam,
+        seed: state.seed,
+        standings: updatedStandings,
+        matches: [...state.matches, ...roundMatches],
+        seasonStats: nextSeasonStats,
+        finalResult: nextFinalResult,
+        goalResults: goalResults[selectedTeamId] ?? [],
+        playoffReached: (updatedStandings.find((row) => row.teamId === selectedTeamId)?.rank
+          ?? league.teamCount + 1) <= league.playoffs.qualifyingTeams,
+        champion: nextChampion === selectedTeamId,
+        teams: nextTeams,
+      });
+      nextAchievements = [
+        ...state.achievements.filter((item) => item.teamId !== selectedTeamId),
+        ...evaluateAchievements({
+          config: achievementConfig,
+          team: achievementTeam,
+          seed: state.seed,
+          standings: updatedStandings,
+          matches: [...state.matches, ...roundMatches],
+          seasonStats: nextSeasonStats,
+          finalResult: nextFinalResult,
+          goalResults: goalResults[selectedTeamId] ?? [],
+          playoffReached: (updatedStandings.find((row) => row.teamId === selectedTeamId)?.rank
+            ?? league.teamCount + 1) <= league.playoffs.qualifyingTeams,
+          champion: nextChampion === selectedTeamId,
+          teams: nextTeams,
+        }),
+      ];
+      nextRecords = updateRecords(state.records, metrics, nextFinalResult, selectedTeamId);
+      saveRecords(nextRecords);
+    }
+
     set({
       teams: nextTeams,
       matches: [...state.matches, ...roundMatches],
@@ -1365,6 +1542,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       cooldowns: nextCooldowns,
       chainSchedules: nextChainSchedules,
       goalResults,
+      achievements: nextAchievements,
+      records: nextRecords,
+      easterEggs: nextEasterEggs,
+      rankingHistory: nextRankingHistory,
+      financeHistory: nextFinanceHistory,
       foreignMarket: nextForeignMarket,
       replayLog: goalReplayEntries.length > 0
         ? [...state.replayLog, ...goalReplayEntries] : state.replayLog,
@@ -1373,6 +1555,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         lastMarketRound: nextForeignMarket?.round ?? state.aiState.lastMarketRound,
       },
     });
+    const savedAt = performAutoSave(get());
+    if (savedAt) {
+      set({ lastAutoSaveAt: savedAt });
+    }
   },
 
   advanceRound: () => {
@@ -1391,6 +1577,10 @@ export const useGameStore = create<GameState>((set, get) => ({
         isSeasonOver: false,
         eventLog: [...state.eventLog, `常规赛结束，${league.playoffs.qualifyingTeams} 支球队进入季后赛`],
       });
+      const playoffSavedAt = performAutoSave(get());
+      if (playoffSavedAt) {
+        set({ lastAutoSaveAt: playoffSavedAt });
+      }
       return;
     }
     set({
@@ -1402,6 +1592,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       devilCooldowns: decrementCooldowns(state.devilCooldowns),
       isSeasonOver: false,
     });
+    const savedAt = performAutoSave(get());
+    if (savedAt) {
+      set({ lastAutoSaveAt: savedAt });
+    }
   },
 
   resetSeason: () => {
@@ -1445,6 +1639,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       aiState: createInitialAIState(),
       replayLog: [],
       goalResults: {},
+      rankingHistory: {},
+      financeHistory: {},
+      tutorialActive: false,
+      achievements: [],
+      easterEggs: {},
       finances: createFinances(rebuilt, cap),
     });
   },
@@ -1541,59 +1740,73 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   exportSave: () => {
     const state = get();
-    const snapshot: Record<string, unknown> = {
-      phase: state.phase,
-      stage: state.stage,
-      seed: state.seed,
-      difficulty: state.difficulty,
-      effectiveSalaryCap: state.effectiveSalaryCap,
-      teams: state.teams,
-      selectedTeamId: state.selectedTeamId,
-      schedule: state.schedule,
-      currentRound: state.currentRound,
-      matches: state.matches,
-      standings: state.standings,
-      tactics: state.tactics,
-      lastSettlement: state.lastSettlement,
-      pendingEvent: state.pendingEvent,
-      prepared: state.prepared,
-      eventLog: state.eventLog,
-      cooldowns: state.cooldowns,
-      devilCooldowns: state.devilCooldowns,
-      lastPlayedRound: state.lastPlayedRound,
-      finances: state.finances,
-      seasonStats: state.seasonStats,
-      playoffSeries: state.playoffSeries,
-      playoffRoundIndex: state.playoffRoundIndex,
-      playoffChampionId: state.playoffChampionId,
-      regularSeasonComplete: state.regularSeasonComplete,
-      finalResult: state.finalResult,
-      isSeasonOver: state.isSeasonOver,
-      facilities: state.facilities,
-      facilityCooldown: state.facilityCooldown,
-      fanCooldowns: state.fanCooldowns,
-      fanUses: state.fanUses,
-      mediaChoice: state.mediaChoice,
-      chainSchedules: state.chainSchedules,
-      attributions: state.attributions,
-      foreignMarket: state.foreignMarket,
-      aiState: state.aiState,
-      replayLog: state.replayLog,
-      goalResults: state.goalResults,
-    };
-    const save = createSaveFile({ seed: state.seed, difficulty: state.difficulty, state: snapshot });
+    const save = createSaveFile({
+      seed: state.seed, difficulty: state.difficulty, state: buildSaveSnapshot(state),
+    });
     saveToLocalStorage(save);
     return JSON.stringify(save);
   },
 
   importSave: (json) => {
-    const save = parseSave(json);
+    const migration = parseSaveWithMigration(json);
+    if (!migration.save) {
+      throw new Error(migration.warnings.join('；') || '存档导入失败');
+    }
+    const save = migration.save;
     const snapshot = save.state;
     set({
       ...(snapshot as unknown as Partial<GameState>),
       seed: save.seed,
       difficulty: save.difficulty,
       effectiveSalaryCap: resolveSalarySoftCap(league, difficultyConfig, save.difficulty),
+      rankingHistory: (snapshot.rankingHistory as GameState['rankingHistory']) ?? {},
+      financeHistory: (snapshot.financeHistory as GameState['financeHistory']) ?? {},
+      tutorialCompleted: snapshot.tutorialCompleted === true,
+      tutorialActive: snapshot.tutorialActive === true,
+      audioEnabled: snapshot.audioEnabled !== false,
+      achievements: (snapshot.achievements as GameState['achievements']) ?? [],
+      records: (snapshot.records as GameState['records']) ?? loadRecords(),
+      easterEggs: (snapshot.easterEggs as GameState['easterEggs']) ?? {},
+      activeSlot: (snapshot.activeSlot as number) ?? get().activeSlot,
+      autoSaveEnabled: snapshot.autoSaveEnabled !== false,
+      lastAutoSaveAt: (snapshot.lastAutoSaveAt as string | null) ?? null,
     });
   },
+
+  setActiveSlot: (slot) => set({ activeSlot: Math.min(3, Math.max(1, Math.floor(slot))) }),
+  toggleAutoSave: () => set((state) => ({ autoSaveEnabled: !state.autoSaveEnabled })),
+  saveToCurrentSlot: () => {
+    const state = get();
+    const save = createSaveFile({
+      seed: state.seed, difficulty: state.difficulty, state: buildSaveSnapshot(state),
+    });
+    const ok = saveToSlot(state.activeSlot, save);
+    if (ok) {
+      set({ lastAutoSaveAt: save.savedAt });
+    }
+    return ok;
+  },
+  loadFromCurrentSlot: () => {
+    const result = loadFromSlot(get().activeSlot);
+    if (result.save) {
+      get().importSave(JSON.stringify(result.save));
+    }
+    return result.warnings;
+  },
+
+  startTutorial: () => set({
+    tutorialActive: true,
+    phase: 'setup',
+    tutorialCompleted: get().tutorialCompleted,
+  }),
+
+  completeTutorial: () => set({
+    tutorialCompleted: true,
+    tutorialActive: false,
+    phase: 'setup',
+    eventLog: [`${tutorialConfig.title} 已完成`],
+  }),
+
+  exitTutorial: () => set({ tutorialActive: false, phase: 'setup' }),
+  toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 }));

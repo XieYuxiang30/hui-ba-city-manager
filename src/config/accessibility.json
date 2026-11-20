@@ -1,0 +1,52 @@
+{
+  "defaults": { "highContrast": false, "fontSize": "medium" },
+  "fontSizes": { "small": 13, "medium": 15, "large": 18 },
+  "breakpoints": { "compactMax": 768, "wideMin": 1280 },
+  "palettes": {
+    "default": {
+      "background": "#0b1220",
+      "surface": "#111c31",
+      "text": "#dbe8ff",
+      "muted": "#9fb3d1",
+      "accent": "#8fc0ff",
+      "focus": "#ffd166"
+    },
+    "highContrast": {
+      "background": "#000000",
+      "surface": "#101010",
+      "text": "#ffffff",
+      "muted": "#e6e6e6",
+      "accent": "#ffff00",
+      "focus": "#00ffff"
+    },
+    "colorBlind": {
+      "background": "#0b1220",
+      "surface": "#111c31",
+      "text": "#dbe8ff",
+      "muted": "#9fb3d1",
+      "accent": "#56b4e9",
+      "focus": "#f0e442"
+    }
+  },
+  "ariaLabels": {
+    "teamSelect": "选择球队",
+    "startSeason": "进入常规赛",
+    "prepareMatch": "赛前准备并开赛",
+    "eventChoice": "选择事件选项",
+    "standingsTable": "积分榜数据表",
+    "rosterTable": "阵容数据表",
+    "saveExport": "导出存档",
+    "saveImport": "导入存档"
+  },
+  "ui": {
+    "sectionTitle": "无障碍",
+    "highContrast": "高对比度",
+    "colorBlind": "色盲友好",
+    "fontSize": "字号",
+    "restoreDefault": "恢复默认",
+    "autoSave": "自动存档",
+    "on": "开",
+    "off": "关",
+    "keyboardHint": "核心操作均使用原生按钮与表单控件，可通过 Tab / Shift+Tab / Enter 完成。"
+  }
+}

@@ -1,12 +1,22 @@
 import {
-  aiConfig as defaultAI, balance as defaultBalance, cities as defaultCities,
+  achievements as defaultAchievements, accessibility as defaultAccessibility,
+  aiConfig as defaultAI, audio as defaultAudio,
+  balance as defaultBalance, cities as defaultCities, commentary as defaultCommentary,
+  csvExport as defaultCsvExport, engineering as defaultEngineering,
   difficulty as defaultDifficulty, eventTemplates as defaultTemplates, events as defaultEvents,
-  homeCourt as defaultHomeCourt, league as defaultLeague, seasonGoals as defaultGoals,
-  situations as defaultSituations, teams as defaultTeams, validateConfig,
+  glossary as defaultGlossary, homeCourt as defaultHomeCourt, league as defaultLeague,
+  recommendation as defaultRecommendation, relationshipsConfig as defaultRelationships,
+  seasonGoals as defaultGoals, shareCard as defaultShareCard,
+  situations as defaultSituations, teams as defaultTeams, theme as defaultTheme,
+  tutorial as defaultTutorial, validateConfig, visualization as defaultVisualization,
 } from './index';
 import type {
-  AIConfig, City, DifficultyConfig, EventTemplatesConfig, GameEventDefinition,
-  LeagueConfig, SeasonGoalConfig, SituationConfig, TemplatedEventDefinition, TeamConfig,
+  AchievementConfig, AccessibilityConfig, AIConfig, AudioConfig, City, CommentaryConfig,
+  CsvExportConfig, DifficultyConfig, EngineeringConfig,
+  EventTemplatesConfig, GameEventDefinition, GlossaryConfig, LeagueConfig,
+  RecommendationConfig, RelationshipConfig, SeasonGoalConfig,   ShareCardConfig,
+  SituationConfig, TemplatedEventDefinition, TeamConfig, ThemeConfig, TutorialConfig,
+  VisualizationConfig,
 } from '../engine/types';
 
 export interface ValidationIssue {
@@ -27,6 +37,19 @@ export interface ValidatorInput {
   seasonGoals?: SeasonGoalConfig;
   league?: LeagueConfig;
   balance?: { aiStrategyWinRateThreshold?: number };
+  tutorial?: TutorialConfig;
+  glossary?: GlossaryConfig;
+  visualization?: VisualizationConfig;
+  recommendation?: RecommendationConfig;
+  commentary?: CommentaryConfig;
+  audio?: AudioConfig;
+  relationships?: RelationshipConfig;
+  achievements?: AchievementConfig;
+  shareCard?: ShareCardConfig;
+  engineering?: EngineeringConfig;
+  accessibility?: AccessibilityConfig;
+  csvExport?: CsvExportConfig;
+  theme?: ThemeConfig;
 }
 
 const STRATEGIES = ['aggressive', 'steady', 'local', 'balanced'] as const;
@@ -56,6 +79,19 @@ export function validateAllConfig(input: ValidatorInput = {}): ValidationIssue[]
   const goals = input.seasonGoals ?? defaultGoals;
   const league = input.league ?? defaultLeague;
   const balance = input.balance ?? defaultBalance;
+  const tutorial = input.tutorial ?? defaultTutorial;
+  const glossary = input.glossary ?? defaultGlossary;
+  const visualization = input.visualization ?? defaultVisualization;
+  const recommendation = input.recommendation ?? defaultRecommendation;
+  const commentary = input.commentary ?? defaultCommentary;
+  const audio = input.audio ?? defaultAudio;
+  const relationships = input.relationships ?? defaultRelationships;
+  const achievements = input.achievements ?? defaultAchievements;
+  const shareCard = input.shareCard ?? defaultShareCard;
+  const engineering = input.engineering ?? defaultEngineering;
+  const accessibility = input.accessibility ?? defaultAccessibility;
+  const csvExport = input.csvExport ?? defaultCsvExport;
+  const themeConfig = input.theme ?? defaultTheme;
 
   if (!(league.salarySoftCap > 0)) {
     issues.push({
@@ -68,6 +104,14 @@ export function validateAllConfig(input: ValidatorInput = {}): ValidationIssue[]
     issues.push({ file: 'src/config/*.json', field: 'base', message, expected: '基础配置校验通过' });
   });
 
+  cities.forEach((city) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(city.themeColor ?? '')) {
+      issues.push({
+        file: 'src/config/cities.json', field: `${city.cityId}.themeColor`,
+        message: `城市主色 ${city.themeColor} 无效`, expected: '#RRGGBB（设计推定）',
+      });
+    }
+  });
   const cityIds = new Set(cities.map((city) => city.cityId));
   const goalIds = new Set(Object.keys(goals.goals ?? {}));
   const templateById = new Map(templates.templates?.map((template) => [template.templateId, template]) ?? []);
@@ -253,6 +297,316 @@ export function validateAllConfig(input: ValidatorInput = {}): ValidationIssue[]
     issues.push({
       file: 'src/config/balance.json', field: 'aiStrategyWinRateThreshold',
       message: 'AI 策略胜率阈值无效', expected: '0–1',
+    });
+  }
+
+  const teamIds = new Set(teams.map((team) => team.teamId));
+  const cityById = new Map(cities.map((city) => [city.cityId, city]));
+  const eventIds = new Set(events.map((event) => event.eventId));
+  const levels = Object.keys(recommendation.levels ?? {});
+  teams.forEach((team, index) => {
+    const field = `teams[${index}](${team?.teamId ?? 'unknown'})`;
+    if (!levels.includes(team.recommendedFor ?? '')) {
+      issues.push({
+        file: 'src/config/teams.json', field: `${field}.recommendedFor`,
+        message: `未知推荐标签 ${team.recommendedFor}`, expected: levels.join('/'),
+      });
+    }
+    if (typeof team.recommendationReason !== 'string' || team.recommendationReason.length === 0) {
+      issues.push({
+        file: 'src/config/teams.json', field: `${field}.recommendationReason`,
+        message: '缺少推荐理由', expected: '非空说明文字',
+      });
+    }
+    if (team.recommendedFor === 'beginner') {
+      const city = cityById.get(team.cityId);
+      const criteria = recommendation.beginnerCriteria;
+      if (team.initialBudget < criteria.minBudget) {
+        issues.push({
+          file: 'src/config/teams.json', field: `${field}.recommendedFor`,
+          message: `新手推荐球队预算 ${team.initialBudget} 低于门槛 ${criteria.minBudget}`,
+          expected: `≥ ${criteria.minBudget}`,
+        });
+      }
+      const [low, high] = team.initialStrengthRange;
+      if (low < criteria.minStrength || high > criteria.maxStrength) {
+        issues.push({
+          file: 'src/config/teams.json', field: `${field}.recommendedFor`,
+          message: `新手推荐球队强度区间 ${low}–${high} 超出均衡区间`,
+          expected: `${criteria.minStrength}–${criteria.maxStrength}`,
+        });
+      }
+      if (city && criteria.forbiddenHomeCourtLevels.includes(city.homeCourtLevel)) {
+        issues.push({
+          file: 'src/config/teams.json', field: `${field}.recommendedFor`,
+          message: `新手推荐球队主场 ${city.homeCourtLevel} 属于极端惩罚`,
+          expected: '非极端主场类型',
+        });
+      }
+    }
+  });
+
+  if (!tutorial.seed || !teamIds.has(tutorial.homeTeamId) || !teamIds.has(tutorial.awayTeamId)) {
+    issues.push({
+      file: 'src/config/tutorial.json', field: 'seed/homeTeamId/awayTeamId',
+      message: '教学种子或双方球队无效', expected: '固定种子与已定义球队',
+    });
+  }
+  if (!eventIds.has(tutorial.eventId)) {
+    issues.push({
+      file: 'src/config/tutorial.json', field: 'eventId',
+      message: `教学引用了不存在的事件 ${tutorial.eventId}`, expected: 'events.json 中的 eventId',
+    });
+  }
+  const stepIds = new Set<string>();
+  (tutorial.steps ?? []).forEach((step, index) => {
+    const field = `steps[${index}](${step?.stepId ?? 'unknown'})`;
+    if (!step?.stepId || stepIds.has(step.stepId) || !step.titleKey || !step.actionLabel || !Array.isArray(step.tips)) {
+      issues.push({
+        file: 'src/config/tutorial.json', field,
+        message: '教学步骤字段不完整或重复', expected: '唯一 stepId、titleKey、actionLabel、tips',
+      });
+    }
+    stepIds.add(step.stepId);
+    if (!tutorial.labels?.[step.titleKey]) {
+      issues.push({
+        file: 'src/config/tutorial.json', field: `${field}.titleKey`,
+        message: `缺少步骤标题文案 ${step.titleKey}`, expected: 'labels 中已定义的键',
+      });
+    }
+  });
+  if (stepIds.size < 5) {
+    issues.push({
+      file: 'src/config/tutorial.json', field: 'steps',
+      message: `教学步骤数量 ${stepIds.size} 不足`, expected: '至少 5 个步骤',
+    });
+  }
+
+  const termIds = new Set<string>();
+  const terms = new Set<string>();
+  (glossary.terms ?? []).forEach((term, index) => {
+    const field = `terms[${index}](${term?.termId ?? 'unknown'})`;
+    if (!term?.termId || termIds.has(term.termId) || !term.term || terms.has(term.term)) {
+      issues.push({
+        file: 'src/config/glossary.json', field,
+        message: '术语标识或名称缺失/重复', expected: '唯一 termId 与 term',
+      });
+    }
+    termIds.add(term.termId);
+    terms.add(term.term);
+    if (!term.definition || !Array.isArray(term.systems) || !Array.isArray(term.configFields)) {
+      issues.push({
+        file: 'src/config/glossary.json', field,
+        message: '术语解释字段不完整', expected: 'definition / systems / configFields',
+      });
+    }
+  });
+  if ((glossary.terms ?? []).length < 10) {
+    issues.push({
+      file: 'src/config/glossary.json', field: 'terms',
+      message: '术语数量不足', expected: '至少 10 条',
+    });
+  }
+
+  if (!inRange(visualization.chart?.width, 100, 2000) || !inRange(visualization.chart?.height, 100, 2000) ||
+      !inRange(visualization.chart?.padding, 0, 200) || !inRange(visualization.chart?.attributeMax, 1, 1000)) {
+    issues.push({
+      file: 'src/config/visualization.json', field: 'chart',
+      message: '图表尺寸参数无效', expected: '正数且在合理范围',
+    });
+  }
+  (['off', 'def', 'reb', 'plm', 'sta', 'exp', 'pot'] as const).forEach((key) => {
+    if (typeof visualization.attributeLabels?.[key] !== 'string' || !visualization.attributeLabels[key]) {
+      issues.push({
+        file: 'src/config/visualization.json', field: `attributeLabels.${key}`,
+        message: '缺少属性名称', expected: '非空属性标签',
+      });
+    }
+  });
+  const requiredColors = [
+    'radarFill', 'radarStroke', 'radarGrid', 'axisText', 'ranking', 'gateRevenue',
+    'sponsorIncome', 'travelCost', 'luxuryTax', 'home', 'away', 'travelShort',
+    'travelMedium', 'travelLong', 'rivalry', 'backToBack',
+  ];
+  requiredColors.forEach((key) => {
+    if (typeof visualization.colors?.[key] !== 'string' || !visualization.colors[key]) {
+      issues.push({
+        file: 'src/config/visualization.json', field: `colors.${key}`,
+        message: '缺少图表配色', expected: '非空颜色字符串',
+      });
+    }
+  });
+  const travel = visualization.thresholds?.travel;
+  if (!inRange(travel?.shortMax, 1, 1000) || !inRange(travel?.mediumMax, 1, 1000) ||
+      (travel?.shortMax ?? 0) >= (travel?.mediumMax ?? 0)) {
+    issues.push({
+      file: 'src/config/visualization.json', field: 'thresholds.travel',
+      message: '远途客场分档阈值无效', expected: 'shortMax < mediumMax',
+    });
+  }
+  if (!inRange(visualization.thresholds?.difficulty?.easyMax, 1, 100) ||
+      !inRange(visualization.thresholds?.difficulty?.hardMin, 1, 100)) {
+    issues.push({
+      file: 'src/config/visualization.json', field: 'thresholds.difficulty',
+      message: '对手强度分档阈值无效', expected: '1–100',
+    });
+  }
+
+  const EASTER_EGG_CONDITIONS = ['homeStreak', 'devilActive', 'rivalryWin', 'goalComplete'];
+  cities.forEach((city) => {
+    (city.cultureEasterEggs ?? []).forEach((egg, index) => {
+      if (!EASTER_EGG_CONDITIONS.includes(egg.condition) || !egg.text) {
+        issues.push({
+          file: 'src/config/cities.json', field: `${city.cityId}.cultureEasterEggs[${index}]`,
+          message: `彩蛋条件或文案无效：${egg.condition}`, expected: `${EASTER_EGG_CONDITIONS.join('/')} 且文案非空`,
+        });
+      }
+    });
+  });
+
+  if (!inRange(commentary.perQuarterMin, 1, 10) || !inRange(commentary.perQuarterMax, 1, 10) ||
+      (commentary.perQuarterMin ?? 0) > (commentary.perQuarterMax ?? 0)) {
+    issues.push({
+      file: 'src/config/commentary.json', field: 'perQuarterMin/perQuarterMax',
+      message: '每节解说条数范围无效', expected: '1–10 且 min ≤ max',
+    });
+  }
+  const commentaryCategories = Object.keys(commentary.categories ?? {});
+  if (commentaryCategories.length === 0 ||
+      commentaryCategories.some((key) => !Array.isArray(commentary.categories[key]) || commentary.categories[key].length === 0)) {
+    issues.push({
+      file: 'src/config/commentary.json', field: 'categories',
+      message: '解说词库分类为空', expected: '至少一个分类且每个分类含文案',
+    });
+  }
+  const cueIds = new Set<string>();
+  audio.events?.forEach((cue, index) => {
+    if (!cue.cueId || cueIds.has(cue.cueId)) {
+      issues.push({
+        file: 'src/config/audio.json', field: `events[${index}].cueId`,
+        message: `音效 cueId 缺失或重复：${cue.cueId}`, expected: '唯一非空标识',
+      });
+    }
+    cueIds.add(cue.cueId);
+    if (!inRange(cue.baseIntensity, 0, 1)) {
+      issues.push({
+        file: 'src/config/audio.json', field: `events[${index}].baseIntensity`,
+        message: `音效强度 ${cue.baseIntensity} 越界`, expected: '0–1',
+      });
+    }
+    if (!commentaryCategories.includes(cue.triggerCategory)) {
+      issues.push({
+        file: 'src/config/audio.json', field: `events[${index}].triggerCategory`,
+        message: `未知解说分类 ${cue.triggerCategory}`, expected: 'commentary.json 中的分类',
+      });
+    }
+  });
+
+  if (!inRange(relationships.linksPerPlayerMin, 1, 10) ||
+      !inRange(relationships.linksPerPlayerMax, 1, 10) ||
+      (relationships.linksPerPlayerMin ?? 0) > (relationships.linksPerPlayerMax ?? 0)) {
+    issues.push({
+      file: 'src/config/relationships.json', field: 'linksPerPlayerMin/linksPerPlayerMax',
+      message: '关系数量范围无效', expected: '1–10 且 min ≤ max',
+    });
+  }
+  (['friendly', 'neutral', 'tense'] as const).forEach((type) => {
+    if (!inRange(relationships.types?.[type]?.weight, 0, 100)) {
+      issues.push({
+        file: 'src/config/relationships.json', field: `types.${type}.weight`,
+        message: `关系权重 ${relationships.types?.[type]?.weight} 越界`, expected: '0–100',
+      });
+    }
+  });
+  relationships.events?.forEach((event, index) => {
+    if (!event.eventId || event.options.length === 0) {
+      issues.push({
+        file: 'src/config/relationships.json', field: `events[${index}]`,
+        message: '更衣室事件缺少 eventId 或选项', expected: 'eventId 非空且至少一个选项',
+      });
+    }
+  });
+
+  const achievementIds = new Set<string>();
+  achievements.definitions?.forEach((definition, index) => {
+    if (!definition.id || achievementIds.has(definition.id) || definition.conditions.length === 0) {
+      issues.push({
+        file: 'src/config/achievements.json', field: `definitions[${index}]`,
+        message: `成就定义无效：${definition.id}`, expected: '唯一 id 且至少一个条件',
+      });
+    }
+    achievementIds.add(definition.id);
+  });
+  if (!Array.isArray(achievements.records) || achievements.records.length === 0) {
+    issues.push({
+      file: 'src/config/achievements.json', field: 'records',
+      message: '纪录墙字段为空', expected: '至少一条纪录定义',
+    });
+  }
+  if (!inRange(shareCard.width, 100, 5000) || !inRange(shareCard.height, 100, 5000) ||
+      !Array.isArray(shareCard.lines) || shareCard.lines.length === 0) {
+    issues.push({
+      file: 'src/config/shareCard.json', field: 'width/height/lines',
+      message: '分享卡片尺寸或文案无效', expected: '尺寸 100–5000 且至少一行文案',
+    });
+  }
+
+  if (!inRange(engineering.batch.defaultSeasons, 1, engineering.batch.maxSeasons) ||
+      !inRange(engineering.batch.chunkSize, 1, engineering.batch.maxSeasons) ||
+      !Array.isArray(engineering.tuning.parameters) || engineering.tuning.parameters.length === 0) {
+    issues.push({
+      file: 'src/config/engineering.json', field: 'batch/tuning.parameters',
+      message: '批量模拟或调参参数无效', expected: '默认赛季数≤上限且至少一项调参参数',
+    });
+  }
+  engineering.tuning.parameters?.forEach((parameter, index) => {
+    if (!inRange(parameter.min, 0, 1e6) || !inRange(parameter.max, parameter.min, 1e6) ||
+        !inRange(parameter.step, 0, parameter.max - parameter.min)) {
+      issues.push({
+        file: 'src/config/engineering.json', field: `tuning.parameters[${index}]`,
+        message: `参数 ${parameter.key} 范围无效`, expected: 'min ≤ max 且 step 在范围内',
+      });
+    }
+  });
+  if (!accessibility.fontSizes || !accessibility.palettes?.default ||
+      !accessibility.palettes?.highContrast || !accessibility.ariaLabels) {
+    issues.push({
+      file: 'src/config/accessibility.json', field: 'fontSizes/palettes/ariaLabels',
+      message: '无障碍配置缺失', expected: '字号、配色与 aria 标签完整',
+    });
+  }
+  if (!csvExport.datasets || Object.keys(csvExport.datasets).length === 0) {
+    issues.push({
+      file: 'src/config/csvExport.json', field: 'datasets',
+      message: 'CSV 数据集定义为空', expected: '至少一组列定义',
+    });
+  }
+  Object.values(csvExport.datasets ?? {}).forEach((dataset) => {
+    if (!Array.isArray(dataset.columns) || dataset.columns.length === 0) {
+      issues.push({
+        file: 'src/config/csvExport.json', field: `datasets.${dataset.fileName}`,
+        message: 'CSV 数据集没有列定义', expected: '至少一列',
+      });
+    }
+  });
+
+  if (!themeConfig.presets?.[themeConfig.preset] ||
+      !themeConfig.colors?.background || !themeConfig.colors?.text ||
+      !themeConfig.fonts?.body || !themeConfig.fonts?.number ||
+      !themeConfig.spacing?.md || !themeConfig.radius?.md ||
+      !themeConfig.navigation?.length || !themeConfig.copy?.setupTitle ||
+      typeof themeConfig.attributeThresholds?.low !== 'number' ||
+      typeof themeConfig.attributeThresholds?.high !== 'number') {
+    issues.push({
+      file: 'src/config/theme.json', field: 'preset/colors/fonts/spacing/navigation/copy',
+      message: '主题配置缺失', expected: '完整的设计 token 与文案',
+    });
+  }
+  if (themeConfig.attributeThresholds &&
+      themeConfig.attributeThresholds.low >= themeConfig.attributeThresholds.high) {
+    issues.push({
+      file: 'src/config/theme.json', field: 'attributeThresholds',
+      message: '属性三色条阈值无效', expected: 'low < high',
     });
   }
 

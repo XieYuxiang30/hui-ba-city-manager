@@ -24,9 +24,28 @@ import aiJson from './ai.json';
 import situationsJson from './situations.json';
 import seasonGoalsJson from './seasonGoals.json';
 import eventTemplatesJson from './eventTemplates.json';
+import tutorialJson from './tutorial.json';
+import glossaryJson from './glossary.json';
+import visualizationJson from './visualization.json';
+import recommendationJson from './recommendation.json';
+import commentaryJson from './commentary.json';
+import audioJson from './audio.json';
+import relationshipsJson from './relationships.json';
+import achievementsJson from './achievements.json';
+import shareCardJson from './shareCard.json';
+import engineeringJson from './engineering.json';
+import accessibilityJson from './accessibility.json';
+import csvExportJson from './csvExport.json';
+import themeJson from './theme.json';
 import type {
+  AchievementConfig,
+  AccessibilityConfig,
+  AudioConfig,
   AIConfig,
+  CsvExportConfig,
+  EngineeringConfig,
   AttributeKey,
+  CommentaryConfig,
   BalanceConfig,
   BriefingTemplatesConfig,
   City,
@@ -41,17 +60,24 @@ import type {
   EvaluationCommentsConfig,
   EvaluationConfig,
   EventConfig,
+  GlossaryConfig,
   HomeCourtConfig,
   LeagueConfig,
   MatchPaceConfig,
   PlayerAttributesConfig,
   PlayerConfig,
   PlayerProgressConfig,
+  RecommendationConfig,
+  RelationshipConfig,
   Roster2026Config,
   SeasonGoalConfig,
+  ShareCardConfig,
+  TutorialConfig,
+  VisualizationConfig,
   SituationConfig,
   TacticsConfig,
   TeamConfig,
+  ThemeConfig,
 } from '../engine/types';
 
 export const league = leagueJson as unknown as LeagueConfig;
@@ -80,6 +106,19 @@ export const aiConfig = aiJson as unknown as AIConfig;
 export const situations = situationsJson as unknown as SituationConfig;
 export const seasonGoals = seasonGoalsJson as unknown as SeasonGoalConfig;
 export const eventTemplates = eventTemplatesJson as unknown as EventTemplatesConfig;
+export const tutorial = tutorialJson as unknown as TutorialConfig;
+export const glossary = glossaryJson as unknown as GlossaryConfig;
+export const visualization = visualizationJson as unknown as VisualizationConfig;
+export const recommendation = recommendationJson as unknown as RecommendationConfig;
+export const commentary = commentaryJson as unknown as CommentaryConfig;
+export const audio = audioJson as unknown as AudioConfig;
+export const relationshipsConfig = relationshipsJson as unknown as RelationshipConfig;
+export const achievements = achievementsJson as unknown as AchievementConfig;
+export const shareCard = shareCardJson as unknown as ShareCardConfig;
+export const engineering = engineeringJson as unknown as EngineeringConfig;
+export const accessibility = accessibilityJson as unknown as AccessibilityConfig;
+export const csvExport = csvExportJson as unknown as CsvExportConfig;
+export const theme = themeJson as unknown as ThemeConfig;
 
 function isRange(value: unknown): value is [number, number] {
   return Array.isArray(value) && value.length === 2 && value.every((item) => typeof item === 'number');

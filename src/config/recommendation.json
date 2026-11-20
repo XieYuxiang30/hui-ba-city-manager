@@ -1,0 +1,15 @@
+{
+  "levels": {
+    "beginner": { "label": "新手推荐", "description": "预算充裕、阵容均衡、主场无极端惩罚" },
+    "advanced": { "label": "进阶", "description": "有明确战术倾向或主场波动，需要一定运营经验" },
+    "hardcore": { "label": "硬核", "description": "低容错、极端主场或严苛本土目标" }
+  },
+  "beginnerCriteria": {
+    "minBudget": 19000,
+    "minStrength": 66,
+    "maxStrength": 88,
+    "forbiddenHomeCourtLevels": ["魔鬼主场", "魔鬼主场（弱触发）", "魔鬼主场标杆", "全本土型"]
+  },
+  "reasonLabel": "推荐理由",
+  "labelKey": "recommendedFor"
+}

@@ -1,0 +1,111 @@
+{
+  "ui": {
+    "title": "术语词典",
+    "searchPlaceholder": "搜索术语、系统或配置字段",
+    "definitionTitle": "定义",
+    "systemsTitle": "影响系统",
+    "configTitle": "相关配置字段",
+    "emptyResult": "没有匹配的术语",
+    "openLabel": "查看解释",
+    "closeLabel": "关闭",
+    "countLabel": "共 {count} 条术语"
+  },
+  "terms": [
+    {
+      "termId": "luxuryTax",
+      "term": "调节费",
+      "aliases": ["薪资调节费", "奢侈税"],
+      "definition": "球队薪资总额超过软上限后按比例缴纳的费用，直接扣减预算并影响运营健康评分。",
+      "systems": ["economy.ts", "salary.ts", "evaluation.ts"],
+      "configFields": ["league.salarySoftCap", "economy.luxuryTaxRate", "economy.luxuryTaxSlab"]
+    },
+    {
+      "termId": "devilHomeCourt",
+      "term": "魔鬼主场",
+      "aliases": ["魔鬼主场激活", "主场威压"],
+      "definition": "满足球迷情绪、上座率与触发条件后，主队获得额外声浪与效率修正；受冷却和总修正上限约束。",
+      "systems": ["homeCourt.ts", "matchSimulator.ts", "seasonTimeline.ts"],
+      "configFields": ["cities.json.devilTrigger", "homeCourt.devil", "homeCourt.caps.devilExtraCap"]
+    },
+    {
+      "termId": "chemistry",
+      "term": "化学反应",
+      "aliases": ["球队化学反应"],
+      "definition": "由士气、城市联结与阵容稳定度合成的团队状态，影响整体效率但不直接写入隐藏评分项。",
+      "systems": ["chemistry.ts", "matchSimulator.ts"],
+      "configFields": ["playerAttributes.chemistry", "league.simulation.chemistry"]
+    },
+    {
+      "termId": "cityBond",
+      "term": "本土联结",
+      "aliases": ["城市联结", "本土认同"],
+      "definition": "球队与城市文化、本土球员出场之间的联系，影响上座率、化学反应与城市评分。",
+      "systems": ["fatigueInjury.ts", "economy.ts", "evaluation.ts"],
+      "configFields": ["situations.json.cityBondDelta", "evaluation.cityMetrics", "economy.attendance"]
+    },
+    {
+      "termId": "usageRate",
+      "term": "使用率",
+      "aliases": ["使用率", "球权占比"],
+      "definition": "球员占据球队进攻回合的比例，由角色权重、位置适配与战术倾向共同决定。",
+      "systems": ["playerStatsAllocator.ts", "matchSimulator.ts"],
+      "configFields": ["playerAttributes.usage", "league.simulation.starterSelection", "tactics.roleOffenseWeight"]
+    },
+    {
+      "termId": "garbageTime",
+      "term": "垃圾时间",
+      "aliases": ["垃圾时间"],
+      "definition": "分差与剩余时间满足条件后触发，主力出场下降、替补与年轻人获得更多机会。",
+      "systems": ["matchPace.ts", "playerStatsAllocator.ts", "fatigueInjury.ts"],
+      "configFields": ["matchPace.garbageTime", "playerProgress.development.youngGrowthFactor"]
+    },
+    {
+      "termId": "clutch",
+      "term": "关键回合",
+      "aliases": ["clutch", "末节关键球"],
+      "definition": "比赛最后阶段分差接近时触发的少量效率判定，受经验、clutch 属性与疲劳影响，累计修正有上限。",
+      "systems": ["matchPace.ts", "matchSimulator.ts", "briefing.ts"],
+      "configFields": ["matchPace.clutch", "playerAttributes.sub.clutch"]
+    },
+    {
+      "termId": "foreignQuota",
+      "term": "外援注册名额",
+      "aliases": ["外援名额", "注册外援"],
+      "definition": "球队可注册并可出场的外援数量上限，超额外援不计入合法轮换。",
+      "systems": ["playerGenerator.ts", "roster.ts", "aiManager.ts"],
+      "configFields": ["teams.json.foreignQuota", "league.roster.foreignLimit", "economy.foreignPremium"]
+    },
+    {
+      "termId": "travelFatigue",
+      "term": "差旅疲劳",
+      "aliases": ["客场差旅", "远途客场"],
+      "definition": "由城市距离、气候、背靠背与客场适应度共同计算的疲劳值，会降低球员状态并增加差旅成本。",
+      "systems": ["homeCourt.ts", "economy.ts", "fatigueInjury.ts"],
+      "configFields": ["cities.json.travelCostCoeff", "homeCourt.travel", "economy.travel"]
+    },
+    {
+      "termId": "positionFit",
+      "term": "位置适配",
+      "aliases": ["适配度", "位置合法性"],
+      "definition": "球员位置与阵容槽位的匹配程度，首发位置不合法会触发效率惩罚。",
+      "systems": ["positionRules.ts", "rosterData.ts", "matchSimulator.ts"],
+      "configFields": ["playerAttributes.positionFit", "league.roster.startersCount", "roster_2026.json.position"]
+    },
+    {
+      "termId": "salarySoftCap",
+      "term": "薪资软上限",
+      "aliases": ["薪资帽", "薪资空间"],
+      "definition": "球队薪资参考线，超过后不一定违规但会产生调节费；难度会改变实际软上限。",
+      "systems": ["salary.ts", "difficulty.ts", "economy.ts"],
+      "configFields": ["league.salarySoftCap", "difficulty.json.salarySoftCapMultiplier"]
+    },
+    {
+      "termId": "foreignPremium",
+      "term": "外援溢价",
+      "aliases": ["外援薪资溢价"],
+      "definition": "外援薪资相对本土球员额外支付的比例，难度会影响溢价水平与外援市场报价。",
+      "systems": ["salary.ts", "difficulty.ts", "aiManager.ts"],
+      "configFields": ["players.foreignPremium", "difficulty.json.foreignPremiumMultiplier", "ai.json.market"]
+    }
+  ]
+}

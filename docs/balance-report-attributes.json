@@ -2,21 +2,21 @@
   "summary": {
     "seasons": 100,
     "championForeignShare": {
-      "mean": 0.24311258491570872,
-      "p25": 0.1862956308569249,
-      "median": 0.22412176272325068,
-      "p75": 0.2646758845768277
+      "mean": 0.24063225181330558,
+      "p25": 0.1847605061170852,
+      "median": 0.21786048123513532,
+      "p75": 0.26468056448478056
     },
     "salaryOverRatio": 0,
-    "devilWinRate": 0.8671662125340599,
-    "devilGames": 1468,
-    "localToGradeCorrelation": -0.02681449068621369,
+    "devilWinRate": 0.8722826086956522,
+    "devilGames": 1472,
+    "localToGradeCorrelation": -0.024962119914405393,
     "gradeDistribution": {
-      "A": 224,
-      "B": 304,
-      "C": 246,
-      "D": 811,
-      "S": 15
+      "A": 226,
+      "B": 293,
+      "C": 256,
+      "D": 806,
+      "S": 19
     },
     "averageLuxuryTax": 0
   },
@@ -78,13 +78,13 @@
       }
     },
     "foreignContribution": {
-      "winImpact": 4.1484804272408216,
+      "winImpact": 4.14654858754089,
       "salaryShare": 0.3379443457721357,
-      "impactPerSalaryShare": 0.12275632006099607
+      "impactPerSalaryShare": 0.12269915562773656
     },
     "correlations": {
       "potToGrowth": 0,
-      "localShareToCityBond": 0.7857592225393536,
+      "localShareToCityBond": 0.8117063786809475,
       "salaryOverToOperationHealth": 0
     },
     "foreignTitleRate": 0,
@@ -96,26 +96,26 @@
   "improvedReport": {
     "seasons": 100,
     "gradeDistribution": {
-      "A": 224,
-      "B": 304,
-      "C": 246,
-      "D": 811,
-      "S": 15
+      "A": 226,
+      "B": 293,
+      "C": 256,
+      "D": 806,
+      "S": 19
     },
     "salaryOverRatio": 0,
-    "devilWinRate": 0.8671662125340599,
-    "localShareToGradeCorrelation": -0.02681449068621369,
+    "devilWinRate": 0.8722826086956522,
+    "localShareToGradeCorrelation": -0.024962119914405393,
     "strategyWinRates": {
-      "aggressive": 0.4775403401657218,
-      "steady": 0.4764562260202302,
-      "local": 0.31854452601340566,
-      "balanced": 0.5556776959437177
+      "aggressive": 0.478721859114016,
+      "steady": 0.47755813953488374,
+      "local": 0.3189929891650733,
+      "balanced": 0.5580577831484126
     },
     "championShares": {
-      "aggressive": 0.25,
-      "steady": 0.18,
+      "aggressive": 0.26,
+      "steady": 0.16,
       "local": 0.01,
-      "balanced": 0.56
+      "balanced": 0.57
     },
     "recommendations": [
       "魔鬼主场主队胜率偏高，建议按 balance.json 的下调系数减小 devil.bonus。"

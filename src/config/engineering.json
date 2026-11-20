@@ -1,0 +1,28 @@
+{
+  "batch": {
+    "defaultSeasons": 10,
+    "maxSeasons": 100,
+    "chunkSize": 2,
+    "yieldEveryChunks": 1
+  },
+  "benchmark": {
+    "singleRuns": 300,
+    "maxSingleMs": 5,
+    "maxBatchMsPerSeason": 1000
+  },
+  "coverage": {
+    "engineLines": 85,
+    "validatorLines": 90,
+    "evaluationLines": 90
+  },
+  "tuning": {
+    "abSeasons": 10,
+    "parameters": [
+      { "key": "salarySoftCap", "label": "薪资软上限", "group": "league", "field": "salarySoftCap", "min": 8000, "max": 20000, "step": 100 },
+      { "key": "foreignPremium", "label": "外援溢价", "group": "players", "field": "foreignPremium", "min": 0.5, "max": 2.5, "step": 0.05 },
+      { "key": "devilBonus", "label": "魔鬼主场加成", "group": "homeCourt.devil", "field": "bonus", "min": 0, "max": 8, "step": 0.1 },
+      { "key": "negativeEventWeight", "label": "负面事件权重", "group": "difficulty.levels.normal", "field": "negativeEventWeight", "min": 0.5, "max": 2, "step": 0.05 },
+      { "key": "aiStrength", "label": "AI 强度", "group": "difficulty.levels.normal", "field": "aiStrength", "min": 0.5, "max": 2, "step": 0.05 }
+    ]
+  }
+}
