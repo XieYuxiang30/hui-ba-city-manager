@@ -274,6 +274,45 @@ docs/
 - **图表与本土表达**：雷达/三色条/折线/热力图统一读取 `visualization.json` 与 `theme.json`；德比与魔鬼主场使用克制暖色标签，城市文化文案全部来自 `cultureTags / cultureEasterEggs`。
 - **可访问性**：所有核心操作为原生按钮/表单，可用 Tab/Enter；高对比度、色盲友好、三档字号与动效开关生效并本地保存；768–1280px 两栏折叠，移动端提示仅保证查看与事件处理。
 
+## 部署与分享
+
+本项目是纯静态站点：无后端、无登录、不上传任何数据。存档、无障碍偏好与纪录均保存在浏览器 `localStorage`。应用使用 `HashRouter`，静态托管刷新不会 404；`vite.config.ts` 的 `base` 默认为 `/`，如需子路径部署可设置环境变量 `VITE_BASE=/subpath/` 或 `VITE_BASE=./`。
+
+构建与自检：
+
+```bash
+npm install
+npm run build          # tsc --noEmit && vite build，产物在 dist/
+npm run deploy:check   # 重新构建并检查 dist/index.html 与本地资源路径
+npm run preview        # 本地预览构建产物
+```
+
+### 1. Netlify Drop（最快分享）
+
+1. 运行 `npm run build`。
+2. 打开 https://app.netlify.com/drop，把整个 `dist` 文件夹拖到页面。
+3. 部署完成后得到链接，可在 Netlify 站点设置中绑定自定义域名。
+
+仓库中的 `netlify.toml` 已配置 `command = "npm run build"`、`publish = "dist"` 以及 `/* → /index.html` 的 SPA fallback，直接用 GitHub 仓库导入 Netlify 也可以。
+
+### 2. GitHub + Vercel 自动部署（固定链接）
+
+1. 将代码 push 到 GitHub 仓库。
+2. 在 Vercel 选择「Add New → Project」，导入该 GitHub 仓库；Framework 选 Vite，Build Command 为 `npm run build`，Output Directory 为 `dist`（仓库中的 `vercel.json` 已声明，通常无需手填）。
+3. 部署后获得固定的 `https://<项目名>.vercel.app` 链接；此后每次 push 都会自动重新部署。
+4. 若部署到子路径，在 Vercel 环境变量中添加 `VITE_BASE=/子路径/`。
+
+### 3. Cloudflare Pages 部署
+
+1. 在 Cloudflare Dashboard 进入 Workers & Pages → Create → Pages → Connect to Git，选择 GitHub 仓库。
+2. 构建设置：Framework preset 选 `Vite`，Build command 填 `npm run build`，Build output directory 填 `dist`。
+3. 如需子路径，添加环境变量 `VITE_BASE=/子路径/`。
+4. 部署完成后获得固定的 `https://<项目名>.pages.dev` 链接，可绑定自定义域名。Cloudflare Pages 自带 SPA fallback，仓库中的 `netlify.toml` / `vercel.json` 不会影响 Pages。
+
+### 分享存档
+
+设置页与存档页都有「导出存档 / 导入存档」按钮。导出会生成 JSON 文本并写入 `localStorage`；把文本发给朋友，对方粘贴到导入框即可继续同一进度。存档不包含账号信息，也不会上传到任何服务器。
+
 ## 已知限制
 
 - 仅支持单赛季，不支持多赛季存档、青训或球馆升级；存档仅覆盖当前赛季中途状态。

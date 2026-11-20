@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   achievements as achievementConfig, accessibility as accessibilityConfig,
   aiConfig, audio as audioConfig, contracts, difficulty as difficultyConfig,
@@ -1288,13 +1288,29 @@ function SeasonScreen({ view }: { view: string }) {
 export default function App() {
   const { phase, tutorialActive } = useGameStore();
   const [view, setView] = useState('dashboard');
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
-    <GlossaryProvider>
-      <AppFrame view={view} onNavigate={setView}>
-        {tutorialActive
-          ? <TutorialScreen />
-          : phase === 'setup' ? <SetupScreen /> : <SeasonScreen view={view} />}
-      </AppFrame>
-    </GlossaryProvider>
+    <>
+      {!ready && (
+        <div className="boot-screen" role="status" aria-live="polite">
+          <div className="boot-spinner" aria-hidden="true" />
+          <strong>徽BA：城市经理</strong>
+          <span className="muted">正在载入球队与赛程…</span>
+        </div>
+      )}
+      <GlossaryProvider>
+        <AppFrame view={view} onNavigate={setView}>
+          {tutorialActive
+            ? <TutorialScreen />
+            : phase === 'setup' ? <SetupScreen /> : <SeasonScreen view={view} />}
+        </AppFrame>
+      </GlossaryProvider>
+    </>
   );
 }

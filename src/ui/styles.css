@@ -340,3 +340,28 @@ tr.playoff-row { background: var(--t-color-accent-soft); }
   .attr-bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .table-scroll { overflow-x: auto; }
 }
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--t-space-sm);
+  background: var(--t-color-background);
+  color: var(--t-color-text);
+}
+.boot-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--t-color-border);
+  border-top-color: var(--t-color-accent);
+  border-radius: 50%;
+  animation: boot-spin 0.8s linear infinite;
+}
+@keyframes boot-spin {
+  to { transform: rotate(360deg); }
+}

@@ -126,8 +126,13 @@ export function AnalyticsPanel() {
 }
 
 export function SettingsPanel() {
-  const { tutorialCompleted, startTutorial, autoSaveEnabled, toggleAutoSave } = useGameStore();
+  const {
+    tutorialCompleted, startTutorial, autoSaveEnabled, toggleAutoSave,
+    exportSave, importSave,
+  } = useGameStore();
   const [prefs, setPrefs] = useState<AccessibilityPrefs>(() => loadAccessibilityPrefs());
+  const [saveText, setSaveText] = useState('');
+  const [saveMessage, setSaveMessage] = useState('');
   useEffect(() => { applyAccessibility(prefs); }, [prefs]);
   const update = (patch: Partial<AccessibilityPrefs>) => setPrefs((current) => ({ ...current, ...patch }));
   return (
@@ -177,6 +182,41 @@ export function SettingsPanel() {
       <button type="button" aria-pressed={autoSaveEnabled} onClick={toggleAutoSave}>
         {accessibility.ui.autoSave}：{autoSaveEnabled ? accessibility.ui.on : accessibility.ui.off}
       </button>
+      <h3 className="spaced">存档分享</h3>
+      <p className="muted">导出后复制文本发给朋友；朋友粘贴到下方并导入即可继续同一进度。存档只保存在浏览器 localStorage，不上传任何数据。</p>
+      <div className="button-row">
+        <button
+          type="button"
+          aria-label={accessibility.ariaLabels.saveExport}
+          onClick={() => {
+            setSaveText(exportSave());
+            setSaveMessage('已导出存档并写入 localStorage');
+          }}
+        >
+          {accessibility.ariaLabels.saveExport}
+        </button>
+        <button
+          type="button"
+          aria-label={accessibility.ariaLabels.saveImport}
+          onClick={() => {
+            try {
+              importSave(saveText);
+              setSaveMessage('存档导入成功');
+            } catch (error) {
+              setSaveMessage(error instanceof Error ? error.message : '导入失败');
+            }
+          }}
+        >
+          {accessibility.ariaLabels.saveImport}
+        </button>
+      </div>
+      <textarea
+        className="save-textarea"
+        value={saveText}
+        placeholder="在此粘贴存档 JSON"
+        onChange={(event) => setSaveText(event.target.value)}
+      />
+      {saveMessage && <p className="muted" role="status">{saveMessage}</p>}
       <p className="muted">{accessibility.ui.keyboardHint}</p>
     </section>
   );
